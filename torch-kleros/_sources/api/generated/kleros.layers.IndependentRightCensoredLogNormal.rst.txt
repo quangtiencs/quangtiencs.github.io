@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentRightCensoredLogNormal
+===============================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentRightCensoredLogNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

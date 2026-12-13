@@ -1,0 +1,9 @@
+﻿kleros.layers.MultivariateNormalTriL
+====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: MultivariateNormalTriL
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

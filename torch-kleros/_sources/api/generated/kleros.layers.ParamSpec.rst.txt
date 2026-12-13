@@ -1,0 +1,9 @@
+﻿kleros.layers.ParamSpec
+=======================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: ParamSpec
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

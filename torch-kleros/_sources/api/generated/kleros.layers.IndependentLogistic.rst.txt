@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentLogistic
+=================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentLogistic
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

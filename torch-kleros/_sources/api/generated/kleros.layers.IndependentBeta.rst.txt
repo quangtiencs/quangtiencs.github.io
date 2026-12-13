@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentBeta
+=============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentBeta
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

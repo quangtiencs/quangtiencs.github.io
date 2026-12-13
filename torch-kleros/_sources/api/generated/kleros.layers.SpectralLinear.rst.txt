@@ -1,0 +1,9 @@
+﻿kleros.layers.SpectralLinear
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: SpectralLinear
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

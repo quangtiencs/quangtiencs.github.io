@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Variational last layers &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/last_layer';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sparse GP last layers and OOD scores" href="sparse_gp.html" />
+    <link rel="prev" title="Bayesian layers" href="bayesian.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="heads.html">Distribution heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">Constraints and links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standardisation.html">Standardisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Variational last layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse_gp.html">Sparse GP last layers and OOD scores</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="random_features.html">Random Fourier features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_embeddings.html">Numerical embeddings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Variational last layers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="variational-last-layers">
+<span id="last-layer"></span><h1>Variational last layers<a class="headerlink" href="#variational-last-layers" title="Link to this heading">#</a></h1>
+<p>A <a class="reference internal" href="bayesian.html#bayesian"><span class="std std-ref">Bayesian layer</span></a> gives epistemic uncertainty by sampling its weights:
+predictions of several forward passes disagree where the data does not constrain the
+weights. A <strong>last-layer head</strong> keeps a posterior over the weights of the last layer
+only, and integrates over it in closed form. One forward pass returns the predictive
+distribution, training needs no weight samples, and an exported graph serves the
+epistemic uncertainty deterministically.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">VariationalRegressionNormal</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">body</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">SiLU</span><span class="p">(),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">SiLU</span><span class="p">())</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>
+
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">ELBOLoss</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">num_train</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">))</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">y</span><span class="p">)</span>                   <span class="c1"># deterministic: no weight samples</span>
+
+<span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span>                         <span class="c1"># loc, noise_scale, epistemic_scale</span>
+<span class="n">head</span><span class="o">.</span><span class="n">quantiles</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))</span>          <span class="c1"># the predictive interval</span>
+<span class="n">head</span><span class="o">.</span><span class="n">epistemic_stddev</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>                 <span class="c1"># grows away from the training data</span>
+</pre></div>
+</div>
+<p>The heads replace both the projection and the head: their input is the features of the
+layer below (<code class="docutils literal notranslate"><span class="pre">in_features</span></code>), and they own the last linear layer.</p>
+<section id="when-to-use-them">
+<h2>When to use them<a class="headerlink" href="#when-to-use-them" title="Link to this heading">#</a></h2>
+<p>Use a last-layer head when the uncertainty about the model matters at prediction time
+and must be cheap or exported: out-of-distribution flags, active learning, decisions
+that abstain. Compared with <a class="reference internal" href="../api/generated/kleros.layers.BayesianLinear.html#kleros.layers.BayesianLinear" title="kleros.layers.BayesianLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianLinear</span></code></a>, it costs one pass
+instead of one per weight sample and has no sampling noise. Compared with a plain head,
+it adds a quadratic cost in the number of features and the KL term of
+<a class="reference internal" href="../api/generated/kleros.losses.ELBOLoss.html#kleros.losses.ELBOLoss" title="kleros.losses.ELBOLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELBOLoss</span></code></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Head</p></th>
+<th class="head"><p>Use for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a></p></td>
+<td><p>regression; noise and epistemic scales served</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a></p></td>
+<td><p>regression with few samples: the noise level is uncertain too</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical" title="kleros.layers.VariationalDiscriminativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalDiscriminativeClassificationCategorical</span></code></a></p></td>
+<td><p>classification, logits with a posterior</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalGenerativeClassificationCategorical.html#kleros.layers.VariationalGenerativeClassificationCategorical" title="kleros.layers.VariationalGenerativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalGenerativeClassificationCategorical</span></code></a></p></td>
+<td><p>classification by class-conditional Gaussians, exact predictive and a fitted
+feature density</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<p>In standardised units, with features <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\(\tilde\phi = (\phi, 1)\)</span>, a
+weight row has the prior <span class="math notranslate nohighlight">\(N(0, D_s^2)\)</span>, <span class="math notranslate nohighlight">\(D_s = \operatorname{diag}(s)\)</span>, with
+<code class="docutils literal notranslate"><span class="pre">prior_scale</span></code> for the weights and <code class="docutils literal notranslate"><span class="pre">bias_prior_scale</span></code> for the bias, and the posterior</p>
+<div class="math notranslate nohighlight">
+\[q(w) = N(m, D_s \tilde L \tilde L^\top D_s),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\tilde L\)</span> is lower triangular (<code class="docutils literal notranslate"><span class="pre">covariance=&quot;dense&quot;</span></code>) or diagonal. It is
+unit-free: <span class="math notranslate nohighlight">\(\tilde L = I\)</span> is the prior. The KL divergence is then a sum of
+non-negative terms, <span class="math notranslate nohighlight">\(\tfrac12 [\sum_i \varphi(\tilde d_i^2) + \sum_{i&gt;k} \tilde
+L_{ik}^2 + \|m \oslash s\|^2]\)</span> with <span class="math notranslate nohighlight">\(\varphi(r) = r - 1 - \log r\)</span>, accurate in
+float32 near the prior, and the epistemic variance of an output is the sum of squares
+<span class="math notranslate nohighlight">\(\|\tilde L^\top (s \odot \tilde\phi)\|^2\)</span>.</p>
+<p>For regression, the expected log likelihood under the posterior is exact,</p>
+<div class="math notranslate nohighlight">
+\[E_q \log N(y \mid w^\top\tilde\phi, \sigma^2) = \log N(y \mid \mu, \sigma^2)
+- \tfrac12 e^2 / \sigma^2,\]</div>
+<p>so <code class="docutils literal notranslate"><span class="pre">train_nll</span></code> is a deterministic bound, and the predictive distribution is
+<span class="math notranslate nohighlight">\(N(\mu, \sqrt{\sigma^2 + e^2})\)</span>. With several outputs, <code class="docutils literal notranslate"><span class="pre">shared_covariance=True</span></code>
+shares <span class="math notranslate nohighlight">\(\tilde L\)</span> and learns one scale per output; it is as accurate as one
+covariance per output and costs <span class="math notranslate nohighlight">\(E\)</span> times less. At the optimum of the bound, the
+posterior is the exact Bayesian linear regression posterior of the features, which the
+tests check.</p>
+<p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a> adds a Gamma posterior over the
+noise precision. Its shape has a closed-form optimum, <span class="math notranslate nohighlight">\(a_0 + n / (2 w)\)</span> for
+<code class="docutils literal notranslate"><span class="pre">num_train</span></code> <span class="math notranslate nohighlight">\(n\)</span> and <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code> <span class="math notranslate nohighlight">\(w\)</span>, so the predictive is a Student-t
+with <span class="math notranslate nohighlight">\(2 a_0 + n/w\)</span> degrees of freedom: wide tails with few samples, a normal one
+with many. It is not a model for heavy-tailed noise; use
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> for that.</p>
+<p>For classification,
+<a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical" title="kleros.layers.VariationalDiscriminativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalDiscriminativeClassificationCategorical</span></code></a> shares one
+covariance among the logits, trains with the Jensen bound <span class="math notranslate nohighlight">\(-\bar z_y +
+\operatorname{logsumexp}(\bar z) + \tfrac12 v\)</span>, and serves the mean-field probabilities
+<a class="footnote-reference brackets" href="#id10" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> <span class="math notranslate nohighlight">\(\operatorname{softmax}(\bar z/\sqrt{1 + \lambda_K v})\)</span>, <span class="math notranslate nohighlight">\(\lambda_K =
+\tfrac{\pi}{8}\tfrac{K}{K - 1}\)</span>, the probit approximation for two classes.
+<a class="reference internal" href="../api/generated/kleros.layers.VariationalGenerativeClassificationCategorical.html#kleros.layers.VariationalGenerativeClassificationCategorical" title="kleros.layers.VariationalGenerativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalGenerativeClassificationCategorical</span></code></a> models
+<span class="math notranslate nohighlight">\(\phi \mid y = k \sim N(\mu_k, \Sigma)\)</span> with a posterior over the means, and its
+probabilities are exact under the posterior.</p>
+</section>
+<section id="choosing-prior-scale">
+<h2>Choosing <code class="docutils literal notranslate"><span class="pre">prior_scale</span></code><a class="headerlink" href="#choosing-prior-scale" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">prior_scale=None</span></code> means <span class="math notranslate nohighlight">\(1/\sqrt{D}\)</span>, which assumes features of order 1 per
+dimension, so that the prior spread of the output is about one target spread. Features
+of another scale need their own: random Fourier features
+<span class="math notranslate nohighlight">\(\sqrt{2/R}\,a\cos(\cdot)\)</span> need <span class="math notranslate nohighlight">\(1/a\)</span>, as a Gaussian process of amplitude 1,
+so a head on <a class="reference internal" href="../api/generated/kleros.layers.RandomFourierFeatures.html#kleros.layers.RandomFourierFeatures" title="kleros.layers.RandomFourierFeatures"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomFourierFeatures</span></code></a> takes <code class="docutils literal notranslate"><span class="pre">prior_scale=1.0</span></code>
+(<a class="reference internal" href="random_features.html#random-features"><span class="std std-ref">Random Fourier features</span></a>). On the regression example of <a class="footnote-reference brackets" href="#id9" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> with such features, the
+default underfits (test NLL 0.46) and <code class="docutils literal notranslate"><span class="pre">prior_scale=1</span></code> fits best (−1.41), with an
+epistemic spread that grows in a gap of the data. The first call of the loss warns when
+the prior spread on the batch is outside <span class="math notranslate nohighlight">\([0.1, 10]\)</span> and suggests a value.</p>
+</section>
+<section id="fitting-the-posterior-for-fixed-features">
+<span id="last-layer-fit"></span><h2>Fitting the posterior for fixed features<a class="headerlink" href="#fitting-the-posterior-for-fixed-features" title="Link to this heading">#</a></h2>
+<p>For fixed features and a fixed noise level, the bound of
+<a class="reference internal" href="../api/generated/kleros.losses.ELBOLoss.html#kleros.losses.ELBOLoss" title="kleros.losses.ELBOLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELBOLoss</span></code></a> is a quadratic in the posterior mean of
+<a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a> and a convex function of its
+covariance, so its optimum is known: the posterior of Bayesian linear regression <a class="footnote-reference brackets" href="#id12" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>,
+with the prior scaled by <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code>. Gradient descent approaches it slowly, the
+covariance most of all.
+<a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal.fit_posterior_" title="kleros.layers.VariationalRegressionNormal.fit_posterior_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_posterior_()</span></code></a> computes it from the
+features in one pass over the data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">fit_posterior_</span><span class="p">((</span><span class="n">backbone</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It writes the existing posterior parameters (<code class="docutils literal notranslate"><span class="pre">weight_loc</span></code>, <code class="docutils literal notranslate"><span class="pre">bias_loc</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scale_tril_raw</span></code>, <code class="docutils literal notranslate"><span class="pre">cov_log_scale</span></code>) and nothing else: no parameter is added, the
+<code class="docutils literal notranslate"><span class="pre">state_dict</span></code> and the exported graph keep their layout. It is one natural-gradient step
+of size 1 <a class="footnote-reference brackets" href="#id13" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
+<ul class="simple">
+<li><p><strong>After training</strong>, on the training features: optional, and cheap (0.03 to 0.16 s
+for 4000 rows). In design 0016 it lowered the test NLL in 39 of 40 runs, by medians
+of 0.003 to 0.06 nats per task, most after short training. Fit again whenever the
+layers below change.</p></li>
+<li><p><strong>In place of training the head</strong>, when the features are fixed: a
+<a class="reference internal" href="../api/generated/kleros.layers.RandomFourierFeatures.html#kleros.layers.RandomFourierFeatures" title="kleros.layers.RandomFourierFeatures"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomFourierFeatures</span></code></a> layer with a set lengthscale, or a
+frozen backbone. On 256 random features of 4000 rows it took 0.04 s, and Adam had
+not reached it after 16 000 steps (58 s, test NLL 0.360 against 0.337). Pass
+<code class="docutils literal notranslate"><span class="pre">fit_noise=True</span></code> to set the noise level too, by alternating with the posterior
+(EM).</p></li>
+<li><p><strong>Not during training</strong>: refitting every epoch was worse than Adam alone after 500
+steps.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">fit_noise</span></code> is off by default because a backbone trained with the head fits its
+training features, and the noise refitted on them came out below its true value (0.289
+against 0.30 in design 0016). <code class="docutils literal notranslate"><span class="pre">num_train</span></code> and <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code> are those of the loss;
+<code class="docutils literal notranslate"><span class="pre">num_train=None</span></code> takes the rows of the batches. Masks work as in the loss. Targets are
+standardised with the head’s statistics: per-row statistics passed to <code class="docutils literal notranslate"><span class="pre">forward</span></code> and
+per-sample weights are not supported. The statistics are float64 on the CPU, even for a
+head on MPS, which has no float64: in float32 the solve failed for nearly collinear
+features. They hold <span class="math notranslate nohighlight">\(E\,n^2\)</span> floats, with <span class="math notranslate nohighlight">\(n\)</span> the number of features plus
+one, and the solve costs <span class="math notranslate nohighlight">\(O(E\,n^3)\)</span>. The sparse GP heads have their own
+(<a class="reference internal" href="sparse_gp.html#sparse-gp-fit"><span class="std std-ref">Fitting q(u) for fixed features</span></a>).</p>
+<p>The other heads fit the same way, with the same call (design 0020):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT.fit_posterior_" title="kleros.layers.VariationalRegressionStudentT.fit_posterior_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_posterior_()</span></code></a> uses the head’s
+own <code class="docutils literal notranslate"><span class="pre">num_train</span></code> and <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code>. Its weights are fitted as above; with
+<code class="docutils literal notranslate"><span class="pre">fit_noise=True</span></code> the noise alternates with them in closed form, the Gamma prior of
+the noise precision counting as <span class="math notranslate nohighlight">\(2 a_0\)</span> rows (variational EM <a class="footnote-reference brackets" href="#id14" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>).</p></li>
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical.fit_posterior_" title="kleros.layers.VariationalDiscriminativeClassificationCategorical.fit_posterior_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_posterior_()</span></code></a>
+has no closed form for its means, but its bound is convex in them and its
+covariance is closed form, <span class="math notranslate nohighlight">\(C^{-1} = I + G / (\beta E K)\)</span> with <span class="math notranslate nohighlight">\(G\)</span> the
+sum of <span class="math notranslate nohighlight">\(u u^\top\)</span> over the features of the head. The means are found by
+majorize-minimize steps: Böhning’s bound on the curvature of the cross-entropy <a class="footnote-reference brackets" href="#id15" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>
+turns each step into a quadratic with a fixed matrix, so the bound never rises, and
+SQUAREM extrapolation <a class="footnote-reference brackets" href="#id16" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> cuts the steps to 15 to 40. The features of the batches are
+kept for the call, <span class="math notranslate nohighlight">\(N n\)</span> floats (2.5 MB for 10 000 rows of 64 float32
+features). It warns if <code class="docutils literal notranslate"><span class="pre">max_iter=1000</span></code> steps do not converge.</p></li>
+</ul>
+<p>In design 0020, after joint training, the classification fit lowered the test NLL in 36
+of 40 runs (spirals and MNIST, both classification heads), by up to 0.05 nats; on fixed
+features it reached a lower bound than Adam after 16 000 steps in every run, in 0.01 to
+0.1 s against 20 to 72 s, with a test NLL within 0.025 nats of Adam’s. The generative
+head has no fit: its conditional bound has no tractable optimum, and refitting its
+class Gaussians to the features’ likelihood made it overconfident (design 0020, D5).</p>
+</section>
+<section id="out-of-distribution-scores">
+<span id="last-layer-density"></span><h2>Out-of-distribution scores<a class="headerlink" href="#out-of-distribution-scores" title="Link to this heading">#</a></h2>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_variational_classification.html"><img alt="../_images/sphx_glr_plot_variational_classification_001.png" src="../_images/sphx_glr_plot_variational_classification_001.png" />
+</a>
+</figure>
+<p>Each classification head has scores that rank out-of-distribution inputs below the data,
+where the maximum probability of a plain softmax fails (in
+<a class="reference internal" href="../auto_examples/plot_variational_classification.html#sphx-glr-auto-examples-plot-variational-classification-py"><span class="std std-ref">Out-of-distribution scores: variational classification heads</span></a>, it is exactly 1 on
+most of the data and on every point outside it, an AUROC of 0.51):</p>
+<ul>
+<li><p>the discriminative head’s <code class="docutils literal notranslate"><span class="pre">epistemic_stddev</span></code>, the distance from one ellipsoid around
+the training features. It needs enough features: with 16 features it missed points
+between the classes, and the export warns below 64.</p></li>
+<li><p>the generative head’s <code class="docutils literal notranslate"><span class="pre">feature_log_density</span></code>, a mixture with one Gaussian per class,
+fitted after training by maximum likelihood, as deep deterministic uncertainty <a class="footnote-reference brackets" href="#id11" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">estimate_feature_density_</span><span class="p">((</span><span class="n">backbone</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">)</span>
+<span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_onnx</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"clf.onnx"</span><span class="p">,</span> <span class="n">summaries</span><span class="o">=</span><span class="p">(</span><span class="s2">"probs"</span><span class="p">,</span> <span class="s2">"feature_log_density"</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>On MNIST against FashionMNIST its AUROC is 0.97–0.98, the best score measured in
+design 0002. The density is fitted after training because conditional training does
+not fit it: the trained <code class="docutils literal notranslate"><span class="pre">logsumexp</span></code> of the logits ranked FashionMNIST above MNIST
+(AUROC 0.31). Fit it again whenever the layers below change. Without it, <code class="docutils literal notranslate"><span class="pre">probs</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mode</span></code> work as usual.</p>
+</li>
+</ul>
+</section>
+<section id="regression">
+<h2>Regression<a class="headerlink" href="#regression" title="Link to this heading">#</a></h2>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_variational_last_layer.html"><img alt="../_images/sphx_glr_plot_variational_last_layer_001.png" src="../_images/sphx_glr_plot_variational_last_layer_001.png" />
+</a>
+</figure>
+<p>In <a class="reference internal" href="../auto_examples/plot_variational_last_layer.html#sphx-glr-auto-examples-plot-variational-last-layer-py"><span class="std std-ref">Epistemic uncertainty without sampling: a variational last layer</span></a>, the variational head
+and a <a class="reference internal" href="../api/generated/kleros.layers.BayesianLinear.html#kleros.layers.BayesianLinear" title="kleros.layers.BayesianLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianLinear</span></code></a> last layer agree with a plain head near the
+data and widen beyond it (90 % widths 0.88 and 0.74 against 0.08); the variational head
+does it in one pass.</p>
+</section>
+<section id="costs-and-limits">
+<h2>Costs and limits<a class="headerlink" href="#costs-and-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A dense covariance has <span class="math notranslate nohighlight">\(D(D + 1)/2\)</span> weights, <span class="math notranslate nohighlight">\(O(D^2)\)</span> work per sample, and
+one matmul against the factors side by side, so no <span class="math notranslate nohighlight">\(B \times D \times D\)</span> tensor
+is formed. With <code class="docutils literal notranslate"><span class="pre">shared_covariance=False</span></code> each output has its own: <span class="math notranslate nohighlight">\(E\,D^2/2\)</span>
+weights, two billion for <span class="math notranslate nohighlight">\(D = 2048\)</span> and <span class="math notranslate nohighlight">\(E = 1000\)</span>. Use the shared or the
+diagonal covariance for wide outputs.</p></li>
+<li><p>The generative head computes <span class="math notranslate nohighlight">\(\phi - m_k\)</span> for every class, <span class="math notranslate nohighlight">\(B K D\)</span> floats,
+and its fitted density stores <span class="math notranslate nohighlight">\(K D^2\)</span>.</p></li>
+<li><p>Every last-layer method measures how far the features are from the training features.
+Where the features interpolate linearly, in a gap between clusters of data, the
+epistemic spread grows little; distance-aware features fix this:
+<a class="reference internal" href="spectral.html#spectral"><span class="std std-ref">spectral layers</span></a> in the backbone, and
+<a class="reference internal" href="random_features.html#random-features"><span class="std std-ref">random Fourier features</span></a> between it and the head.</p></li>
+<li><p>The discriminative probabilities are an approximation: mean KL to Monte Carlo of 3e-4
+to 3e-3 for up to 10 classes, up to 0.1 for 100 classes with logit variances above 1,
+where the export warns. Its served draws (<code class="docutils literal notranslate"><span class="pre">noise_input=True</span></code>) are exact.</p></li>
+<li><p>One covariance shared by the classes gives every class the same epistemic width, so
+rare classes look more certain than they are; the first loss call warns when a batch
+is very imbalanced. The generative head has one covariance per class.</p></li>
+<li><p><a class="reference internal" href="../api/generated/kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> refuses these heads: without the KL divergence their
+covariance collapses. <a class="reference internal" href="../api/generated/kleros.infer.mc_predict.html#kleros.infer.mc_predict" title="kleros.infer.mc_predict"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.infer.mc_predict()</span></code></a> refuses a model whose only
+Bayesian modules are last-layer heads, because every pass agrees.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
+<p>J. Harrison, J. Willes and J. Snoek, “Variational Bayesian last layers”, ICLR
+2024. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2404.11599">arXiv:2404.11599</a></p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">2</a><span class="fn-bracket">]</span></span>
+<p>Z. Lu, E. Ie and F. Sha, “Mean-field approximation to Gaussian-softmax integral
+with application to uncertainty estimation”, 2020. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2006.07584">arXiv:2006.07584</a></p>
+</aside>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">3</a><span class="fn-bracket">]</span></span>
+<p>J. Mukhoti, A. Kirsch, J. van Amersfoort, P. H. S. Torr and Y. Gal, “Deep
+deterministic uncertainty: a new simple baseline”, CVPR 2023. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2102.11582">arXiv:2102.11582</a></p>
+</aside>
+<aside class="footnote brackets" id="id12" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">4</a><span class="fn-bracket">]</span></span>
+<p>C. E. Rasmussen and C. K. I. Williams, “Gaussian Processes for Machine
+Learning”, MIT Press, 2006, §2.1.1. <a class="extlink-doi reference external" href="https://doi.org/10.7551/mitpress/3206.001.0001">doi:10.7551/mitpress/3206.001.0001</a></p>
+</aside>
+<aside class="footnote brackets" id="id13" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">5</a><span class="fn-bracket">]</span></span>
+<p>H. Salimbeni, S. Eleftheriadis and J. Hensman, “Natural gradients in practice:
+non-conjugate variational inference in Gaussian process models”, AISTATS 2018.
+<a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1803.09151">arXiv:1803.09151</a></p>
+</aside>
+<aside class="footnote brackets" id="id14" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">6</a><span class="fn-bracket">]</span></span>
+<ol class="upperalpha simple" start="3">
+<li><ol class="upperalpha simple" start="13">
+<li><p>Bishop, “Pattern Recognition and Machine Learning”, Springer, 2006, §10.1.</p></li>
+</ol>
+</li>
+</ol>
+</aside>
+<aside class="footnote brackets" id="id15" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">7</a><span class="fn-bracket">]</span></span>
+<p>D. Böhning, “Multinomial logistic regression algorithm”, Annals of the Institute
+of Statistical Mathematics 44, 1992. <a class="extlink-doi reference external" href="https://doi.org/10.1007/BF00048682">doi:10.1007/BF00048682</a></p>
+</aside>
+<aside class="footnote brackets" id="id16" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">8</a><span class="fn-bracket">]</span></span>
+<p>R. Varadhan and C. Roland, “Simple and globally convergent methods for
+accelerating the convergence of any EM algorithm”, Scandinavian Journal of
+Statistics 35, 2008. <a class="extlink-doi reference external" href="https://doi.org/10.1111/j.1467-9469.2007.00585.x">doi:10.1111/j.1467-9469.2007.00585.x</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="bayesian.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bayesian layers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sparse_gp.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Sparse GP last layers and OOD scores</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-them">When to use them</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-prior-scale">Choosing <code class="docutils literal notranslate"><span class="pre">prior_scale</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-the-posterior-for-fixed-features">Fitting the posterior for fixed features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#out-of-distribution-scores">Out-of-distribution scores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression">Regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#costs-and-limits">Costs and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/last_layer.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

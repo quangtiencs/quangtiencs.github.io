@@ -1,0 +1,9 @@
+﻿kleros.layers.InverseWishart
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: InverseWishart
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

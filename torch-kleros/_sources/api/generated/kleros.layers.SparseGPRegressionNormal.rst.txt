@@ -1,0 +1,9 @@
+﻿kleros.layers.SparseGPRegressionNormal
+======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: SparseGPRegressionNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

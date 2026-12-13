@@ -1,0 +1,6 @@
+﻿kleros.constraints.get
+======================
+
+.. currentmodule:: kleros.constraints
+
+.. autofunction:: get

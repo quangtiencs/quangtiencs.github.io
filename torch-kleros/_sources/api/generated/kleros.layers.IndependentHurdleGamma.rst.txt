@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentHurdleGamma
+====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentHurdleGamma
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.TabMBackbone
+==========================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: TabMBackbone
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

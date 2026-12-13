@@ -1,0 +1,9 @@
+﻿kleros.layers.LinearEnsemble
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: LinearEnsemble
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

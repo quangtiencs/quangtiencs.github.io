@@ -1,0 +1,9 @@
+﻿kleros.layers.Wishart
+=====================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: Wishart
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

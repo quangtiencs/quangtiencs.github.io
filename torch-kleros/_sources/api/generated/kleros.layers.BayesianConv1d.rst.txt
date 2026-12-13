@@ -1,0 +1,9 @@
+﻿kleros.layers.BayesianConv1d
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: BayesianConv1d
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

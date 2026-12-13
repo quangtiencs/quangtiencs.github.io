@@ -1,0 +1,9 @@
+﻿kleros.layers.Dirichlet
+=======================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: Dirichlet
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

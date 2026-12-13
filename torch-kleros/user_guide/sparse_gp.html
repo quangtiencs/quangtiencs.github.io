@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sparse GP last layers and OOD scores &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/sparse_gp';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Spectral layers" href="spectral.html" />
+    <link rel="prev" title="Variational last layers" href="last_layer.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="heads.html">Distribution heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">Constraints and links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standardisation.html">Standardisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="last_layer.html">Variational last layers</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Sparse GP last layers and OOD scores</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="random_features.html">Random Fourier features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_embeddings.html">Numerical embeddings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Sparse GP last layers and OOD scores</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="sparse-gp-last-layers-and-ood-scores">
+<span id="sparse-gp"></span><h1>Sparse GP last layers and OOD scores<a class="headerlink" href="#sparse-gp-last-layers-and-ood-scores" title="Link to this heading">#</a></h1>
+<p>A model is often asked about inputs unlike its training data: a new kind of customer,
+a sensor reading outside its range, an image from another camera. Its prediction there
+is a guess. A <strong>sparse GP last layer</strong> replaces the last layer of the network by a
+Gaussian process on the features. Its uncertainty grows with the distance from the
+training features in every direction, and it serves an <strong>OOD score</strong> next to the
+prediction, from one deterministic forward pass that exports to ONNX. Data scientists
+can reuse the score downstream: to filter inputs, to defer them to a human, or to
+monitor drift.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">backbone</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">SpectralLinear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">coeff</span><span class="o">=</span><span class="mf">0.95</span><span class="p">),</span>
+    <span class="o">*</span><span class="p">[</span><span class="n">Block</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)],</span>          <span class="c1"># x + relu(SpectralLinear(x))</span>
+<span class="p">)</span>
+<span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">SparseGPRegressionNormal</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">init_inducing_</span><span class="p">(</span><span class="n">backbone</span><span class="p">(</span><span class="n">x_train</span><span class="p">[:</span><span class="mi">5000</span><span class="p">]))</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">backbone</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>
+
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">ELBOLoss</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">num_train</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">))</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()(</span><span class="n">x_new</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">quantiles</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))</span>          <span class="c1"># the predictive interval</span>
+<span class="n">head</span><span class="o">.</span><span class="n">ood_score</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>                        <span class="c1"># 0 on the data, 1 far from it</span>
+</pre></div>
+</div>
+<section id="when-to-use-them">
+<h2>When to use them<a class="headerlink" href="#when-to-use-them" title="Link to this heading">#</a></h2>
+<p>Use a sparse GP head when inputs may fall outside the training data and the model must
+say so, from a single forward pass. It is the method of DUE <a class="footnote-reference brackets" href="#id6" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: a residual backbone of
+<a class="reference internal" href="spectral.html#spectral"><span class="std std-ref">spectral layers</span></a>, which keeps distances between inputs in the features,
+and a GP last layer, which turns the distance to the training features into
+uncertainty.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Head</p></th>
+<th class="head"><p>Use for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal" title="kleros.layers.SparseGPRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPRegressionNormal</span></code></a></p></td>
+<td><p>regression with an OOD score; noise and epistemic scales served</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical" title="kleros.layers.SparseGPClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPClassificationCategorical</span></code></a></p></td>
+<td><p>classification with the predictive entropy and a fitted feature density</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Compared with <a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a>, whose epistemic term
+is the distance from one ellipsoid around all the training features, the GP measures
+the distance to the nearest training features, so inputs between clusters of data score
+higher too. It costs <span class="math notranslate nohighlight">\(O(MD + M^2)\)</span> per sample instead of <span class="math notranslate nohighlight">\(O(D^2)\)</span>.
+<a class="reference internal" href="random_features.html#random-features"><span class="std std-ref">Random Fourier features</span></a> under a variational head are a third
+option: they also widen between clusters and need no inducing points, but their
+uncertainty does not return to the prior far from the data, and they serve no OOD score.</p>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_sparse_gp_regression.html"><img alt="../_images/sphx_glr_plot_sparse_gp_regression_001.png" src="../_images/sphx_glr_plot_sparse_gp_regression_001.png" />
+</a>
+</figure>
+<p>In <a class="reference internal" href="../auto_examples/plot_sparse_gp_regression.html#sphx-glr-auto-examples-plot-sparse-gp-regression-py"><span class="std std-ref">Out-of-distribution scores for regression: a sparse GP last layer</span></a>, on DUE’s toy regression,
+both heads rank every input in a gap between the clusters and beyond them above the test
+inputs. The GP head’s score in the gap is about 70 times its median on the data (the
+variational head’s epistemic scale, 3 times), it reaches 1 beyond the data, and its test
+NLL is lower (−0.47 against 0.52).</p>
+</section>
+<section id="classification-unfamiliar-or-ambiguous">
+<span id="sparse-gp-classification"></span><h2>Classification: unfamiliar or ambiguous<a class="headerlink" href="#classification-unfamiliar-or-ambiguous" title="Link to this heading">#</a></h2>
+<p>A classifier that is unsure may face an ambiguous input, between classes whose labels
+overlap, or an unfamiliar one, unlike the training data.
+<a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical" title="kleros.layers.SparseGPClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPClassificationCategorical</span></code></a> serves both signals from one
+forward pass:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical.entropy" title="kleros.layers.SparseGPClassificationCategorical.entropy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">entropy()</span></code></a> of the predictive
+probabilities, high for both kinds of input;</p></li>
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical.feature_log_density" title="kleros.layers.SparseGPClassificationCategorical.feature_log_density"><code class="xref py py-meth docutils literal notranslate"><span class="pre">feature_log_density()</span></code></a>, after
+<a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical.estimate_feature_density_" title="kleros.layers.SparseGPClassificationCategorical.estimate_feature_density_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_feature_density_()</span></code></a>
+has fitted one Gaussian per class to the training features, as deep deterministic
+uncertainty <a class="footnote-reference brackets" href="#id8" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>: low only for unfamiliar inputs.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">SparseGPClassificationCategorical</span><span class="p">(</span>
+    <span class="n">in_features</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">num_categories</span><span class="o">=</span><span class="mi">10</span>
+<span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">init_inducing_</span><span class="p">(</span><span class="n">backbone</span><span class="p">(</span><span class="n">x_train</span><span class="p">[:</span><span class="mi">5000</span><span class="p">]))</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">backbone</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>
+<span class="c1"># ... train with kleros.losses.ELBOLoss(head, model, num_train=len(y_train)) ...</span>
+<span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">estimate_feature_density_</span><span class="p">([(</span><span class="n">backbone</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">])</span>
+<span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">entropy</span><span class="p">(</span><span class="n">params</span><span class="p">),</span> <span class="n">head</span><span class="o">.</span><span class="n">feature_log_density</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature density</p></th>
+<th class="head"><p>Entropy</p></th>
+<th class="head"><p>Reading</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>low</p></td>
+<td><p>any</p></td>
+<td><p>unfamiliar input: do not trust the prediction</p></td>
+</tr>
+<tr class="row-odd"><td><p>high</p></td>
+<td><p>high</p></td>
+<td><p>familiar but ambiguous: defer to a human</p></td>
+</tr>
+<tr class="row-even"><td><p>high</p></td>
+<td><p>low</p></td>
+<td><p>trustworthy prediction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Choose both thresholds on held-out data; <a class="reference internal" href="#sparse-gp-rank"><span class="std std-ref">ood_rank</span></a> makes the
+density threshold a share of validation inputs. The head’s <code class="docutils literal notranslate"><span class="pre">ood_score</span></code> is served too,
+but on MNIST against FashionMNIST the feature density separated the two better (AUROC
+0.99 against 0.94, design 0006).</p>
+<p><code class="docutils literal notranslate"><span class="pre">expected_nll</span></code> chooses the training objective; prediction and export are the same.
+<code class="docutils literal notranslate"><span class="pre">&quot;jensen&quot;</span></code> (the default) is a bound on the expected log likelihood that penalises the
+latent variance everywhere, so the features cover the training data tightly: the better
+density score. <code class="docutils literal notranslate"><span class="pre">&quot;delta&quot;</span></code>, a second-order approximation that is not a bound, leaves the
+variance free where the prediction is confident, as Monte Carlo training does: the
+better entropy (AUROC 0.94 against 0.86 on the same task).</p>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_sparse_gp_classification.html"><img alt="../_images/sphx_glr_plot_sparse_gp_classification_001.png" src="../_images/sphx_glr_plot_sparse_gp_classification_001.png" />
+</a>
+</figure>
+<p>In <a class="reference internal" href="../auto_examples/plot_sparse_gp_classification.html#sphx-glr-auto-examples-plot-sparse-gp-classification-py"><span class="std std-ref">Unfamiliar or ambiguous? A sparse GP classifier</span></a> the variational
+discriminative head stays confident outside the data, while the GP head’s entropy rises
+there and its feature density separates both the outside and the hole between the
+classes.</p>
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<p>In standardised units, each output of the regression head is a Gaussian process
+<span class="math notranslate nohighlight">\(f_j \sim GP(c_j, k)\)</span> plus Gaussian noise; each logit of the classification head
+is a Gaussian process. The kernel is <span class="math notranslate nohighlight">\(k(\phi, \phi') = \sigma_0^2
+\rho(\lVert \phi - \phi' \rVert / \ell)\)</span>, with the correlation <span class="math notranslate nohighlight">\(\rho\)</span> chosen by
+<code class="docutils literal notranslate"><span class="pre">kernel=</span></code>: the RBF (the default) or a Matérn kernel (see
+<a class="reference internal" href="#sparse-gp-kernel"><span class="std std-ref">Choosing the kernel</span></a> below).</p>
+<p>An exact GP costs <span class="math notranslate nohighlight">\(O(N^3)\)</span> in the training set size. A sparse variational GP <a class="footnote-reference brackets" href="#id7" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>
+keeps a posterior over the values <span class="math notranslate nohighlight">\(u_j = f_j(Z)\)</span> at <span class="math notranslate nohighlight">\(M\)</span> <strong>inducing points</strong>
+<span class="math notranslate nohighlight">\(Z\)</span> only, whitened as <span class="math notranslate nohighlight">\(u_j = L v_j\)</span> with <span class="math notranslate nohighlight">\(L L^\top = K_{ZZ}\)</span> and
+<span class="math notranslate nohighlight">\(q(v_j) = N(m_j, S)\)</span>. With <span class="math notranslate nohighlight">\(a = L^{-1} k(Z, \phi)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mu_j(\phi) = c_j + a^\top m_j, \qquad
+\sigma_f^2(\phi) = \sigma_0^2 - \lVert a \rVert^2 + \lVert L_S^\top a \rVert^2,\]</div>
+<p>and the score is</p>
+<div class="math notranslate nohighlight">
+\[\text{ood\_score}(\phi) = \min\left(1, \sigma_f^2(\phi) / \sigma_0^2\right),\]</div>
+<p>the share of the prior variance that the training data has not explained: 0 on
+well-covered training features, 1 where only the prior remains. It has no units.
+<a class="reference internal" href="../api/generated/kleros.losses.ELBOLoss.html#kleros.losses.ELBOLoss" title="kleros.losses.ELBOLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">ELBOLoss</span></code></a> maximises the evidence lower bound, which learns the
+inducing points, <span class="math notranslate nohighlight">\(\ell\)</span>, <span class="math notranslate nohighlight">\(\sigma_0\)</span>, the noise and <span class="math notranslate nohighlight">\(q\)</span> together: the
+expected log likelihood is exact, and the KL divergence is
+<span class="math notranslate nohighlight">\(\tfrac{J}{2}(\operatorname{tr} S - M - \log |S|) + \tfrac12 \sum_j \lVert m_j
+\rVert^2\)</span>.</p>
+<p>The outputs and the logits share <span class="math notranslate nohighlight">\(\ell\)</span>, <span class="math notranslate nohighlight">\(\sigma_0\)</span> and <span class="math notranslate nohighlight">\(S\)</span>, so they
+share one score; for the classification head it also keeps the mean-field probabilities
+<span class="math notranslate nohighlight">\(\mathrm{softmax}(\mu / \sqrt{1 + \lambda_K \sigma_f^2})\)</span> accurate.
+The lengthscale is isotropic: a lengthscale per feature would let the head ignore
+directions, and inputs that differ only along them would look familiar.</p>
+<p><strong>Inducing points</strong> are variational parameters, not a model choice: the model stays
+the full GP, and more points never lower the optimal bound. They only need to start
+where the features are.
+<a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal.init_inducing_" title="kleros.layers.SparseGPRegressionNormal.init_inducing_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init_inducing_()</span></code></a> draws
+<code class="docutils literal notranslate"><span class="pre">num_inducing</span></code> training features at random and sets <span class="math notranslate nohighlight">\(\ell\)</span> to their mean
+distance. A point that lands far from the data keeps the prior there: it wastes
+capacity but creates no false confidence. Random draws were as good as k-means in
+design 0006, and need no clustering.</p>
+</section>
+<section id="choosing-the-kernel">
+<span id="sparse-gp-kernel"></span><h2>Choosing the kernel<a class="headerlink" href="#choosing-the-kernel" title="Link to this heading">#</a></h2>
+<p>The kernel says how quickly the function may change between two features. With
+<span class="math notranslate nohighlight">\(r = \lVert \phi - \phi' \rVert / \ell\)</span>, the three choices are <a class="footnote-reference brackets" href="#id9" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p>
+<div class="math notranslate nohighlight">
+\[\rho_{\text{rbf}}(r) = e^{-r^2 / 2}, \qquad
+\rho_{5/2}(r) = (1 + \sqrt{5} r + \tfrac53 r^2) e^{-\sqrt{5} r}, \qquad
+\rho_{3/2}(r) = (1 + \sqrt{3} r) e^{-\sqrt{3} r}.\]</div>
+<p>The RBF (<code class="docutils literal notranslate"><span class="pre">kernel=&quot;rbf&quot;</span></code>) describes infinitely differentiable functions,
+<code class="docutils literal notranslate"><span class="pre">&quot;matern52&quot;</span></code> twice and <code class="docutils literal notranslate"><span class="pre">&quot;matern32&quot;</span></code> once differentiable ones: those may bend
+sharply, as a target with kinks does. The Matérn kernels cost the same, and their
+<span class="math notranslate nohighlight">\(K_{ZZ}\)</span> is far better conditioned (10 to 10⁶ times in design 0014).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">SparseGPRegressionNormal</span><span class="p">(</span>
+    <span class="n">in_features</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="s2">"matern52"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>What design 0014 measured, with the same training for each kernel:</p>
+<ul class="simple">
+<li><p><strong>Behind a spectral backbone</strong>, the use these heads are built for, <code class="docutils literal notranslate"><span class="pre">&quot;matern52&quot;</span></code>
+had a test NLL of −0.47 against −0.28 for the RBF over ten seeds, and an RMSE of
+0.107 against 0.156; <code class="docutils literal notranslate"><span class="pre">&quot;matern32&quot;</span></code> had −0.36, with the smallest spread between
+seeds, and twice the epistemic spread of the RBF in the gap between two clusters.</p></li>
+<li><p><strong>On raw inputs</strong>, the RBF fitted a smooth target best (NLL 0.95 against 0.99 and
+1.02, on every seed), and the Matérn kernels a target with kinks and a jump (0.31
+against 0.34, on every seed). On a tabular dataset the three agreed.</p></li>
+<li><p><strong>Out-of-distribution inputs.</strong> On raw two-dimensional inputs the Matérn kernels
+raised the AUROC of <code class="docutils literal notranslate"><span class="pre">ood_score</span></code> for the hole between three classes from 0.82 to
+0.92, and lowered that of the entropy outside the data from 0.98 to 0.88–0.93.
+Behind a backbone <code class="docutils literal notranslate"><span class="pre">ood_score</span></code> was the same for the three, and the Matérn kernels
+raised the AUROC of the entropy outside overlapping classes from 0.59 to 0.67–0.72.</p></li>
+</ul>
+<p>So try <code class="docutils literal notranslate"><span class="pre">&quot;matern52&quot;</span></code> behind a backbone, and keep <code class="docutils literal notranslate"><span class="pre">&quot;rbf&quot;</span></code> for smooth functions of a
+few raw inputs. The default stays <code class="docutils literal notranslate"><span class="pre">&quot;rbf&quot;</span></code>. The kernel is not saved in the
+<code class="docutils literal notranslate"><span class="pre">state_dict</span></code>: build the head with the same <code class="docutils literal notranslate"><span class="pre">kernel</span></code> before loading one.</p>
+</section>
+<section id="fitting-q-u-for-fixed-features">
+<span id="sparse-gp-fit"></span><h2>Fitting <code class="docutils literal notranslate"><span class="pre">q(u)</span></code> for fixed features<a class="headerlink" href="#fitting-q-u-for-fixed-features" title="Link to this heading">#</a></h2>
+<p>As for the variational regression head (<a class="reference internal" href="last_layer.html#last-layer-fit"><span class="std std-ref">Fitting the posterior for fixed features</span></a>), the bound of the
+regression head is maximised in closed form over <span class="math notranslate nohighlight">\(q(u)\)</span> and the constant when the
+features, the inducing points, the kernel hyper-parameters and the noise are fixed <a class="footnote-reference brackets" href="#id10" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.
+<a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal.fit_posterior_" title="kleros.layers.SparseGPRegressionNormal.fit_posterior_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_posterior_()</span></code></a> computes it after
+training, on the training features, and writes <code class="docutils literal notranslate"><span class="pre">inducing_loc</span></code>, <code class="docutils literal notranslate"><span class="pre">constant</span></code> and
+<code class="docutils literal notranslate"><span class="pre">scale_tril_raw</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">fit_posterior_</span><span class="p">([(</span><span class="n">backbone</span><span class="p">(</span><span class="n">x_train</span><span class="p">),</span> <span class="n">y_train</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>In design 0016 it lowered the test NLL in all 20 runs behind a spectral backbone, by
+medians of 0.02 to 0.06 nats per task. On raw inputs with the hyper-parameters fixed,
+Adam needed 16 000 steps (13 s) to come within 0.01 nats of it; the fit took 0.03 s. The
+inducing points, the lengthscale and the output scale have no closed form and stay with
+gradient descent; <code class="docutils literal notranslate"><span class="pre">fit_noise=True</span></code> also sets the noise, as for the linear head. It
+costs <span class="math notranslate nohighlight">\(O(N M^2)\)</span> for the statistics and <span class="math notranslate nohighlight">\(O(J M^3)\)</span> for the solve.</p>
+<p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical.fit_posterior_" title="kleros.layers.SparseGPClassificationCategorical.fit_posterior_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_posterior_()</span></code></a> takes the same
+call. With <code class="docutils literal notranslate"><span class="pre">expected_nll=&quot;jensen&quot;</span></code> the covariance of <span class="math notranslate nohighlight">\(q(u)\)</span> is closed form, and
+its means and the constant minimise a convex function, by the majorize-minimize steps of
+the discriminative head (<a class="reference internal" href="last_layer.html#last-layer-fit"><span class="std std-ref">Fitting the posterior for fixed features</span></a>); <code class="docutils literal notranslate"><span class="pre">&quot;delta&quot;</span></code> is not a bound and raises.
+In design 0020 it lowered the test NLL in 19 of 20 runs after joint training, by up to
+0.05 nats, most after short training; with the hyper-parameters fixed it took 0.01 s
+where Adam needed 4000 steps to come within 0.001 nats of its bound.</p>
+</section>
+<section id="reading-the-score-ood-rank">
+<span id="sparse-gp-rank"></span><h2>Reading the score: <code class="docutils literal notranslate"><span class="pre">ood_rank</span></code><a class="headerlink" href="#reading-the-score-ood-rank" title="Link to this heading">#</a></h2>
+<p>The raw scores depend on the model. The scale of <code class="docutils literal notranslate"><span class="pre">ood_score</span></code> follows the learned
+lengthscale: inputs in a short gap between clusters may score a few percent, yet far
+above every training input. <code class="docutils literal notranslate"><span class="pre">feature_log_density</span></code> is in nats of a fitted density whose
+level depends on the width of the features. A threshold chosen for one model does not
+transfer to the next, and training inputs score more familiar than new inputs from the
+same distribution.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ood_rank</span></code> turns either score into a share of held-out validation inputs:</p>
+<div class="math notranslate nohighlight">
+\[\text{ood\_rank}(\phi) = \tfrac12 \left(
+\frac{1}{R}\sum_i [r(\phi) &gt; q_i] + \frac{1}{R}\sum_i [r(\phi) \ge q_i] \right),\]</div>
+<p>with <span class="math notranslate nohighlight">\(q_1 \le \dots \le q_R\)</span> the <span class="math notranslate nohighlight">\(R = 1001\)</span> quantiles of the raw score
+<span class="math notranslate nohighlight">\(r\)</span> (<code class="docutils literal notranslate"><span class="pre">ood_score</span></code> for regression, <code class="docutils literal notranslate"><span class="pre">-feature_log_density</span></code> for classification)
+that <a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal.estimate_ood_reference_" title="kleros.layers.SparseGPRegressionNormal.estimate_ood_reference_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_ood_reference_()</span></code></a> stores. A
+rank of 0.99 means “more unfamiliar than 99 % of validation inputs”, for every model and
+both heads; a typical validation input ranks about 0.5. Ties count half, so the inputs
+at the clamp of <code class="docutils literal notranslate"><span class="pre">ood_score</span></code> (0 or 1) get the middle of their range.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">estimate_feature_density_</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>            <span class="c1"># classification only, first</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">estimate_ood_reference_</span><span class="p">(</span><span class="n">backbone</span><span class="p">(</span><span class="n">x_val</span><span class="p">))</span>  <span class="c1"># held-out, not training data</span>
+<span class="n">flagged</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">ood_rank</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">x_new</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mf">0.99</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Use validation inputs: training features score more familiar than new inputs, and
+every new input would rank high.</p></li>
+<li><p>The rank has steps of <span class="math notranslate nohighlight">\(1/1001\)</span>, and it saturates at 1: it says that an input is
+more unfamiliar than all validation inputs, not by how much. Read <code class="docutils literal notranslate"><span class="pre">ood_score</span></code> or
+<code class="docutils literal notranslate"><span class="pre">feature_log_density</span></code> for that.</p></li>
+<li><p>Estimate the reference again whenever the model changes;
+<code class="docutils literal notranslate"><span class="pre">estimate_feature_density_</span></code> drops it, since it ranked the old density.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">epistemic_stddev</span></code> (regression) is the uncertainty in the units of the target, and
+<code class="docutils literal notranslate"><span class="pre">stddev</span></code> adds the noise: use them for intervals, and <code class="docutils literal notranslate"><span class="pre">ood_rank</span></code> for decisions
+about unfamiliar inputs.</p></li>
+</ul>
+</section>
+<section id="costs-and-limits">
+<h2>Costs and limits<a class="headerlink" href="#costs-and-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A forward pass costs <span class="math notranslate nohighlight">\(O(MD + M^2)\)</span> per sample and stores <span class="math notranslate nohighlight">\(M D + M^2\)</span>
+weights; the default <code class="docutils literal notranslate"><span class="pre">num_inducing=50</span></code> is cheap for any width. Training also
+factorises <span class="math notranslate nohighlight">\(K_{ZZ}\)</span> once per step, <span class="math notranslate nohighlight">\(O(M^3)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(K_{ZZ}\)</span> is factorised in float64 with the fixed jitter
+<span class="math notranslate nohighlight">\(10^{-6}\sigma_0^2\)</span>. MPS has no float64: there it is float32 with
+<span class="math notranslate nohighlight">\(10^{-4}\sigma_0^2\)</span>, accurate to about <span class="math notranslate nohighlight">\(10^{-4}\)</span>.</p></li>
+<li><p>ONNX has no Cholesky: <a class="reference internal" href="../api/generated/kleros.serving.export_onnx.html#kleros.serving.export_onnx" title="kleros.serving.export_onnx"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.export_onnx()</span></code></a> and
+<a class="reference internal" href="../api/generated/kleros.serving.export_pt2.html#kleros.serving.export_pt2" title="kleros.serving.export_pt2"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.export_pt2()</span></code></a> compute <span class="math notranslate nohighlight">\(L^{-1}\)</span> once and export it as a
+constant. Retrain or move the inducing points, and export again.</p></li>
+<li><p>The score is only as good as the features. Without spectral layers a backbone may map
+unfamiliar inputs onto familiar features; with them, the guarantee holds for residual
+blocks with <code class="docutils literal notranslate"><span class="pre">coeff</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, and only empirically for larger <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></li>
+<li><p>The heads warn on the first loss and at export when <code class="docutils literal notranslate"><span class="pre">init_inducing_</span></code> has not run,
+and at export when the lengthscale exceeds the largest distance between inducing
+points (every input then looks close). The classification head also warns at export
+when <code class="docutils literal notranslate"><span class="pre">num_inducing</span> <span class="pre">&lt;</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">num_categories</span></code>.</p></li>
+<li><p>The feature density costs <span class="math notranslate nohighlight">\(O(K D^2)\)</span> per sample and stores <span class="math notranslate nohighlight">\(K D^2\)</span>
+floats; fit it again whenever the backbone changes.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id6" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>J. van Amersfoort, L. Smith, A. Jesson, O. Key and Y. Gal, “On feature collapse
+and deep kernel learning for single forward pass uncertainty”, 2021.
+<a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2102.11409">arXiv:2102.11409</a></p>
+</aside>
+<aside class="footnote brackets" id="id7" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<p>J. Hensman, A. Matthews and Z. Ghahramani, “Scalable variational Gaussian process
+classification”, AISTATS 2015. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1411.2005">arXiv:1411.2005</a></p>
+</aside>
+<aside class="footnote brackets" id="id8" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">3</a><span class="fn-bracket">]</span></span>
+<p>J. Mukhoti, A. Kirsch, J. van Amersfoort, P. H. S. Torr and Y. Gal, “Deep
+deterministic uncertainty: a new simple baseline”, CVPR 2023. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2102.11582">arXiv:2102.11582</a></p>
+</aside>
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>C. E. Rasmussen and C. K. I. Williams, “Gaussian Processes for Machine Learning”,
+MIT Press, 2006, §4.2.1. <a class="extlink-doi reference external" href="https://doi.org/10.7551/mitpress/3206.001.0001">doi:10.7551/mitpress/3206.001.0001</a></p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p>J. Hensman, N. Fusi and N. D. Lawrence, “Gaussian processes for big data”, UAI
+2013. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1309.6835">arXiv:1309.6835</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="last_layer.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Variational last layers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="spectral.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Spectral layers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-them">When to use them</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-unfamiliar-or-ambiguous">Classification: unfamiliar or ambiguous</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-kernel">Choosing the kernel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-q-u-for-fixed-features">Fitting <code class="docutils literal notranslate"><span class="pre">q(u)</span></code> for fixed features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-score-ood-rank">Reading the score: <code class="docutils literal notranslate"><span class="pre">ood_rank</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#costs-and-limits">Costs and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/sparse_gp.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentHistogram
+==================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentHistogram
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

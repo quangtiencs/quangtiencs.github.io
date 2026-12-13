@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentSkewStudentT
+=====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentSkewStudentT
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

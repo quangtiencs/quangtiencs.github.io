@@ -1,0 +1,9 @@
+﻿kleros.layers.SpectralBatchNorm2d
+=================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: SpectralBatchNorm2d
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

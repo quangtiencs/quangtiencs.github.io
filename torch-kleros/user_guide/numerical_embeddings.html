@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Numerical embeddings &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/numerical_embeddings';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TabM: ensembles in one model" href="tabm.html" />
+    <link rel="prev" title="Random Fourier features" href="random_features.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="heads.html">Distribution heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">Constraints and links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standardisation.html">Standardisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="last_layer.html">Variational last layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse_gp.html">Sparse GP last layers and OOD scores</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="random_features.html">Random Fourier features</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Numerical embeddings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Numerical embeddings</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="numerical-embeddings">
+<span id="id1"></span><h1>Numerical embeddings<a class="headerlink" href="#numerical-embeddings" title="Link to this heading">#</a></h1>
+<p>An MLP takes each numerical feature of a table as one scalar, and its first layer mixes
+the scalars linearly. It then learns smooth functions of a feature easily, and functions
+that change quickly or abruptly with a feature slowly or not at all: a periodic pattern,
+a threshold, a skewed feature whose values crowd near 0. A <strong>numerical embedding</strong> maps
+each feature to its own vector before the MLP mixes them <a class="footnote-reference brackets" href="#id10" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. The vectors are periodic
+functions or bins of the feature, so the network gets those shapes for free. On top of
+the embeddings, the backbone and the head are unchanged.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">embeddings</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">PiecewiseLinearEmbeddings</span><span class="p">(</span>
+    <span class="n">num_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">12</span>
+<span class="p">)</span><span class="o">.</span><span class="n">estimate_bins_</span><span class="p">(</span><span class="n">x_train</span><span class="p">)</span>                      <span class="c1"># quantile bins, once</span>
+<span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">embeddings</span><span class="p">,</span>                                <span class="c1"># [B, 8] -&gt; [B, 8, 12]</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>                              <span class="c1">#        -&gt; [B, 96]</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embeddings</span><span class="o">.</span><span class="n">output_shape</span><span class="o">.</span><span class="n">numel</span><span class="p">(),</span> <span class="mi">256</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">),</span>
+    <span class="n">head</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<section id="when-to-use-them">
+<h2>When to use them<a class="headerlink" href="#when-to-use-them" title="Link to this heading">#</a></h2>
+<p>Use them for numerical columns of tabular data, in front of an MLP or an attention-based
+backbone, whatever the head. They are not for categorical or binary columns, which have
+no order to bin and no frequency to find, nor for images or sequences. Embed only some
+columns if others need it less; the embedded features are concatenated with the rest
+after <code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code>.</p>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_numerical_embeddings.html"><img alt="../_images/sphx_glr_plot_numerical_embeddings_001.png" src="../_images/sphx_glr_plot_numerical_embeddings_001.png" />
+</a>
+</figure>
+<p>In <a class="reference internal" href="../auto_examples/plot_numerical_embeddings.html#sphx-glr-auto-examples-plot-numerical-embeddings-py"><span class="std std-ref">Numerical embeddings for tabular regression</span></a>, the same MLP and
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a> head learn a target with a fast sine of one
+feature, a step in another and the square root of a skewed third. With default arguments
+and early stopping, the test NLL is 0.96 for plain features, 0.29 behind
+<a class="reference internal" href="../api/generated/kleros.layers.LinearReLUEmbeddings.html#kleros.layers.LinearReLUEmbeddings" title="kleros.layers.LinearReLUEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearReLUEmbeddings</span></code></a>, 0.35 behind
+<a class="reference internal" href="../api/generated/kleros.layers.PeriodicEmbeddings.html#kleros.layers.PeriodicEmbeddings" title="kleros.layers.PeriodicEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicEmbeddings</span></code></a> and 0.23 behind
+<a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEmbeddings.html#kleros.layers.PiecewiseLinearEmbeddings" title="kleros.layers.PiecewiseLinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEmbeddings</span></code></a>; the oracle reaches 0.13. The plain
+MLP cuts the troughs of the sine and drifts away at the edge of its range.</p>
+</section>
+<section id="the-layers">
+<h2>The layers<a class="headerlink" href="#the-layers" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Map of one feature <span class="math notranslate nohighlight">\(x_i\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.LinearEmbeddings.html#kleros.layers.LinearEmbeddings" title="kleros.layers.LinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEmbeddings</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(w_i x_i + b_i\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.LinearReLUEmbeddings.html#kleros.layers.LinearReLUEmbeddings" title="kleros.layers.LinearReLUEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearReLUEmbeddings</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{ReLU}(w_i x_i + b_i)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PeriodicEmbeddings.html#kleros.layers.PeriodicEmbeddings" title="kleros.layers.PeriodicEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicEmbeddings</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{ReLU}(W_i [\cos, \sin](2\pi c_i x_i) + b_i)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEncoding.html#kleros.layers.PiecewiseLinearEncoding" title="kleros.layers.PiecewiseLinearEncoding"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEncoding</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{ple}(x_i)\)</span>, no weights</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEmbeddings.html#kleros.layers.PiecewiseLinearEmbeddings" title="kleros.layers.PiecewiseLinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEmbeddings</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(w_i x_i + b_i + V_i\,\mathrm{ple}(x_i)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Which to choose, after the authors’ advice <a class="footnote-reference brackets" href="#id10" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id12" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEmbeddings.html#kleros.layers.PiecewiseLinearEmbeddings" title="kleros.layers.PiecewiseLinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEmbeddings</span></code></a> with the defaults (<code class="docutils literal notranslate"><span class="pre">version=&quot;B&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">activation=False</span></code>, <code class="docutils literal notranslate"><span class="pre">embedding_dim</span></code> about 12) is a good first choice. Its bins
+need one pass over the training features, and it is the easiest to reason about: each
+bin has a learned vector.</p></li>
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.PeriodicEmbeddings.html#kleros.layers.PeriodicEmbeddings" title="kleros.layers.PeriodicEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicEmbeddings</span></code></a> needs no bins and is sometimes more
+accurate. <code class="docutils literal notranslate"><span class="pre">lite=True</span></code> (from TabR <a class="footnote-reference brackets" href="#id11" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>) shares the outer linear layer between
+features, which makes it much lighter. Its key hyperparameter is
+<code class="docutils literal notranslate"><span class="pre">frequency_init_scale</span></code>: values too large hurt more than values too small, so search
+it on a log scale in about <code class="docutils literal notranslate"><span class="pre">[0.01,</span> <span class="pre">1]</span></code> from the default 0.01 upwards.</p></li>
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.LinearReLUEmbeddings.html#kleros.layers.LinearReLUEmbeddings" title="kleros.layers.LinearReLUEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearReLUEmbeddings</span></code></a> is the lightest; it already helps, less
+than the two above.</p></li>
+<li><p><a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEncoding.html#kleros.layers.PiecewiseLinearEncoding" title="kleros.layers.PiecewiseLinearEncoding"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEncoding</span></code></a> has no weights: its output feeds the
+MLP directly. It may suit small data sets, with few bins.</p></li>
+</ul>
+<p>Each layer takes <code class="docutils literal notranslate"><span class="pre">[B...,</span> <span class="pre">num_features]</span></code> and returns
+<code class="docutils literal notranslate"><span class="pre">[B...,</span> <span class="pre">num_features,</span> <span class="pre">embedding_dim]</span></code> (the encoding returns
+<code class="docutils literal notranslate"><span class="pre">[B...,</span> <span class="pre">num_features</span> <span class="pre">*</span> <span class="pre">num_bins]</span></code>); the attribute <code class="docutils literal notranslate"><span class="pre">output_shape</span></code> sizes the next
+layer. The parameter names are those of
+<code class="docutils literal notranslate"><span class="pre">rtdl_num_embeddings</span></code>, so weights trained with that package load with
+<code class="docutils literal notranslate"><span class="pre">load_state_dict</span></code>.</p>
+</section>
+<section id="the-math">
+<h2>The math<a class="headerlink" href="#the-math" title="Link to this heading">#</a></h2>
+<p><strong>Periodic embeddings</strong> <a class="footnote-reference brackets" href="#id10" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. With <span class="math notranslate nohighlight">\(k\)</span> frequencies <span class="math notranslate nohighlight">\(c_i\)</span> per feature,</p>
+<div class="math notranslate nohighlight">
+\[v_i = [\cos(2\pi c_i x_i), \sin(2\pi c_i x_i)] \in \mathbb R^{2k}, \qquad
+e_i = \mathrm{ReLU}(W_i v_i + b_i).\]</div>
+<p>The frequencies start from <span class="math notranslate nohighlight">\(\mathcal N(0, \sigma^2)\)</span>, truncated at
+<span class="math notranslate nohighlight">\(\pm 3\sigma\)</span>, with <span class="math notranslate nohighlight">\(\sigma\)</span> = <code class="docutils literal notranslate"><span class="pre">frequency_init_scale</span></code>, and are trained. Small
+frequencies make <span class="math notranslate nohighlight">\(v_i\)</span> nearly linear in <span class="math notranslate nohighlight">\(x_i\)</span> at first; training raises the
+ones the target needs. This is the idea of Fourier features <a class="footnote-reference brackets" href="#id13" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, learned per feature.</p>
+<p><strong>Piecewise-linear encoding</strong> <a class="footnote-reference brackets" href="#id10" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. The training values of a feature give the bin edges
+<span class="math notranslate nohighlight">\(b_0 &lt; \dots &lt; b_T\)</span>, its quantiles at the levels <span class="math notranslate nohighlight">\(0, 1/T, \dots, 1\)</span>. A value
+fills the bins below it, part of its own and none above:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{ple}(x)_t = \operatorname{clamp}\left(\frac{x - b_{t-1}}{b_t - b_{t-1}},
+\, 0, \, 1\right), \qquad t = 1, \dots, T,\]</div>
+<p>except that the first bin is not clamped below and the last not above, so that values
+outside the training range extrapolate linearly.
+<a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEmbeddings.html#kleros.layers.PiecewiseLinearEmbeddings" title="kleros.layers.PiecewiseLinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEmbeddings</span></code></a> maps <span class="math notranslate nohighlight">\(\mathrm{ple}(x_i)\)</span> with a
+linear layer of its own per feature. With <code class="docutils literal notranslate"><span class="pre">version=&quot;B&quot;</span></code> <a class="footnote-reference brackets" href="#id12" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> it adds a
+<a class="reference internal" href="../api/generated/kleros.layers.LinearEmbeddings.html#kleros.layers.LinearEmbeddings" title="kleros.layers.LinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEmbeddings</span></code></a> and starts the piecewise part at zero: the
+layer starts linear and learns the bins it needs.</p>
+<p><strong>Bins.</strong> <code class="docutils literal notranslate"><span class="pre">estimate_bins_(x_train)</span></code> sorts each feature in float64 and takes its
+quantiles by linear interpolation, as <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.quantile.html#torch.quantile" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.quantile()</span></code></a>, then merges equal ones: a
+feature with few distinct values gets fewer bins, and a binary one a single bin, which
+is a min-max scaling (it warns). The <a class="reference internal" href="../glossary.html#term-bin-edges"><span class="xref std std-term">bin edges</span></a> live in buffers, so
+<code class="docutils literal notranslate"><span class="pre">state_dict</span></code> saves them and a new layer of the same <code class="docutils literal notranslate"><span class="pre">num_bins</span></code> loads them. A feature
+with fewer than <code class="docutils literal notranslate"><span class="pre">num_bins</span></code> bins pads its encoding with zeros, which keeps every shape
+fixed.</p>
+</section>
+<section id="costs-and-limits">
+<h2>Costs and limits<a class="headerlink" href="#costs-and-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">num_features</span> <span class="pre">*</span> <span class="pre">num_bins</span> <span class="pre">*</span> <span class="pre">embedding_dim</span></code> for the piecewise-linear
+embeddings and <code class="docutils literal notranslate"><span class="pre">num_features</span> <span class="pre">*</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">num_frequencies</span> <span class="pre">*</span> <span class="pre">embedding_dim</span></code> for the periodic
+ones without <code class="docutils literal notranslate"><span class="pre">lite</span></code>, plus a first MLP layer <code class="docutils literal notranslate"><span class="pre">num_features</span> <span class="pre">*</span> <span class="pre">embedding_dim</span></code> wide.
+With many features this is the cost to watch; <code class="docutils literal notranslate"><span class="pre">lite=True</span></code> and smaller
+<code class="docutils literal notranslate"><span class="pre">embedding_dim</span></code> reduce it.</p></li>
+<li><p><strong>Bins before training</strong>: the forward pass of a piecewise-linear layer raises until
+<code class="docutils literal notranslate"><span class="pre">estimate_bins_</span></code> has run or a <code class="docutils literal notranslate"><span class="pre">state_dict</span></code> with bins is loaded, and so does an
+export. Estimate them on training rows only, never on validation or test rows. Only
+quantile bins are provided: the target-aware bins of the paper need decision trees.</p></li>
+<li><p><strong>Standardise the inputs</strong> of the periodic embeddings: their phase grows with
+<span class="math notranslate nohighlight">\(|x_i|\)</span>. The phase and its cosine and sine are computed in at least float32 with
+autocast off, because bfloat16 rounds a phase near 100 to a multiple of 0.5. The
+piecewise-linear offsets are centred, <span class="math notranslate nohighlight">\((x - b) / w\)</span>, and keep the digits of
+large values, such as prices near 250000 in bins 0.3 wide, that the form
+<span class="math notranslate nohighlight">\(x/w - b/w\)</span> loses in float32.</p></li>
+<li><p><strong>Serving</strong>: the layers are deterministic and export like the rest of the model, with
+<code class="docutils literal notranslate"><span class="pre">Mul</span></code>, <code class="docutils literal notranslate"><span class="pre">Sub</span></code>, <code class="docutils literal notranslate"><span class="pre">Max</span></code>, <code class="docutils literal notranslate"><span class="pre">Min</span></code>, <code class="docutils literal notranslate"><span class="pre">MatMul</span></code>, <code class="docutils literal notranslate"><span class="pre">Cos</span></code> and <code class="docutils literal notranslate"><span class="pre">Sin</span></code>; the bins are
+constants of the graph (<a class="reference internal" href="serving.html#serving"><span class="std std-ref">Serving</span></a>).</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id3">2</a>,<a role="doc-backlink" href="#id6">3</a>,<a role="doc-backlink" href="#id8">4</a>)</span>
+<p>Y. Gorishniy, I. Rubachev and A. Babenko, “On embeddings for numerical features
+in tabular deep learning”, NeurIPS 2022. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2203.05556">arXiv:2203.05556</a></p>
+</aside>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">2</a><span class="fn-bracket">]</span></span>
+<p>Y. Gorishniy, I. Rubachev, N. Kartashev, D. Shlenskii, A. Kotelnikov and
+A. Babenko, “TabR: Tabular deep learning meets nearest neighbors”, ICLR 2024.
+<a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2307.14338">arXiv:2307.14338</a></p>
+</aside>
+<aside class="footnote brackets" id="id12" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id9">2</a>)</span>
+<p>Y. Gorishniy, A. Kotelnikov and A. Babenko, “TabM: Advancing tabular deep
+learning with parameter-efficient ensembling”, ICLR 2025. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2410.24210">arXiv:2410.24210</a></p>
+</aside>
+<aside class="footnote brackets" id="id13" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">4</a><span class="fn-bracket">]</span></span>
+<p>M. Tancik et al., “Fourier features let networks learn high frequency functions
+in low dimensional domains”, NeurIPS 2020. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2006.10739">arXiv:2006.10739</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="random_features.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Random Fourier features</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tabm.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">TabM: ensembles in one model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-them">When to use them</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-layers">The layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-math">The math</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#costs-and-limits">Costs and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/numerical_embeddings.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

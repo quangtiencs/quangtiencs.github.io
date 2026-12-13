@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentBernoulli
+==================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentBernoulli
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

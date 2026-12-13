@@ -1,0 +1,9 @@
+﻿kleros.layers.MultivariateNormalLowRank
+=======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: MultivariateNormalLowRank
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

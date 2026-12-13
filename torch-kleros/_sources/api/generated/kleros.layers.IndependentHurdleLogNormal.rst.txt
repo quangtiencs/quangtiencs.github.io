@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentHurdleLogNormal
+========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentHurdleLogNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

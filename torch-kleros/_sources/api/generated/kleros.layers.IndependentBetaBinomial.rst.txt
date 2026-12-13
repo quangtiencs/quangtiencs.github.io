@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentBetaBinomial
+=====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentBetaBinomial
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

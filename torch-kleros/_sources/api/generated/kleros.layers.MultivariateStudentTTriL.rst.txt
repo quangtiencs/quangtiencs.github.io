@@ -1,0 +1,9 @@
+﻿kleros.layers.MultivariateStudentTTriL
+======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: MultivariateStudentTTriL
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

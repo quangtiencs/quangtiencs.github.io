@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Gallery &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Epistemic uncertainty: a Bayesian last layer" href="plot_bayesian_regression.html" />
+    <link rel="prev" title="Evaluation of the heads" href="../user_guide/evaluation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="plot_bayesian_regression.html">Epistemic uncertainty: a Bayesian last layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_beta_regression.html">Beta regression: why the concentration uses a log link</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_binary_calibration.html">Rare binary events: start at the base rate and check calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_censored_targets.html">Clipped readings: normal, truncated and censored heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_compositions.html">Compositions: Dirichlet against independent beta heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_count_regression.html">Overdispersed counts: Poisson against negative binomial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_directions.html">Directions on the sphere: von Mises-Fisher against power spherical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_embedding_retrieval.html">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_exposure.html">Per-row statistics: insurance claims with an exposure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_heavy_tails.html">Outliers: normal, Student’s t and Laplace heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_histogram.html">Targets that move: a histogram head against a normal head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_hyperspherical_vae.html">Embeddings on the sphere: a hyperspherical variational autoencoder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_information_bottleneck.html">Keep only what predicts the label: a variational information bottleneck</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_matryoshka_vae.html">Codes that can be cut: a nested VAE of handwritten digits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_mixture_density_network.html">Mixture density network: inverse kinematics of a robot arm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_mixture_normal.html">Two modes: normal against a mixture of normals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_multiclass.html">Multiclass classification with calibrated probabilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_multivariate.html">Correlated targets: independent against multivariate normal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_numerical_accuracy.html">How accurate are the densities, the cdfs and the quantiles?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_numerical_embeddings.html">Numerical embeddings for tabular regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_onnx_export.html">Export a head to ONNX and serve it with onnxruntime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_positive_targets.html">Positive targets: log-normal, gamma and Weibull heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_random_fourier_features.html">Random Fourier features: a Gaussian process from a linear last layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_serving_formats.html">Serving formats: ONNX, torch.export and AOTInductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_skewed_noise.html">Skewed noise: normal, asymmetric Laplace and Johnson SU heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_classification.html">Unfamiliar or ambiguous? A sparse GP classifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_regression.html">Out-of-distribution scores for regression: a sparse GP last layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_spectral_features.html">Distance-aware features with spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_spline_quantile.html">A shape outside every family: the spline quantile head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_tabm.html">TabM: an ensemble of predictive distributions from one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_vae.html">Variational autoencoder with a distribution head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_variational_classification.html">Out-of-distribution scores: variational classification heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_variational_last_layer.html">Epistemic uncertainty without sampling: a variational last layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_wind_direction.html">Wind direction: normal against von Mises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_zero_inflated.html">Intermittent demand: negative binomial against zero-inflated</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Gallery</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="gallery">
+<h1>Gallery<a class="headerlink" href="#gallery" title="Link to this heading">#</a></h1>
+<p>Complete tasks that show why a feature is useful, each compared with alternatives. Every
+script runs as is: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/plot_&lt;topic&gt;.py</span></code>.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A distribution head learns the noise of the data, the aleatoric uncertainty. It does not know where it has seen no data: away from the training inputs its scale extrapolates arbitrarily, narrow or wide. A Bayesian layer learns a posterior over its weights, and the spread of the predictions across weight samples, the epistemic uncertainty, grows where the data does not constrain the weights."><img alt="" src="../_images/sphx_glr_plot_bayesian_regression_thumb.png" />
+<p><a class="reference internal" href="plot_bayesian_regression.html"><span class="doc">Epistemic uncertainty: a Bayesian last layer</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Epistemic uncertainty: a Bayesian last layer</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Proportions with a precision (``concentration``) that varies from 3 to 500 across inputs. kleros.layers.IndependentBeta maps the raw output to the concentration with a log link (``&quot;positive_exp&quot;``), so the network outputs log 500 = 6.2 at most. A softplus link would need outputs up to 500. This example subclasses the head to swap the link and compares training, as in experiment E1 of the design document."><img alt="" src="../_images/sphx_glr_plot_beta_regression_thumb.png" />
+<p><a class="reference internal" href="plot_beta_regression.html"><span class="doc">Beta regression: why the concentration uses a log link</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Beta regression: why the concentration uses a log link</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="About 8 % of the targets are 1. A Bernoulli head starting at P(y = 1) = 0.5 spends its first steps only learning the base rate. init_bias_(proj, probs=base_rate) starts it there, so training goes straight to the inputs. A reliability diagram then checks that the predicted probabilities match the observed frequencies."><img alt="" src="../_images/sphx_glr_plot_binary_calibration_thumb.png" />
+<p><a class="reference internal" href="plot_binary_calibration.html"><span class="doc">Rare binary events: start at the base rate and check calibration</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rare binary events: start at the base rate and check calibration</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A sensor saturates: it reports clip(y, 0, 10). Readings at 0 or 10 mean &quot;at or beyond the bound&quot;. A normal head treats them as exact values and bends its estimate of the signal towards the bounds. A truncated head is no fix: it assumes values never reach the bounds, so it can only explain piles of readings at a bound by moving the parent loc far outside. The censored (Tobit) head models the clipping itself and recovers the latent signal."><img alt="" src="../_images/sphx_glr_plot_censored_targets_thumb.png" />
+<p><a class="reference internal" href="plot_censored_targets.html"><span class="doc">Clipped readings: normal, truncated and censored heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Clipped readings: normal, truncated and censored heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The land of a region splits into forest, farmland and urban area: three positive shares that sum to 1. Independent beta heads, one per share, can describe each share on its own, but their samples do not sum to 1, and they miss that the shares compete: more forest means less of the rest. Any statement about several shares at once, such as the gap between forest and farmland, comes out wrong. kleros.layers.Dirichlet models the shares jointly, on the simplex."><img alt="" src="../_images/sphx_glr_plot_compositions_thumb.png" />
+<p><a class="reference internal" href="plot_compositions.html"><span class="doc">Compositions: Dirichlet against independent beta heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Compositions: Dirichlet against independent beta heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Daily demand varies more than a Poisson model allows: its variance is several times its mean. A Poisson head fits the mean but its intervals are far too narrow. A negative binomial head learns the extra variance through its concentration. Both heads are scale-only on rate: estimate_target_stats_ divides by the mean count, while y stays an integer."><img alt="" src="../_images/sphx_glr_plot_count_regression_thumb.png" />
+<p><a class="reference internal" href="plot_count_regression.html"><span class="doc">Overdispersed counts: Poisson against negative binomial</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Surface normals, 3-D wind and normalised embeddings are unit vectors. Both kleros.layers.VonMisesFisher and kleros.layers.PowerSpherical model them with a mean direction and a concentration, and look alike near the mean direction. They differ opposite it: the von Mises-Fisher density stays positive there, the power spherical density falls to 0. Sensors and estimators of normals often flip a few directions (a normal and its negative describe the same plane), so the training targets here hold 3 % flipped vectors. They cost the von Mises-Fisher head a finite loss, but pull the power spherical head far from the data: use it for latent directions, where its rsample matters, rather than as the likelihood of observed ones."><img alt="" src="../_images/sphx_glr_plot_directions_thumb.png" />
+<p><a class="reference internal" href="plot_directions.html"><span class="doc">Directions on the sphere: von Mises-Fisher against power spherical</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Directions on the sphere: von Mises-Fisher against power spherical</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Retrieval compares a query&#x27;s embedding with the normalised embeddings of a catalog, by cosine. A query that shows only part of an item pins its embedding down less well than a complete one, but a plain embedding is a single point and says nothing about it. With kleros.layers.VonMisesFisher the network predicts a distribution over the item&#x27;s embedding: loc, the embedding itself, and a concentration that falls when the query is vague. Its density stays positive opposite loc, so it is the likelihood of observed directions: it is trained with the negative log-likelihood of the catalog embeddings. Here a query shows the top rows of a Fashion-MNIST image, from 2 to all 28, and must find that image among the 10 000 test images. Each query returns a candidate set that should hold the true image 90 % of the time, and three ways of choosing it are compared."><img alt="" src="../_images/sphx_glr_plot_embedding_retrieval_thumb.png" />
+<p><a class="reference internal" href="plot_embedding_retrieval.html"><span class="doc">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Each insurance policy is in force for part of a year or for several years, its exposure, and the expected number of claims grows in proportion to it. A count head can take the exposure as a per-row statistic: target_scale of each row becomes the exposure times the average claim rate, so the network only learns how much riskier than average a policy is, a number of order one. The exposure is known before any claim, so it cannot leak the target."><img alt="" src="../_images/sphx_glr_plot_exposure_thumb.png" />
+<p><a class="reference internal" href="plot_exposure.html"><span class="doc">Per-row statistics: insurance claims with an exposure</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Per-row statistics: insurance claims with an exposure</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Five percent of the training targets are gross outliers. A normal head explains them by inflating its scale everywhere, so its intervals become far too wide for the clean data and its median is pulled towards the outliers. A Laplace head, with exponential tails, keeps an accurate median but still widens its intervals. A Student&#x27;s t head with df=3 has polynomial tails: it treats the outliers as rare events and keeps tight intervals with close to nominal coverage."><img alt="" src="../_images/sphx_glr_plot_heavy_tails_thumb.png" />
+<p><a class="reference internal" href="plot_heavy_tails.html"><span class="doc">Outliers: normal, Student’s t and Laplace heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Outliers: normal, Student's t and Laplace heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Some targets are computed from the model&#x27;s own predictions, so they move as the model learns, and they carry noise. Here the model learns the solution of the fixed-point equation"><img alt="" src="../_images/sphx_glr_plot_histogram_thumb.png" />
+<p><a class="reference internal" href="plot_histogram.html"><span class="doc">Targets that move: a histogram head against a normal head</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Targets that move: a histogram head against a normal head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) learns an embedding: the encoder maps each image to a distribution over a code z. The usual code lives in \mathbb{R}^d with a normal prior. Data with a periodic structure, such as the angle of a rotated object, has no natural place in it: a code on a line must cut the circle of angles open somewhere, and images on either side of the cut get distant codes. A hyperspherical VAE puts the code on the sphere instead: the encoder ends in kleros.layers.PowerSpherical, whose rsample gives reparameterised codes, and kl_divergence_uniform is the KL term against the uniform prior on the sphere, in closed form. Here the images are the ankle boots of Fashion-MNIST, each rotated by a random angle, and a code on the circle S^1 is compared with a normal code on the line: both have one degree of freedom."><img alt="" src="../_images/sphx_glr_plot_hyperspherical_vae_thumb.png" />
+<p><a class="reference internal" href="plot_hyperspherical_vae.html"><span class="doc">Embeddings on the sphere: a hyperspherical variational autoencoder</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Embeddings on the sphere: a hyperspherical variational autoencoder</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A classifier&#x27;s features can carry anything about the input that helps fit the training labels. The information bottleneck asks for features z that keep what predicts the label y and forget the rest of the input x: it trades I(z; y) against I(z; x). The variational information bottleneck (VIB) [1]_ makes this a loss. The encoder gives a distribution q(z \mid x), a classifier predicts y from a sample of it, and the rate R(x) = \mathrm{KL}(q(z \mid x) \,\|\, m(z)), an upper bound on I(z; x), is added with a weight \beta:"><img alt="" src="../_images/sphx_glr_plot_information_bottleneck_thumb.png" />
+<p><a class="reference internal" href="plot_information_bottleneck.html"><span class="doc">Keep only what predicts the label: a variational information bottleneck</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Keep only what predicts the label: a variational information bottleneck</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) compresses each image into a code z of d numbers, from which its decoder gives a distribution over the pixels. How many numbers to keep per image is often decided later, when the codes are stored or sent: a plain VAE then has to be retrained for each size, because cutting its code to its first m numbers removes information that the decoder needs and spreads over every coordinate."><img alt="" src="../_images/sphx_glr_plot_matryoshka_vae_thumb.png" />
+<p><a class="reference internal" href="plot_matryoshka_vae.html"><span class="doc">Codes that can be cut: a nested VAE of handwritten digits</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Codes that can be cut: a nested VAE of handwritten digits</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A two-link arm reaches a point with two joint configurations, elbow up and elbow down. Predicting the joint angles from the point is a one-to-many problem. A unimodal head averages the two solutions into a configuration that reaches neither. A per-element mixture, kleros.layers.IndependentMixtureNormal, finds both values of each angle but pairs them at random. kleros.layers.MixtureMultivariateNormalDiag chooses one component for the whole vector, so both angles come from the same solution [1]_."><img alt="" src="../_images/sphx_glr_plot_mixture_density_network_thumb.png" />
+<p><a class="reference internal" href="plot_mixture_density_network.html"><span class="doc">Mixture density network: inverse kinematics of a robot arm</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Mixture density network: inverse kinematics of a robot arm</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="For each input the target lies on one of two branches. A normal head can only put its mass between them, where no data lies. A mixture head with two components puts one component on each branch."><img alt="" src="../_images/sphx_glr_plot_mixture_normal_thumb.png" />
+<p><a class="reference internal" href="plot_mixture_normal.html"><span class="doc">Two modes: normal against a mixture of normals</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Two modes: normal against a mixture of normals</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A categorical head turns a network into a classifier whose probabilities can be trusted: it is trained with the cross-entropy, serves probs and mode from ONNX, and its predicted confidence matches its accuracy. Class labels have no order, so the head has no cdf and no quantiles."><img alt="" src="../_images/sphx_glr_plot_multiclass_thumb.png" />
+<p><a class="reference internal" href="plot_multiclass.html"><span class="doc">Multiclass classification with calibrated probabilities</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multiclass classification with calibrated probabilities</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two neighbouring sensors read the same quantity with noise that is correlated, and the correlation changes with the operating point. An independent normal head fits each reading well but ignores the correlation, so any quantity that combines the two readings, such as their difference, gets the wrong uncertainty. The multivariate normal head kleros.layers.MultivariateNormalTriL learns the full covariance through its Cholesky factor. For long vectors, such as a daily load profile, kleros.layers.MultivariateNormalLowRank captures the main correlations with far fewer raw features."><img alt="" src="../_images/sphx_glr_plot_multivariate_thumb.png" />
+<p><a class="reference internal" href="plot_multivariate.html"><span class="doc">Correlated targets: independent against multivariate normal</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Correlated targets: independent against multivariate normal</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A served graph can only use a few operations (ONNX has no lgamma, no incomplete gamma or beta function and no inverse normal cdf), so Kleros computes these special functions itself, from series, continued fractions and rational approximations that export as plain arithmetic. This example measures how far they and the distributions built on them are from SciPy, in float64 and in float32, the precision of a served graph."><img alt="" src="../_images/sphx_glr_plot_numerical_accuracy_thumb.png" />
+<p><a class="reference internal" href="plot_numerical_accuracy.html"><span class="doc">How accurate are the densities, the cdfs and the quantiles?</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How accurate are the densities, the cdfs and the quantiles?</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An MLP that takes numerical features as plain scalars fits smooth functions of them well, and fits poorly what changes quickly or abruptly with one feature: a periodic pattern, a threshold. Numerical embeddings map each feature to a vector before the MLP mixes them, which makes such functions easy to learn."><img alt="" src="../_images/sphx_glr_plot_numerical_embeddings_thumb.png" />
+<p><a class="reference internal" href="plot_numerical_embeddings.html"><span class="doc">Numerical embeddings for tabular regression</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Numerical embeddings for tabular regression</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="kleros.serving.export_onnx turns a trained model into a deterministic ONNX graph that computes summaries and quantiles directly. With noise_input=True the graph also maps caller-drawn noise to samples, so it stays deterministic. This example checks that onnxruntime reproduces the eager results."><img alt="" src="../_images/sphx_glr_plot_onnx_export_thumb.png" />
+<p><a class="reference internal" href="plot_onnx_export.html"><span class="doc">Export a head to ONNX and serve it with onnxruntime</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Export a head to ONNX and serve it with onnxruntime</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Insurance-like amounts: positive, right-skewed, in the thousands, with a spread that grows with the level. Three heads for positive targets compete. The gamma and Weibull heads are scale-only: estimate_target_stats_ divides by the mean amount and never shifts y, so the network works with numbers of order one while y stays positive."><img alt="" src="../_images/sphx_glr_plot_positive_targets_thumb.png" />
+<p><a class="reference internal" href="plot_positive_targets.html"><span class="doc">Positive targets: log-normal, gamma and Weibull heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Positive targets: log-normal, gamma and Weibull heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A Bayesian linear last layer knows how far an input is from the training features along the directions those features span. Between two clusters of data the features of a network interpolate, so the layer stays confident there. A Gaussian process does not: its uncertainty depends on the distance to the training data itself."><img alt="" src="../_images/sphx_glr_plot_random_fourier_features_thumb.png" />
+<p><a class="reference internal" href="plot_random_fourier_features.html"><span class="doc">Random Fourier features: a Gaussian process from a linear last layer</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Random Fourier features: a Gaussian process from a linear last layer</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A trained model can be served as an ONNX graph (kleros.serving.export_onnx), as a PyTorch program (kleros.serving.export_pt2), or as a program compiled ahead of time by AOTInductor (``export_pt2(aoti=True)``). All three compute the same named outputs from the inputs. This example checks that they agree with the eager model and compares their latency for a gamma head, whose quantiles invert the incomplete gamma function by Newton&#x27;s method."><img alt="" src="../_images/sphx_glr_plot_serving_formats_thumb.png" />
+<p><a class="reference internal" href="plot_serving_formats.html"><span class="doc">Serving formats: ONNX, torch.export and AOTInductor</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Serving formats: ONNX, torch.export and AOTInductor</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The noise is right-skewed: small errors below the signal, occasional large ones above it. A normal head is symmetric, so it puts too much mass below and too little in the long upper tail. The asymmetric Laplace head learns different decay rates on each side; the Johnson SU head learns skewness and tail weight separately. Both follow the two tails."><img alt="" src="../_images/sphx_glr_plot_skewed_noise_thumb.png" />
+<p><a class="reference internal" href="plot_skewed_noise.html"><span class="doc">Skewed noise: normal, asymmetric Laplace and Johnson SU heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Skewed noise: normal, asymmetric Laplace and Johnson SU heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A classifier that says &quot;I am not sure&quot; can mean two things. The input may lie between two classes, where the labels themselves overlap: the uncertainty is aleatoric, and more data would not remove it. Or the input may be unlike anything in the training data: the uncertainty is epistemic, and the prediction should not be trusted at all. SparseGPClassificationCategorical serves the two separately, from one deterministic forward pass: the predictive entropy, high for both, and the feature_log_density of the features, low only for unfamiliar inputs."><img alt="" src="../_images/sphx_glr_plot_sparse_gp_classification_thumb.png" />
+<p><a class="reference internal" href="plot_sparse_gp_classification.html"><span class="doc">Unfamiliar or ambiguous? A sparse GP classifier</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Unfamiliar or ambiguous? A sparse GP classifier</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A regression model is asked about inputs it has never seen: between two clusters of training data, or far beyond them. Its prediction there is a guess, and a downstream user needs to know. SparseGPRegressionNormal replaces the last layer by a Gaussian process on the features. Its epistemic uncertainty grows with the distance from the training features in every direction, and it serves an ood_score in [0, 1] from the same forward pass: 0 on the data, 1 where only the prior remains."><img alt="" src="../_images/sphx_glr_plot_sparse_gp_regression_thumb.png" />
+<p><a class="reference internal" href="plot_sparse_gp_regression.html"><span class="doc">Out-of-distribution scores for regression: a sparse GP last layer</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Out-of-distribution scores for regression: a sparse GP last layer</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A classifier needs its features to separate the classes, nothing more. Training is free to stretch some input directions and to shrink others, in particular the directions the label does not depend on. Inputs that differ only along those directions then get nearly the same features: the network cannot tell them apart, and a score computed from the features cannot flag them as unfamiliar. This is feature collapse."><img alt="" src="../_images/sphx_glr_plot_spectral_features_thumb.png" />
+<p><a class="reference internal" href="plot_spectral_features.html"><span class="doc">Distance-aware features with spectral layers</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Distance-aware features with spectral layers</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The target has two modes whose distance changes with the input, and the lower mode holds 30 % of the probability. No family with one mode can follow it: a normal head and a Johnson SU head put their median between the modes, where there is no data. The spline quantile head predicts the quantiles themselves, at fixed levels, and joins them with straight lines, so it assumes no family. It is trained with the continuous ranked probability score (CRPS) instead of the likelihood. A mixture of normals, which contains the true distribution here, is the reference."><img alt="" src="../_images/sphx_glr_plot_spline_quantile_thumb.png" />
+<p><a class="reference internal" href="plot_spline_quantile.html"><span class="doc">A shape outside every family: the spline quantile head</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A shape outside every family: the spline quantile head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A network with a distribution head learns the noise of the data (aleatoric uncertainty), but it is as confident far from the training data as near it. An ensemble adds what the members disagree on (epistemic uncertainty): they agree where the data was dense and differ where it was not. TabMBackbone packs an ensemble of MLPs into one module whose members share most of their weights, so the ensemble trains and serves in one forward pass."><img alt="" src="../_images/sphx_glr_plot_tabm_thumb.png" />
+<p><a class="reference internal" href="plot_tabm.html"><span class="doc">TabM: an ensemble of predictive distributions from one model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">TabM: an ensemble of predictive distributions from one model</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) has two distributions: the encoder&#x27;s posterior of a latent code z, and the decoder&#x27;s likelihood of the data x given z. Both are Kleros heads. The encoder ends in kleros.layers.IndependentNormal, whose kl_divergence against the prior N(0, I) is closed form, and its rsample gives reparameterised codes. The decoder ends in a head for the data. Here the noise of the data depends on where it lies, so a decoder with a learned scale is compared with the usual squared-error decoder, a normal of fixed scale."><img alt="" src="../_images/sphx_glr_plot_vae_thumb.png" />
+<p><a class="reference internal" href="plot_vae.html"><span class="doc">Variational autoencoder with a distribution head</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Variational autoencoder with a distribution head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A softmax classifier is confident far from its training data: its logits grow with the distance, so its maximum probability ranks out-of-distribution inputs as safe. This example compares three heads on three classes in the plane, with out-of-distribution points both outside the data and in the hole between the classes:"><img alt="" src="../_images/sphx_glr_plot_variational_classification_thumb.png" />
+<p><a class="reference internal" href="plot_variational_classification.html"><span class="doc">Out-of-distribution scores: variational classification heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Out-of-distribution scores: variational classification heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="BayesianLinear gives epistemic uncertainty by sampling weights: the predictions of many forward passes disagree where the data does not constrain the weights. That costs one pass per sample, and an exported graph keeps only the posterior mean."><img alt="" src="../_images/sphx_glr_plot_variational_last_layer_thumb.png" />
+<p><a class="reference internal" href="plot_variational_last_layer.html"><span class="doc">Epistemic uncertainty without sampling: a variational last layer</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Epistemic uncertainty without sampling: a variational last layer</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Wind direction is an angle: a direction of 179 degrees is close to one of -179 degrees. A normal head on the raw angle treats them as far apart, so where the wind blows from around the cut at 180 degrees it predicts a mean in the opposite direction and an interval that covers almost the whole circle. kleros.layers.IndependentVonMises is the circular analogue of the normal: it wraps around, and its intervals are centred on the mean direction."><img alt="" src="../_images/sphx_glr_plot_wind_direction_thumb.png" />
+<p><a class="reference internal" href="plot_wind_direction.html"><span class="doc">Wind direction: normal against von Mises</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Wind direction: normal against von Mises</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A product sells on few days: most days have no sale at all, and the other days have overdispersed counts. A negative binomial head can only make zeros likely by lowering its mean, which squeezes the busy days too. The zero-inflated head adds a gate for structural zeros (``P(0) = pi + (1 - pi) P_nb(0)``) and keeps the busy days intact."><img alt="" src="../_images/sphx_glr_plot_zero_inflated_thumb.png" />
+<p><a class="reference internal" href="plot_zero_inflated.html"><span class="doc">Intermittent demand: negative binomial against zero-inflated</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Intermittent demand: negative binomial against zero-inflated</div>
+</div></div><div class="toctree-wrapper compound">
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../user_guide/evaluation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Evaluation of the heads</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="plot_bayesian_regression.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Epistemic uncertainty: a Bayesian last layer</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/auto_examples/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

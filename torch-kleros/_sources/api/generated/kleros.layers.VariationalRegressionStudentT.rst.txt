@@ -1,0 +1,9 @@
+﻿kleros.layers.VariationalRegressionStudentT
+===========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: VariationalRegressionStudentT
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

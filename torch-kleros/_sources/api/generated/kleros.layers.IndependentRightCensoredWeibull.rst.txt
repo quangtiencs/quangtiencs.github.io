@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentRightCensoredWeibull
+=============================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentRightCensoredWeibull
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

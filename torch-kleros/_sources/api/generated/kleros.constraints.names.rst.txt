@@ -1,0 +1,6 @@
+﻿kleros.constraints.names
+========================
+
+.. currentmodule:: kleros.constraints
+
+.. autofunction:: names

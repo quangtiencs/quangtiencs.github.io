@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentPoisson
+================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentPoisson
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

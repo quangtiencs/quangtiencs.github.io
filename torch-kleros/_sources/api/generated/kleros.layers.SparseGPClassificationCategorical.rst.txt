@@ -1,0 +1,9 @@
+﻿kleros.layers.SparseGPClassificationCategorical
+===============================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: SparseGPClassificationCategorical
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

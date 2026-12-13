@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentMixtureNormal
+======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentMixtureNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

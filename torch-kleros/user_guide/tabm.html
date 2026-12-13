@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TabM: ensembles in one model &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/tabm';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Nested features" href="matryoshka.html" />
+    <link rel="prev" title="Numerical embeddings" href="numerical_embeddings.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="heads.html">Distribution heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">Constraints and links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standardisation.html">Standardisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="last_layer.html">Variational last layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse_gp.html">Sparse GP last layers and OOD scores</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="random_features.html">Random Fourier features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_embeddings.html">Numerical embeddings</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">TabM: ensembles in one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">TabM: ensembles in one model</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="tabm-ensembles-in-one-model">
+<span id="tabm"></span><h1>TabM: ensembles in one model<a class="headerlink" href="#tabm-ensembles-in-one-model" title="Link to this heading">#</a></h1>
+<p>A distribution head learns how noisy the data is (aleatoric uncertainty), but a single
+network is as confident far from its training data as near it. An <strong>ensemble</strong> of
+networks adds what the members disagree on (epistemic uncertainty): trained from
+different starts, they agree where the data was dense and drift apart where it was not.
+A plain deep ensemble costs <code class="docutils literal notranslate"><span class="pre">k</span></code> trainings and <code class="docutils literal notranslate"><span class="pre">k</span></code> models to serve. TabM <a class="footnote-reference brackets" href="#id8" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> packs
+the <code class="docutils literal notranslate"><span class="pre">k</span></code> MLPs of a tabular ensemble into one module whose members share most of their
+weights: they train together, in one forward pass, and the sharing regularises them. On
+tabular benchmarks TabM is among the most accurate deep models <a class="footnote-reference brackets" href="#id8" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">member</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">member</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">EnsembleAverageDistribution</span><span class="p">(</span><span class="n">member</span><span class="o">=</span><span class="n">member</span><span class="p">,</span> <span class="n">ensemble_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">TabMBackbone</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>        <span class="c1"># k = 32 members</span>
+<span class="n">proj</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">LinearEnsemble</span><span class="p">(</span>
+    <span class="n">in_features</span><span class="o">=</span><span class="n">backbone</span><span class="o">.</span><span class="n">hidden_size</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">,</span> <span class="n">ensemble_size</span><span class="o">=</span><span class="mi">32</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">backbone</span><span class="p">,</span> <span class="n">proj</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>   <span class="c1"># [B, 8] -&gt; params [B, 32, 1]</span>
+
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">NLLLoss</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">member</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">head</span><span class="o">.</span><span class="n">member_target</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>   <span class="c1"># the mean of the 32 member losses</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../api/generated/kleros.layers.TabMBackbone.html#kleros.layers.TabMBackbone" title="kleros.layers.TabMBackbone"><code class="xref py py-class docutils literal notranslate"><span class="pre">TabMBackbone</span></code></a> returns one feature vector per member,
+<code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">hidden_size]</span></code>; <a class="reference internal" href="../api/generated/kleros.layers.LinearEnsemble.html#kleros.layers.LinearEnsemble" title="kleros.layers.LinearEnsemble"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEnsemble</span></code></a> is the output layer of
+each member, and the member head sees the member dim as one more batch dim.
+<a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a> wraps the member head: the params
+are the member’s, <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">...]</span></code>, and its methods and the exported model give the
+average of the members’ distributions (<a class="reference internal" href="#ensemble-average"><span class="std std-ref">The ensemble’s prediction</span></a>). Without it, every head
+works behind <a class="reference internal" href="../api/generated/kleros.layers.LinearEnsemble.html#kleros.layers.LinearEnsemble" title="kleros.layers.LinearEnsemble"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEnsemble</span></code></a> and returns one distribution per
+member. Behind
+<a class="reference internal" href="numerical_embeddings.html#numerical-embeddings"><span class="std std-ref">numerical embeddings</span></a>, pass <code class="docutils literal notranslate"><span class="pre">nn.Flatten(-2)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">feature_sizes=embedding_dim</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">embeddings</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">PiecewiseLinearEmbeddings</span><span class="p">(</span>
+    <span class="n">num_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">12</span>
+<span class="p">)</span>
+<span class="n">backbone</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">TabMBackbone</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="n">feature_sizes</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">embeddings</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">),</span> <span class="n">backbone</span><span class="p">,</span> <span class="n">proj</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="when-to-use-it">
+<h2>When to use it<a class="headerlink" href="#when-to-use-it" title="Link to this heading">#</a></h2>
+<p>Use it as the backbone of tabular models, numerical columns (embedded or not) and
+encoded categorical columns, whenever a plain MLP would do: it is usually more accurate,
+and it gives an epistemic uncertainty for free. It is not for images or sequences, whose
+backbones are not MLPs.</p>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_tabm.html"><img alt="../_images/sphx_glr_plot_tabm_001.png" src="../_images/sphx_glr_plot_tabm_001.png" />
+</a>
+</figure>
+<p>In <a class="reference internal" href="../auto_examples/plot_tabm.html#sphx-glr-auto-examples-plot-tabm-py"><span class="std std-ref">TabM: an ensemble of predictive distributions from one model</span></a>, the training data of a regression has a
+gap. On the test rows, an MLP and TabM reach a test NLL of 0.26 and 0.23. In the gap,
+the MLP’s 90% intervals cover 58% of the rows (NLL 1.26); TabM’s cover 90% (NLL −0.01),
+and its members disagree 2.5 times more there than on the test rows.</p>
+</section>
+<section id="train-the-members-not-the-ensemble">
+<h2>Train the members, not the ensemble<a class="headerlink" href="#train-the-members-not-the-ensemble" title="Link to this heading">#</a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The loss is the <strong>mean of the members’ losses</strong>, each member on its own prediction.
+Never train on the loss of the ensemble’s prediction (the averaged probabilities, the
+mixture density or the averaged mean).</p>
+</div>
+<p>Why: the ensemble’s prediction is a combination of the members, so its loss rewards
+members that make up for each other. Each one stops fitting the data on its own: one
+predicts too high where another predicts too low, and they spread apart even on the
+training rows. Their disagreement then no longer says where the model lacks data, which
+is the point of the ensemble. In the example above, TabM trained on the loss of the
+mixture has members that disagree <em>more</em> on the test rows than in the gap (epistemic
+standard deviation 0.19 against 0.16, where the right training gives 0.03 against 0.07),
+and its 90% intervals cover 85% of the test rows and 75% of the gap.</p>
+<p>With Kleros, the right loss is the loss of the member head: give the params
+<code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">...]</span></code> and the target repeated for every member, <code class="docutils literal notranslate"><span class="pre">head.member_target(y)</span></code> of
+shape <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">*event_shape]</span></code>, to <a class="reference internal" href="../api/generated/kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> of <code class="docutils literal notranslate"><span class="pre">head.member</span></code>
+with <code class="docutils literal notranslate"><span class="pre">reduction=&quot;mean&quot;</span></code>, which averages over rows and members. A per-sample <code class="docutils literal notranslate"><span class="pre">weight</span></code>
+or <code class="docutils literal notranslate"><span class="pre">mask</span></code> is expanded the same way, <code class="docutils literal notranslate"><span class="pre">mask[:,</span> <span class="pre">None].expand(-1,</span> <span class="pre">k)</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                    <span class="c1"># [B, k, 1]</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">member_target</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>        <span class="c1"># right: mean of member losses</span>
+
+<span class="c1"># WRONG: the loss of the ensemble's prediction</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">nll</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Every loss of <a class="reference internal" href="../api/losses.html#module-kleros.losses" title="kleros.losses"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kleros.losses</span></code></a> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when given
+<a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a> itself, and <code class="docutils literal notranslate"><span class="pre">head.log_prob</span></code> and
+<code class="docutils literal notranslate"><span class="pre">head.nll</span></code> warn when their params require gradients in training mode, which is what a
+loss written by hand looks like. What <em>is</em> computed on the ensemble is the evaluation:
+early stopping and model selection look at the ensemble’s validation score,
+<code class="docutils literal notranslate"><span class="pre">head.nll(params,</span> <span class="pre">y).mean()</span></code> under <code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code> on validation rows.</p>
+</section>
+<section id="one-batch-per-member">
+<h2>One batch per member<a class="headerlink" href="#one-batch-per-member" title="Link to this heading">#</a></h2>
+<p>By default every member sees the same rows at each step. In the main experiments of TabM
+<a class="footnote-reference brackets" href="#id8" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, each member has its own batch, as the networks of a real deep ensemble have their
+own order of the data; this makes the members more different. With
+<code class="docutils literal notranslate"><span class="pre">per_member_batches=True</span></code> the backbone takes <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">in_features]</span></code> in training mode,
+row <code class="docutils literal notranslate"><span class="pre">i</span></code> of dim −2 for member <code class="docutils literal notranslate"><span class="pre">i</span></code>, and <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">in_features]</span></code> in eval mode, so
+validation and serving are unchanged. The batches are one permutation of the rows per
+member:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_train</span><span class="p">)</span>
+<span class="n">perm</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">torch</span><span class="o">.</span><span class="n">randperm</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">)],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># [N, k]</span>
+<span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">perm</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>                         <span class="c1"># idx [B, k]</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">x_train</span><span class="p">[</span><span class="n">idx</span><span class="p">]),</span> <span class="n">y_train</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>   <span class="c1"># x [B, k, in], y [B, k, 1]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">y_train[idx]</span></code> is already the target of each member: it goes to the loss without
+<code class="docutils literal notranslate"><span class="pre">member_target</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">nn.Flatten(-2)</span></code> after embeddings, which flattens <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">F,</span> <span class="pre">d]</span></code> to
+<code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">F·d]</span></code> here and <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">F,</span> <span class="pre">d]</span></code> to <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">F·d]</span></code> in eval mode.</p>
+</section>
+<section id="the-ensemble-s-prediction">
+<span id="ensemble-average"></span><h2>The ensemble’s prediction<a class="headerlink" href="#the-ensemble-s-prediction" title="Link to this heading">#</a></h2>
+<p>The prediction of an ensemble is the average of its members’ distributions <a class="footnote-reference brackets" href="#id10" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>,
+<span class="math notranslate nohighlight">\(p(y \mid x) = \frac1k \sum_i p_i(y \mid x)\)</span>, whose mean and variance are</p>
+<div class="math notranslate nohighlight">
+\[\mathbb E[y] = \frac1k \sum_i \mu_i, \qquad
+\operatorname{Var}[y] = \underbrace{\frac1k \sum_i \sigma_i^2}_{\text{noise}}
++ \underbrace{\frac1k \sum_i (\mu_i - \mathbb E[y])^2}_{\text{epistemic}},\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mu_i\)</span> and <span class="math notranslate nohighlight">\(\sigma_i\)</span> the mean and standard deviation of member
+<span class="math notranslate nohighlight">\(i\)</span>. <a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a> computes it from the
+members’ params: <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> (the <code class="docutils literal notranslate"><span class="pre">logsumexp</span></code> of the members’ log densities minus
+<span class="math notranslate nohighlight">\(\log k\)</span>), <code class="docutils literal notranslate"><span class="pre">nll</span></code>, <code class="docutils literal notranslate"><span class="pre">cdf</span></code>, <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">stddev</span></code>, quantiles and samples, all
+without the member dim, and the two parts of the variance as <code class="docutils literal notranslate"><span class="pre">noise_stddev</span></code>, the
+noise the members predict, and <code class="docutils literal notranslate"><span class="pre">epistemic_stddev</span></code>, their disagreement. Its quantiles
+are not the mean of the members’ quantiles: they solve
+<span class="math notranslate nohighlight">\(\frac1k \sum_i F_i(q) = \alpha\)</span>, by bisection on an
+<code class="docutils literal notranslate"><span class="pre">IndependentMixture*</span></code> head of the members’ family. For classes it averages the
+probabilities, never the logits, and serves <code class="docutils literal notranslate"><span class="pre">probs</span></code> and <code class="docutils literal notranslate"><span class="pre">mode</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_val</span><span class="p">)</span>                     <span class="c1"># the members' params, [B, k, 1]</span>
+    <span class="n">val_nll</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">nll</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">y_val</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># the ensemble's NLL</span>
+    <span class="n">upper</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)</span>       <span class="c1"># [B, 1]</span>
+    <span class="n">spread</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">epistemic_stddev</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>    <span class="c1"># [B, 1]: the members' disagreement</span>
+
+<span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_onnx</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"model.onnx"</span><span class="p">)</span>   <span class="c1"># serves the average</span>
+</pre></div>
+</div>
+<p>The members can be categorical, ordinal, Bernoulli, histogram, normal, Laplace,
+logistic, log-normal or Student’s t heads, mixtures of these, or multivariate normal and
+Student’s t heads, whose <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> averages the members’ joint densities.</p>
+<p><strong>Rules</strong>, so that the head is not misused:</p>
+<ol class="arabic simple">
+<li><p><strong>Train the members, never the average</strong>: <code class="docutils literal notranslate"><span class="pre">NLLLoss(head.member)</span></code> with
+<code class="docutils literal notranslate"><span class="pre">head.member_target(y)</span></code>. A loss built on <code class="docutils literal notranslate"><span class="pre">head.nll</span></code> or <code class="docutils literal notranslate"><span class="pre">head.log_prob</span></code> trains
+the members as the components of one mixture: they split the data between them, and
+their disagreement stops measuring what the model does not know (above).</p></li>
+<li><p><strong>A mixture head is not an ensemble.</strong> <code class="docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code> behind
+<a class="reference internal" href="../api/generated/kleros.layers.LinearEnsemble.html#kleros.layers.LinearEnsemble" title="kleros.layers.LinearEnsemble"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEnsemble</span></code></a> gives each member a mixture of its own,
+trained on one loss. For an ensemble of normals, use
+<a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a> with an
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a> member.</p></li>
+<li><p><strong>Models trained separately</strong>, the deep ensemble of <a class="footnote-reference brackets" href="#id10" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, combine only to evaluate
+and serve. Train each with the member head alone, on its own loss, initialisation
+and order of the data; then stack their raw outputs into <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">input_size]</span></code>
+before the head. Every model needs the same member configuration and the same
+standardisation statistics, estimated once on the training targets, because the
+head maps the <code class="docutils literal notranslate"><span class="pre">k</span></code> raw vectors with the buffers of its one member.</p></li>
+<li><p><strong>Targets</strong>: <code class="docutils literal notranslate"><span class="pre">head.member_target(y)</span></code>, or with <code class="docutils literal notranslate"><span class="pre">per_member_batches=True</span></code> the rows
+<code class="docutils literal notranslate"><span class="pre">y_train[idx]</span></code> of each member as they are.</p></li>
+<li><p><strong>What the spread means</strong>: <code class="docutils literal notranslate"><span class="pre">epistemic_stddev</span></code> grows where training data is sparse,
+but TabM members share most weights and disagree less than separate models. In the
+design measurements, 88 to 90% of the targets fell in the nominal 90% intervals
+where the training data had a gap; check the coverage on held-out data before
+reading the intervals as calibrated.</p></li>
+<li><p><strong>Not for last-layer heads</strong> (<code class="docutils literal notranslate"><span class="pre">Variational*</span></code>, <code class="docutils literal notranslate"><span class="pre">SparseGP*</span></code>), which have their own
+<code class="docutils literal notranslate"><span class="pre">epistemic_stddev</span></code>.</p></li>
+</ol>
+</section>
+<section id="fewer-members-for-serving">
+<h2>Fewer members for serving<a class="headerlink" href="#fewer-members-for-serving" title="Link to this heading">#</a></h2>
+<p>Serving cost grows with <code class="docutils literal notranslate"><span class="pre">k</span></code>. After training, <a class="reference internal" href="../api/generated/kleros.layers.select_members_.html#kleros.layers.select_members_" title="kleros.layers.select_members_"><code class="xref py py-func docutils literal notranslate"><span class="pre">select_members_()</span></code></a>
+keeps a subset of the members, in every ensemble module of the model at once, so that
+each member keeps its own output layer. Choose the members on held-out validation rows,
+never on the training rows, where the members that overfit look best and all members
+agree more than on new data. A greedy choice, adding at each step the member that lowers
+the ensemble’s validation NLL the most, works well; the gallery keeps 8 of 32 members at
+no loss. Pruning is optional: a model that is not pruned serves the full ensemble, at
+<code class="docutils literal notranslate"><span class="pre">k</span></code> times the cost of one member. Training with <code class="docutils literal notranslate"><span class="pre">k=32</span></code> and keeping 8 members gives a
+better model than training with <code class="docutils literal notranslate"><span class="pre">k=8</span></code> <a class="footnote-reference brackets" href="#id8" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="the-math">
+<h2>The math<a class="headerlink" href="#the-math" title="Link to this heading">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">sharing=&quot;batch&quot;</span></code> (TabM), block <span class="math notranslate nohighlight">\(l\)</span> of member <span class="math notranslate nohighlight">\(i\)</span> is a BatchEnsemble
+layer <a class="footnote-reference brackets" href="#id9" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[h_l = \phi\big(s_{l,i} \odot (W_l (r_{l,i} \odot h_{l-1})) + b_{l,i}\big),\]</div>
+<p>a linear layer of weight <span class="math notranslate nohighlight">\(W_l \circ (s_{l,i} r_{l,i}^\top)\)</span>: the members share
+<span class="math notranslate nohighlight">\(W_l\)</span> and own the vectors <span class="math notranslate nohighlight">\(r_{l,i}\)</span>, <span class="math notranslate nohighlight">\(s_{l,i}\)</span>, <span class="math notranslate nohighlight">\(b_{l,i}\)</span>. At
+the start, <span class="math notranslate nohighlight">\(r_{1,i}\)</span> is random, one draw per member and feature (<code class="docutils literal notranslate"><span class="pre">feature_sizes</span></code>
+groups the columns of one feature), and everything else is equal across members, so the
+members differ only in how they scale the input. With <code class="docutils literal notranslate"><span class="pre">sharing=&quot;mini&quot;</span></code> (TabM-mini),
+member <span class="math notranslate nohighlight">\(i\)</span> is one shared MLP applied to <span class="math notranslate nohighlight">\(r_i \odot x\)</span>: lighter and faster,
+and sometimes better because it regularises more. The order matters: the members must
+differ before the first layer mixes the features, which both variants do.</p>
+<p>The defaults are those of the authors: <code class="docutils literal notranslate"><span class="pre">ensemble_size=32</span></code>, <code class="docutils literal notranslate"><span class="pre">num_layers=3</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hidden_size=512</span></code>, <code class="docutils literal notranslate"><span class="pre">dropout=0.1</span></code>, ReLU. <code class="docutils literal notranslate"><span class="pre">activation</span></code> also accepts
+<code class="docutils literal notranslate"><span class="pre">&quot;leaky_relu&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gelu&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;silu&quot;</span></code> for experiments; TabM was only evaluated
+with ReLU.</p>
+</section>
+<section id="costs-and-limits">
+<h2>Costs and limits<a class="headerlink" href="#costs-and-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Compute</strong>: every layer processes <code class="docutils literal notranslate"><span class="pre">k</span></code> rows per input row, so training and serving
+cost about <code class="docutils literal notranslate"><span class="pre">k</span></code> times one MLP of the same width; the sharing saves weights and
+memory, not compute. <a class="reference internal" href="../api/generated/kleros.layers.select_members_.html#kleros.layers.select_members_" title="kleros.layers.select_members_"><code class="xref py py-func docutils literal notranslate"><span class="pre">select_members_()</span></code></a> lowers the serving cost.</p></li>
+<li><p><strong>Weights</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;batch&quot;</span></code> adds three vectors per member and layer to one MLP,
+<code class="docutils literal notranslate"><span class="pre">&quot;mini&quot;</span></code> one vector per member.</p></li>
+<li><p><strong>The average</strong> costs <code class="docutils literal notranslate"><span class="pre">k</span></code> member evaluations for <code class="docutils literal notranslate"><span class="pre">log_prob</span></code>, the moments and
+samples. Quantiles bisect the cdf of the <code class="docutils literal notranslate"><span class="pre">k</span></code> members: cheap for normal members, slow
+for Student’s t members, whose cdf is a series of up to a few hundred terms. Without
+<a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a>, an exported model serves one
+summary per member, <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">...]</span></code>.</p></li>
+<li><p><strong>Not provided</strong>: a last-layer head shared by the members, and sparse GP heads on
+TabM, whose distance-awareness would need a spectrally normalised TabM.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id8" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>,<a role="doc-backlink" href="#id3">3</a>,<a role="doc-backlink" href="#id6">4</a>)</span>
+<p>Y. Gorishniy, A. Kotelnikov and A. Babenko, “TabM: Advancing tabular deep
+learning with parameter-efficient ensembling”, ICLR 2025. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2410.24210">arXiv:2410.24210</a></p>
+</aside>
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">2</a><span class="fn-bracket">]</span></span>
+<p>Y. Wen, D. Tran and J. Ba, “BatchEnsemble: an alternative approach to efficient
+ensemble and lifelong learning”, ICLR 2020. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2002.06715">arXiv:2002.06715</a></p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>B. Lakshminarayanan, A. Pritzel and C. Blundell, “Simple and scalable predictive
+uncertainty estimation using deep ensembles”, NeurIPS 2017. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1612.01474">arXiv:1612.01474</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="numerical_embeddings.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Numerical embeddings</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="matryoshka.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Nested features</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-it">When to use it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#train-the-members-not-the-ensemble">Train the members, not the ensemble</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-batch-per-member">One batch per member</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-ensemble-s-prediction">The ensemble’s prediction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fewer-members-for-serving">Fewer members for serving</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-math">The math</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#costs-and-limits">Costs and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/tabm.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

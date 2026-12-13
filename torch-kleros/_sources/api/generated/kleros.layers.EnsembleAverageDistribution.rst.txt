@@ -1,0 +1,9 @@
+﻿kleros.layers.EnsembleAverageDistribution
+=========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: EnsembleAverageDistribution
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

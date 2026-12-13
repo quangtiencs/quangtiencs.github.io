@@ -1,0 +1,9 @@
+﻿kleros.serving.ServedProgram
+============================
+
+.. currentmodule:: kleros.serving
+
+.. autoclass:: ServedProgram
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

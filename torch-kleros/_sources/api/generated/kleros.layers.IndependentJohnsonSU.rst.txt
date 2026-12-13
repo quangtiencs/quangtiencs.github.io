@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentJohnsonSU
+==================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentJohnsonSU
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

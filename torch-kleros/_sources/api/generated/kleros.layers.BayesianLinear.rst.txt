@@ -1,0 +1,9 @@
+﻿kleros.layers.BayesianLinear
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: BayesianLinear
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

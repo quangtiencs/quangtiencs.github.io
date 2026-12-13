@@ -1,0 +1,9 @@
+﻿kleros.layers.PiecewiseLinearEncoding
+=====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: PiecewiseLinearEncoding
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.VonMisesFisher
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: VonMisesFisher
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

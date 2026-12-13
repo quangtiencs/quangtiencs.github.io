@@ -1,0 +1,9 @@
+﻿kleros.losses.NLLLoss
+=====================
+
+.. currentmodule:: kleros.losses
+
+.. autoclass:: NLLLoss
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.GaussianCopulaLowRank
+===================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: GaussianCopulaLowRank
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

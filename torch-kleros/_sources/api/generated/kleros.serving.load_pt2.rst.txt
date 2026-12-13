@@ -1,0 +1,6 @@
+﻿kleros.serving.load\_pt2
+========================
+
+.. currentmodule:: kleros.serving
+
+.. autofunction:: load_pt2

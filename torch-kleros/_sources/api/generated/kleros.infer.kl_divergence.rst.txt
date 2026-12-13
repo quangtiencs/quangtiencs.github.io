@@ -1,0 +1,6 @@
+﻿kleros.infer.kl\_divergence
+===========================
+
+.. currentmodule:: kleros.infer
+
+.. autofunction:: kl_divergence

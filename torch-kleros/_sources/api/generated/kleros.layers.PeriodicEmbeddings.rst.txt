@@ -1,0 +1,9 @@
+﻿kleros.layers.PeriodicEmbeddings
+================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: PeriodicEmbeddings
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

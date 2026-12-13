@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentLogNormal
+==================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentLogNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

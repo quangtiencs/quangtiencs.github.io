@@ -1,0 +1,9 @@
+﻿kleros.layers.SpectralConv1d
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: SpectralConv1d
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

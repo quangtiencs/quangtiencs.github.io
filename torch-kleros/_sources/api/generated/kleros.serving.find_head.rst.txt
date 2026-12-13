@@ -1,0 +1,6 @@
+﻿kleros.serving.find\_head
+=========================
+
+.. currentmodule:: kleros.serving
+
+.. autofunction:: find_head

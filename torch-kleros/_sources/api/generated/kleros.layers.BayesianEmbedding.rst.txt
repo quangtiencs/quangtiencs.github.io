@@ -1,0 +1,9 @@
+﻿kleros.layers.BayesianEmbedding
+===============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: BayesianEmbedding
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

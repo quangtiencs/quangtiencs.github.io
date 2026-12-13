@@ -1,0 +1,1155 @@
+.. _heads:
+
+Distribution heads
+==================
+
+A point regression predicts one number per target. A **distribution head** predicts a whole
+conditional distribution ``p(y | x)``: its location, its spread and, depending on the
+family, its tails or modes. From that distribution you get intervals, quantiles, samples and
+a likelihood to compare models with.
+
+A head is the last layer of a network. The layer before it, ``proj``, produces the
+:term:`raw` output; the head turns it into :term:`distribution parameters` in
+:term:`original units`:
+
+.. code-block:: python
+
+    import torch.nn as nn
+    import kleros
+
+    head = kleros.layers.IndependentNormal(event_shape=1)
+    head.estimate_target_stats_(y_train)
+    proj = nn.Linear(64, head.input_size)
+    model = nn.Sequential(nn.Linear(4, 64), nn.SiLU(), proj, head)
+
+    params = model(x)                       # {"loc": [B, 1], "scale": [B, 1]}
+    head.quantiles(params, (0.1, 0.5, 0.9))  # [B, 1, 3]
+
+In statistical terms a head is a generalised linear model on top of the network: ``raw`` is
+the linear predictor, each constraint is an inverse link function, and the head class is the
+family.
+
+Choosing a head
+---------------
+
+======================================  ==================================================================================================================================
+Target                                  Head
+======================================  ==================================================================================================================================
+real, light tails                       :class:`~kleros.layers.IndependentNormal`, :class:`~kleros.layers.IndependentLogistic`
+real, with outliers                     :class:`~kleros.layers.IndependentStudentT`, :class:`~kleros.layers.IndependentLaplace`, :class:`~kleros.layers.IndependentCauchy`
+positive, multiplicative errors         :class:`~kleros.layers.IndependentLogNormal`
+several modes per element               :class:`~kleros.layers.IndependentMixtureNormal`, :class:`~kleros.layers.IndependentMixtureLaplace`
+real, a shape that no family fits       :class:`~kleros.layers.IndependentSplineQuantile`
+real in a range, noisy or moving        :class:`~kleros.layers.IndependentHistogram`
+real, skewed to the right (maxima)      :class:`~kleros.layers.IndependentGumbel`
+real, skewed                            :class:`~kleros.layers.IndependentAsymmetricLaplace`, :class:`~kleros.layers.IndependentJohnsonSU`
+binary, 0 or 1                          :class:`~kleros.layers.IndependentBernoulli`
+positive, lifetimes and waiting times   :class:`~kleros.layers.IndependentWeibull`, :class:`~kleros.layers.IndependentGamma`
+proportions in (0, 1)                   :class:`~kleros.layers.IndependentBeta`
+counts                                  :class:`~kleros.layers.IndependentPoisson`, :class:`~kleros.layers.IndependentNegativeBinomial`
+classes 0, ..., K - 1                   :class:`~kleros.layers.IndependentCategorical`
+ordered classes (ratings, grades)       :class:`~kleros.layers.IndependentOrdinalLogistic`
+successes out of known trials           :class:`~kleros.layers.IndependentBinomial`, :class:`~kleros.layers.IndependentBetaBinomial`
+bounded, smooth near the bounds         :class:`~kleros.layers.IndependentTruncatedNormal`
+readings clipped at a bound (censored)  :class:`~kleros.layers.IndependentCensoredNormal`
+positive, several regimes               :class:`~kleros.layers.IndependentMixtureLogNormal`
+positive with exact zeros (hurdle)      :class:`~kleros.layers.IndependentHurdleLogNormal`
+counts with excess zeros                :class:`~kleros.layers.IndependentZeroInflatedPoisson`
+correlated real vector                  :class:`~kleros.layers.MultivariateNormalTriL`, :class:`~kleros.layers.MultivariateNormalLowRank`
+correlated vector with outliers         :class:`~kleros.layers.MultivariateStudentTTriL`, :class:`~kleros.layers.MultivariateStudentTLowRank`
+correlated vector, any marginal         :class:`~kleros.layers.GaussianCopulaLowRank`
+multimodal real vector                  :class:`~kleros.layers.MixtureMultivariateNormalDiag`
+the prediction of an ensemble           :class:`~kleros.layers.EnsembleAverageDistribution` (:ref:`ensemble-average`)
+composition (shares that sum to 1)      :class:`~kleros.layers.Dirichlet`
+angle (direction)                       :class:`~kleros.layers.IndependentVonMises`
+unit vector (direction on the sphere)   :class:`~kleros.layers.VonMisesFisher`, :class:`~kleros.layers.PowerSpherical`
+======================================  ==================================================================================================================================
+
+Every head treats the elements of a target vector as independent (the ``Independent``
+prefix). Shapes are exact: ``y`` must have shape ``[B..., *event_shape]``, and nothing is
+broadcast implicitly.
+
+.. _heads-normal:
+
+Normal
+------
+
+:class:`~kleros.layers.IndependentNormal` has ``loc`` and ``scale`` per element. Its NLL is
+a squared error weighted by the learned noise level, plus ``log scale``. It is the right
+first choice for real targets whose errors have light tails. Quantiles are closed form.
+
+.. _heads-laplace:
+
+Laplace
+-------
+
+:class:`~kleros.layers.IndependentLaplace` has exponential tails. Its NLL grows linearly in
+the error, so ``loc`` estimates the conditional median, as an absolute-error regression
+does. Quantiles are closed form and the cdf is exact in float32.
+
+
+.. _heads-logistic:
+
+Logistic
+--------
+
+:class:`~kleros.layers.IndependentLogistic` has exponential tails, slightly heavier than
+the normal's, and a smooth peak. Everything is closed form: the cdf is the sigmoid of
+``(y - loc) / scale``, the quantile is ``loc + scale * log(q / (1 - q))`` and the standard
+deviation is ``scale * pi / sqrt(3)``.
+
+
+.. _heads-gumbel:
+
+Gumbel
+------
+
+:class:`~kleros.layers.IndependentGumbel` is right-skewed: its left tail is very light and
+its right tail exponential. It is the limit law of maxima, so it suits targets that are the
+largest of many values, such as daily peak loads. ``loc`` is the mode, the mean is
+``loc + 0.5772 * scale``, and quantiles are closed form.
+
+.. _heads-student-t:
+
+Student's t
+-----------
+
+:class:`~kleros.layers.IndependentStudentT` has polynomial tails controlled by the fixed
+degrees of freedom ``df``. Small ``df`` (3 to 5) makes the fit robust to gross outliers. The
+mean exists only for ``df > 1`` and the standard deviation for ``df > 2``. ``df`` is a
+hyper-parameter, not learned. Quantile constants are computed once in Python, so exported
+graphs contain only arithmetic, and the cdf comes from an ONNX-safe incomplete beta function;
+no extra is needed.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_heavy_tails_001.png
+   :target: ../auto_examples/plot_heavy_tails.html
+   :align: center
+
+   With 5 % outliers in training, the normal head widens its interval everywhere; the
+   Student's t head stays tight (:ref:`sphx_glr_auto_examples_plot_heavy_tails.py`).
+
+
+.. _heads-student-t-learned-df:
+
+Student's t with learned degrees of freedom
+-------------------------------------------
+
+:class:`~kleros.layers.IndependentStudentTLearnedDf` learns how heavy the tails are instead
+of taking ``df`` as given. Its ``df`` is a weight of the head, one per element of the target,
+shared by every row: the network predicts ``loc`` and ``scale`` of each row, and the head
+fits one tail weight to all residuals. Use it when the tails are clearly not normal but you
+do not know by how much; keep :class:`~kleros.layers.IndependentStudentT` when ``df`` is
+known, when the tails are heavier than ``df = 2``, or when you need the CRPS.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentStudentTLearnedDf(event_shape=1)
+    model = torch.nn.Sequential(backbone, torch.nn.Linear(64, head.input_size), head)
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)  # df_raw is in there
+    ...
+    print(head.df)  # the learned degrees of freedom
+
+``df`` stays in ``(2, 1000)``: a log link on ``df - 2`` bends smoothly to a ceiling of 1000,
+so ``mean`` and ``stddev`` always exist and ``df`` cannot run away on normal data. It starts
+at 5. The normalising constant :math:`\log\Gamma(\frac{\nu+1}{2}) - \log\Gamma(\frac{\nu}{2})`
+comes from its asymptotic series from ``df = 20`` on: in float32 the difference of the two
+log-gamma values loses 5 % of the gradient in ``df`` at ``df = 1000``, the series none.
+
+Limits. The data say little about ``df`` once it is large: its Fisher information decays as
+:math:`\nu^{-4}`. In design 0013, three seeds on data with ``df = 30`` learned 19, 21 and
+47 with the same test likelihood, and on normal data 41 to 90. Read a learned ``df`` above
+about 30 as "close to normal". Heavy tails are found quickly: with ``df = 2.5`` or 4 the
+learned value settles within a few hundred to a thousand Adam steps. Quantiles are
+``loc + scale * t_q`` with ``t_q`` from a float64 bisection in Python, one per level and
+element of the target (about 0.3 ms each), on every call; the exporters freeze ``df``, so
+exported graphs hold ``t_q`` as a constant. Quantiles have no gradient in ``df``. There is
+no CRPS: train with :class:`~kleros.losses.NLLLoss`.
+
+
+.. _heads-cauchy:
+
+Cauchy
+------
+
+:class:`~kleros.layers.IndependentCauchy` is the Student's t distribution with ``df=1``.
+Its tails are so heavy that the mean and the variance do not exist, so ``mean`` and
+``stddev`` raise ``ValueError`` and only quantiles are served. ``loc`` is the median and
+``scale`` the half interquartile range. Use it when wild errors are common and only robust
+summaries matter.
+
+
+.. _heads-asymmetric-laplace:
+
+Asymmetric Laplace
+------------------
+
+:class:`~kleros.layers.IndependentAsymmetricLaplace` adds a learned ``asymmetry`` ``k`` to
+the Laplace head: its left and right tails decay at rates ``1/k`` and ``k``. It fits skewed
+residuals with every quantity in closed form. ``loc`` is the ``k**2 / (1 + k**2)``-quantile,
+not the median. With ``k`` fixed, its NLL is the pinball loss of quantile regression, but the
+head learns ``k``, so it serves a whole skewed distribution rather than one quantile.
+``to_torch`` is not available: torch has no such family.
+
+
+.. _heads-johnson-su:
+
+Johnson SU
+----------
+
+:class:`~kleros.layers.IndependentJohnsonSU` pushes a normal variable through ``sinh``:
+``y = loc + scale * sinh((z - skewness) / tailweight)``. It learns skewness and tail weight
+separately, so one head covers symmetric, skewed, light-tailed and heavy-tailed residuals,
+with closed-form quantiles and exact samples. Its moments grow quickly for small
+``tailweight`` and overflow float32 below about 0.107; quantiles overflow only when the
+quantile itself leaves the float32 range.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_skewed_noise_001.png
+   :target: ../auto_examples/plot_skewed_noise.html
+   :align: center
+
+   With right-skewed noise, the normal head misplaces both tails; the asymmetric Laplace
+   and Johnson SU heads follow them (:ref:`sphx_glr_auto_examples_plot_skewed_noise.py`).
+
+.. _heads-lognormal:
+
+Log-normal
+----------
+
+:class:`~kleros.layers.IndependentLogNormal` is a normal distribution for ``log y``. It
+suits positive, right-skewed targets such as prices or durations. Pass ``y`` itself: the
+head applies the log, includes its Jacobian in the NLL, and computes its standardisation
+statistics on ``log y``. Its mean, ``exp(loc + scale**2 / 2)``, is larger than its median
+``exp(loc)``.
+
+
+
+.. _heads-weibull:
+
+Weibull
+-------
+
+:class:`~kleros.layers.IndependentWeibull` models lifetimes and waiting times. Its shape
+``concentration`` below 1 means early failures, above 1 wear-out, and 1 the exponential
+distribution. It is **scale-only** (see :ref:`standardisation`): ``estimate_target_stats_`` sets
+``target_scale`` to the mean of ``y``, and ``y`` is never shifted, so it stays positive.
+Quantiles are closed form; the mean and standard deviation use ``Gamma(1 + 1/k)`` and a
+series that avoids cancellation for large ``k``.
+
+
+.. _heads-gamma:
+
+Gamma
+-----
+
+:class:`~kleros.layers.IndependentGamma` is the usual GLM family for positive, right-skewed
+quantities whose spread grows with their level: amounts, durations, rainfall. It is
+scale-only, like the Weibull head. Its cdf is the ONNX-safe incomplete gamma function, and
+its quantiles solve that cdf by six steps of safeguarded Newton in ``log y`` between exact
+brackets, so they meet the "special" accuracy tier ``|F(Q(q)) - q| <= 1e-4``. ``rsample`` uses torch's implicit
+reparameterisation; the exported ``transform_noise`` is the inverse cdf of uniform noise,
+equal in distribution.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_positive_targets_001.png
+   :target: ../auto_examples/plot_positive_targets.html
+   :align: center
+
+   Log-normal, gamma and Weibull heads on gamma-distributed amounts in the thousands
+   (:ref:`sphx_glr_auto_examples_plot_positive_targets.py`).
+
+
+.. _heads-beta:
+
+Beta
+----
+
+:class:`~kleros.layers.IndependentBeta` is beta regression for proportions in ``(0, 1)``:
+rates, shares, fractions. It predicts the mean ``proportion`` and a ``concentration`` (the
+precision: larger means tighter). The concentration uses a log link, which trains better
+than softplus when it spans orders of magnitude. Proportions are not standardised.
+``log_prob`` stays accurate for very concentrated targets, where differences of ``lgamma``
+values would cancel. Targets equal to 0 or 1 have ``log_prob = -inf``: squeeze them first,
+e.g. ``(y * (n - 1) + 0.5) / n``.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_beta_regression_001.png
+   :target: ../auto_examples/plot_beta_regression.html
+   :align: center
+
+   The log link for ``concentration`` against a softplus link
+   (:ref:`sphx_glr_auto_examples_plot_beta_regression.py`).
+
+
+.. _heads-poisson:
+
+Poisson
+-------
+
+:class:`~kleros.layers.IndependentPoisson` is Poisson regression: it predicts the mean count
+``rate``, with variance equal to the mean. Targets are counts in any real or integer dtype;
+other values have ``log_prob = -inf``. Standardisation is scale-only on ``rate``:
+``estimate_target_stats_`` sets ``target_scale`` to the mean count and ``y`` is never transformed,
+as in DeepAR's mean scaling. ``log_prob`` uses a centred form that stays accurate in float32
+for counts in the millions. Quantiles are integers, found by integer bisection on the
+ONNX-safe cdf.
+
+
+.. _heads-negative-binomial:
+
+Negative binomial
+-----------------
+
+:class:`~kleros.layers.IndependentNegativeBinomial` adds a ``concentration`` ``r`` to the
+Poisson head: its variance is ``rate + rate**2 / r``, so it models overdispersed counts such
+as demand or clicks, where a Poisson head is overconfident. ``rate`` is the mean count (NB2),
+standardised as for the Poisson head. Its cdf is the ONNX-safe incomplete beta function, and
+``log_prob`` uses the centred beta prefactor.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_count_regression_001.png
+   :target: ../auto_examples/plot_count_regression.html
+   :align: center
+
+   On overdispersed counts the Poisson intervals are far too narrow
+   (:ref:`sphx_glr_auto_examples_plot_count_regression.py`).
+
+.. _heads-bernoulli:
+
+Bernoulli
+---------
+
+:class:`~kleros.layers.IndependentBernoulli` predicts the logit of ``P(y = 1)`` for binary
+targets; its NLL is the binary cross-entropy. Targets may be float, integer or bool; values
+other than 0 and 1 have ``log_prob = -inf``, and ``NLLLoss`` reports them. The head has no
+standardisation. Start it at the base rate of the training data, which speeds up training
+on imbalanced data:
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentBernoulli(event_shape=1)
+    head.init_bias_(proj, probs=y_train.float().mean())
+
+The served summary is ``mean``, the probability. Probabilities are computed as
+``exp(-softplus(-logits))``, which keeps relative accuracy for rare events in ONNX.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_binary_calibration_001.png
+   :target: ../auto_examples/plot_binary_calibration.html
+   :align: center
+
+   Starting at the base rate removes the slow first phase of training on imbalanced data
+   (:ref:`sphx_glr_auto_examples_plot_binary_calibration.py`).
+
+
+.. _heads-categorical:
+
+Categorical
+-----------
+
+:class:`~kleros.layers.IndependentCategorical` is multiclass classification: it predicts
+the logits of ``num_categories`` classes, and its NLL is the cross-entropy. Targets are class
+indices in any dtype. Labels have no order, so it has no cdf and no quantiles; it serves
+``probs`` (the class probabilities) and ``mode`` (the most probable class, ``int64``)
+instead:
+
+.. code-block:: python
+
+    kleros.serving.export_onnx(model, x[:8], "classifier.onnx", summaries=("probs", "mode"))
+
+.. figure:: /auto_examples/images/sphx_glr_plot_multiclass_001.png
+   :target: ../auto_examples/plot_multiclass.html
+   :align: center
+
+   Class probabilities and the predicted class of a three-class problem
+   (:ref:`sphx_glr_auto_examples_plot_multiclass.py`).
+
+
+.. _heads-ordinal:
+
+Ordered classes
+---------------
+
+:class:`~kleros.layers.IndependentOrdinalLogistic` is for classes with an order: ratings,
+severity grades, survey answers. The network predicts one location per element; a set of
+increasing cutpoints, owned by the head and shared by all rows, cuts the logistic latent
+scale into classes, :math:`P(y \le k) = \sigma(c_k - \text{loc})` (the proportional-odds
+model of McCullagh, 1980). A higher location moves the mass to higher classes, so the
+model needs one output per element where a categorical head needs one per class, and it
+has a cdf and quantiles: the median class is served as ``p50``.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentOrdinalLogistic(num_categories=5)
+    head.estimate_class_cutpoints_(y_train)    # start at the training class shares
+    model = nn.Sequential(nn.Linear(4, 64), nn.SiLU(), nn.Linear(64, head.input_size), head)
+    loss = kleros.losses.NLLLoss(head)(model(x), y)   # trains loc and the cutpoints
+
+The class probabilities are computed in log space, never as a difference of two sigmoids,
+which loses 5e-3 nats in float32 and reaches ``-inf`` in the tails (design 0003, P1). The
+head has no ``mean`` or ``stddev``: ordered classes have no metric.
+
+.. _heads-binomial:
+
+Successes out of known trials
+-----------------------------
+
+:class:`~kleros.layers.IndependentBinomial` counts successes out of a number of trials that
+is known for each row: patients treated, shots taken, days observed. The number of trials,
+``total_count``, is a **known** distribution parameter: it is passed to ``forward`` per row,
+or to the constructor for every row, and the head checks that ``y <= total_count``.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentBinomial()
+    proj = nn.Linear(64, head.input_size)
+
+    class Model(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.body = nn.Sequential(nn.Linear(4, 64), nn.SiLU())
+            self.proj, self.head = proj, head
+
+        def forward(self, x, trials):
+            return self.head(self.proj(self.body(x)), total_count=trials)
+
+    params = Model()(x, trials)                # logits and total_count, [B] each
+    # export with both inputs: export_onnx(..., input_names=("x", "trials"))
+
+:class:`~kleros.layers.IndependentBetaBinomial` adds overdispersion: the success
+probability varies between rows of the same input, with mean ``proportion`` and precision
+``concentration``, as :class:`~kleros.layers.IndependentBeta`. Its cdf and quantiles sum the
+mass up to ``max_total_count`` (1000 by default), and are NaN above it.
+
+Both log masses are written without large cancelling terms: the binomial as a centred
+beta prefactor, the beta-binomial as two Bernoulli divergences. In float32 they stay within
+6e-5 and 2e-5 relative up to ten million trials, where the usual sums of ``lgamma`` lose up
+to 3 nats (design 0003, P2–P2d).
+
+.. _heads-truncated-normal:
+
+Truncated normal
+----------------
+
+:class:`~kleros.layers.IndependentTruncatedNormal` restricts a normal distribution to
+``[low, high]`` (either bound may be ``None``). Use it when the target cannot leave the
+bounds but may approach them smoothly. The bounds are Python floats in original units.
+The normalising mass ``Phi(beta) - Phi(alpha)`` is computed in a form that does not cancel
+when both bounds lie in the same tail, and in log space, so that it cannot underflow when the
+interval keeps a vanishing share of the normal (``Phi(-40)`` is below even float64).
+Quantiles invert the cdf in closed form with an ONNX-safe ``ndtri`` that takes the log of
+the level.
+
+
+.. _heads-censored-normal:
+
+Censored normal (Tobit)
+-----------------------
+
+:class:`~kleros.layers.IndependentCensoredNormal` models a latent normal variable observed
+through ``clip(y, low, high)``: a saturated sensor, a score with a floor, demand capped by
+stock. A reading at a bound counts as "at or beyond the bound" through the mass
+``Phi(alpha)`` or ``Phi(-beta)``, while readings inside use the density. A normal head would
+treat the clipped values as exact and bias its estimates near the bounds. Pass the clipped
+readings as they are: the comparison with the bounds is exact.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_censored_targets_001.png
+   :target: ../auto_examples/plot_censored_targets.html
+   :align: center
+
+   Readings clipped at 0 and 10: the censored head recovers the latent signal
+   (:ref:`sphx_glr_auto_examples_plot_censored_targets.py`).
+
+.. _heads-mixture-normal:
+
+Mixture of normals
+------------------
+
+:class:`~kleros.layers.IndependentMixtureNormal` has ``K`` components per element with
+weights, locations and scales of shape ``(*event_shape, K)``. It fits multimodal or skewed
+conditional distributions; it is the mixture density network of [1]_ with one mixture per
+element, not over the whole vector.
+
+Quantiles have no closed form: they are found by bisection on the cdf, between the smallest
+and the largest component quantile. Each of the ``bisection_steps`` (default 30) adds one
+cdf evaluation to an exported graph, so the graph grows linearly with it. ``rsample`` does
+not exist, because the choice of component is discrete.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_mixture_normal_001.png
+   :target: ../auto_examples/plot_mixture_normal.html
+   :align: center
+
+   A two-component mixture reproduces both branches of the data; a normal head fills the
+   gap between them (:ref:`sphx_glr_auto_examples_plot_mixture_normal.py`).
+
+
+.. _heads-mixtures:
+
+Mixtures of other families
+--------------------------
+
+The same per-element mixture exists for other component families: Laplace
+(:class:`~kleros.layers.IndependentMixtureLaplace`), logistic
+(:class:`~kleros.layers.IndependentMixtureLogistic`), log-normal for positive targets
+(:class:`~kleros.layers.IndependentMixtureLogNormal`) and Student's t with a fixed ``df``
+(:class:`~kleros.layers.IndependentMixtureStudentT`). They share the layout, the exact
+quantile bracket and the noise of the normal mixture. Heavy-tailed components keep one
+outlier from creating a component of its own. The Student's t mixture bisects the incomplete
+beta function, so its quantiles meet the "special" tier and its graphs are larger.
+
+
+.. _heads-spline-quantile:
+
+Spline quantile function
+------------------------
+
+Every other head fixes a family, and a family fixes the shapes it can take. When the
+conditional distribution is outside the family, the quantiles stay biased however long the
+network trains. :class:`~kleros.layers.IndependentSplineQuantile` assumes no family: it
+predicts the quantiles themselves at fixed levels, the *knots*, joins them with straight
+lines, and adds an exponential tail beyond the first and the last level. This is the spline
+quantile function of [2]_ with fixed levels, the incremental form of [3]_.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentSplineQuantile(event_shape=1)  # 19 knots
+    head.estimate_target_stats_(y_train)
+    proj = nn.Linear(64, head.input_size)                           # 21 raw values
+    loss_fn = kleros.losses.CRPSLoss(head)                          # not NLLLoss
+
+**When to use it.** The shape is unknown or changes with the input: skewed here and
+symmetric there, or one mode that splits into two. Quantiles are what is served, and they
+must be closed form and must not cross. Prefer a family when one fits: it is at least as
+accurate with fewer raw values. Prefer a mixture when a smooth density matters more than
+the cost of its quantiles.
+
+**The distribution parameters.** With ``K`` knots at the levels ``head.levels``, by
+default ``i / (K + 1)``: 0.05, 0.10, ..., 0.95 for the 19 knots. ``loc`` is the knot at
+the level nearest to 0.5 (``head.loc_level``), the median by default. ``gaps``, of shape
+``(*event_shape, K - 1)``, are the positive distances between consecutive knots, so the
+quantiles cannot cross. ``left_scale`` and ``right_scale`` are the scales of the two
+tails. The knots themselves are ``head.quantiles(params, head.levels)``. Pass ``levels=``
+for other levels, for example closer together where the shape matters most.
+
+**Training.** The density of this distribution is a step function, and maximum likelihood
+does not train it: the gradient of one target only narrows the piece that holds it.
+:class:`~kleros.losses.NLLLoss` therefore raises ``TypeError``, and the head trains with
+:class:`~kleros.losses.CRPSLoss` (:ref:`training-crps`), whose score has a closed form
+here. ``log_prob`` and ``nll`` remain, to compare models on held-out data.
+
+**The math.** With levels :math:`a_1 < \dots < a_K`, knots :math:`k_i` and tail scales
+:math:`s_l, s_r`,
+
+.. math::
+
+    Q(a) = \begin{cases}
+        k_1 + s_l \log(a / a_1) & a < a_1 \\
+        k_i + (k_{i+1} - k_i) \dfrac{a - a_i}{a_{i+1} - a_i} & a_i \le a \le a_{i+1} \\
+        k_K - s_r \log\dfrac{1 - a}{1 - a_K} & a > a_K
+    \end{cases}
+
+The cdf, the mean, the standard deviation and the samples :math:`Q(u)` of a uniform
+:math:`u` follow in closed form, so ``rsample`` is available.
+
+**Costs and limits.**
+
+* 21 raw values per target element by default, against 2 to 4 for a family. The exported
+  graph has the same number of nodes for any ``K``; the mean and the standard deviation
+  sum over the pieces, so a large batch costs in proportion to ``K``.
+* A jump of the quantile function, such as the gap between two modes, is spread over one
+  piece. More knots make the piece narrower.
+* Beyond the outer levels the tails are exponential: a power-law tail is underestimated
+  far out. Levels closer to 0 and 1 move the tails further out.
+* The density is a step function. Use it to compare models, not to plot a smooth curve.
+* In float32 every formula works on ``y - loc`` and on sums of the gaps, so a large
+  location or a gap at ``min_positive`` costs no accuracy.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_spline_quantile_001.png
+   :target: ../auto_examples/plot_spline_quantile.html
+   :align: center
+
+   Two modes whose distance changes with the input: the normal and Johnson SU heads put
+   their median between the modes; the spline quantile head follows the true quantiles as
+   closely as a mixture (:ref:`sphx_glr_auto_examples_plot_spline_quantile.py`).
+
+
+.. _heads-histogram:
+
+Histogram
+---------
+
+Regression can be trained as classification. :class:`~kleros.layers.IndependentHistogram`
+cuts a fixed range ``[low, high]`` into ``num_bins`` equal bins and predicts the
+probability of each with a softmax. The prediction is a histogram, a density that is
+constant within each bin. It takes any shape, including several modes and skew, and needs
+no family. It trains with a cross-entropy, as a classifier does, so its gradients are
+bounded whatever the target. This is the histogram loss of [4]_, which [5]_ found to scale
+better than the squared error when the targets are noisy or move during training, for
+example when they are computed from the model's own predictions.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentHistogram(bounds="auto")  # 64 bins
+    head.estimate_target_stats_(y_train)                      # range of y_train + 5 %
+    proj = nn.Linear(64, head.input_size)                     # 64 raw values
+    loss_fn = kleros.losses.NLLLoss(head)
+
+**When to use it.** Use it when the targets are noisy or move during training and the
+range is known, or the shape is unknown and the range is known. On targets computed from
+the model's own predictions, the error of its mean was 20 to 30 % below that of
+:class:`~kleros.layers.IndependentNormal` (design 0017, follow-up), and neither head
+diverged. On clean supervised data it
+does not beat a family that fits, a mixture or the spline quantile head (design 0017): its
+CRPS was within 1 % of theirs on heteroscedastic, heavy-tailed, bimodal and skewed targets,
+and its NLL was higher than the mixture's. Prefer :class:`~kleros.layers.IndependentSplineQuantile` when the
+range is not known.
+
+**The bounds.** They are required, because the bins cover only ``[low, high]``. Pass
+``bounds=(low, high)`` in original units, as scalars or tensors of shape ``event_shape``,
+or ``bounds="auto"`` and call :meth:`~kleros.layers.IndependentHistogram.estimate_target_stats_`
+on the training targets, which sets the range of the observed targets widened by 5 % on
+each side. Until then the head raises. With heavy-tailed targets the extremes make that
+range wide and most bins nearly empty: the head then learned 30 to 50 % less accurately
+than a normal head in the same time, and bounds at the 0.5 % and 99.5 % quantiles of the
+targets made it the most accurate. ``estimate_target_stats_(y_train, robust=True)`` sets
+them so; the rarest 1 % of the training targets then lies outside and is clamped. The bounds are buffers, saved with the ``state_dict`` and exported. A target
+outside the range gets ``log_prob = -inf``; training clamps it to the nearest bound, and
+the loss warns once with their number.
+
+**The training target.** :class:`~kleros.losses.NLLLoss` minimises
+:meth:`~kleros.layers.IndependentHistogram.train_nll`, the cross-entropy between the
+predicted probabilities and a target over the bins, chosen with ``target_smoothing``:
+
+* ``"gaussian"`` (default), HL-Gauss: each bin gets the mass that :math:`N(y, \sigma^2)`
+  puts in it, with :math:`\sigma` = ``smoothing_width`` (0.75) bin widths [5]_.
+* ``"two_hot"``: the mass is split between the two bins whose centres surround
+  :math:`y`, so that the mean of the target is :math:`y` [5]_.
+* ``"none"``: all the mass in the bin of :math:`y`. The loss is then the negative log
+  likelihood, a proper score.
+
+Smoothing shares the evidence of a target with the neighbouring bins, which regularises:
+on four of six supervised tasks the Gaussian target lowered the test NLL against
+``"none"``. The fit is then wider than the data by about the smoothing: on sharp data and
+on targets with outliers the 90 % intervals covered 99.7 to 100 % of the test rows. Use
+``"none"`` when calibrated intervals matter more than stable training. ``log_prob``,
+the quantiles and the summaries are those of the predicted histogram, whatever the
+target.
+
+**The math.** With :math:`w = (h - l) / K` and :math:`\pi = \operatorname{softmax}(\ell)`,
+
+.. math::
+
+    p(y) = \frac{\pi_k}{w} \quad \text{for } l + k w \le y < l + (k + 1) w,
+    \qquad
+    \text{train\_nll}(y) = -\sum_k t_k(y) \log \pi_k + \log w .
+
+The cdf is linear within each bin, so the quantiles, the mean, the standard deviation,
+the CRPS and the KL divergence between two predictions are closed form. Samples draw a bin
+and a uniform point in it; there is no ``rsample``.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_histogram_001.png
+   :target: ../auto_examples/plot_histogram.html
+   :align: center
+
+   On targets computed from the model's own predictions, the histogram head learns the
+   solution more accurately than a normal head; with heavy-tailed noise it needs bounds
+   at quantiles of the targets (:ref:`sphx_glr_auto_examples_plot_histogram.py`).
+
+**Costs and limits.**
+
+* ``K`` raw values per element: 64 by default, against 2 to 4 for a family.
+* The density cannot be narrower than one bin. With noise far below the bin width, a
+  family is more accurate; more bins help, but with a few thousand samples 128 bins
+  trained with ``"none"`` overfit fastest.
+* The support is ``[low, high]``: a target beyond it has no density. Leave a margin.
+* In the head evaluation (:ref:`evaluation`), two of three teachers are learned within
+  125 steps; about 0.05 nats remain, the error of estimating 32 probabilities per input.
+
+
+.. _heads-zeros:
+
+Zeros: hurdle and zero-inflated heads
+-------------------------------------
+
+Many targets are exactly 0 far more often than any continuous or count family predicts:
+rainfall, claims, spend, intermittent demand. These heads add a gate,
+``gate_logits``, with ``pi = sigmoid(gate_logits)``:
+
+* **Hurdle heads**, :class:`~kleros.layers.IndependentHurdleLogNormal` and
+  :class:`~kleros.layers.IndependentHurdleGamma`, give zeros the mass ``pi`` and positive
+  values the density ``(1 - pi) f(y)``. Their standardisation uses the positive targets
+  only.
+* **Zero-inflated heads**, :class:`~kleros.layers.IndependentZeroInflatedPoisson` and
+  :class:`~kleros.layers.IndependentZeroInflatedNegativeBinomial`, add structural zeros to
+  a count family, whose own zeros remain: ``P(0) = pi + (1 - pi) P_c(0)``.
+
+Quantiles are 0 up to ``P(y = 0)``. ``init_bias_(proj, gate_probs=...)`` starts the gate at the
+share of zeros in the training data. The moments use the centred form
+``(1 - pi) Var + pi (1 - pi) E**2``.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_zero_inflated_001.png
+   :target: ../auto_examples/plot_zero_inflated.html
+   :align: center
+
+   Intermittent demand: the zero-inflated head predicts the share of zero days
+   (:ref:`sphx_glr_auto_examples_plot_zero_inflated.py`).
+
+
+.. _heads-multivariate:
+
+Multivariate normal
+-------------------
+
+The ``Independent`` heads treat the elements of a target vector as independent given the
+input. That is enough for the marginal of each element, but not for quantities that combine
+elements, such as a sum, a difference or a joint event, whose uncertainty depends on the
+correlation. :class:`~kleros.layers.MultivariateNormalTriL` learns the mean vector and the
+Cholesky factor ``scale_tril`` of the covariance, ``Sigma = L L^T``.
+
+It is a **joint** head (``joint_ndims = 1``): ``log_prob`` is the joint density, of shape
+``batch_shape``, while ``cdf``, ``mean``, ``stddev`` and quantiles are marginal, per element.
+Samples are joint, so the distribution of any function of the vector follows from
+:meth:`~kleros.layers.DistributionHead.sample`. With a per-element ``mask`` the loss uses
+the exact marginal density of the observed elements; ``weight`` must be the same for all
+elements of a vector.
+
+The raw layout holds ``loc`` and then the lower triangle of ``scale_tril`` row by row, so
+``input_size = E + E (E + 1) / 2``. The diagonal goes through ``softplus`` plus
+``min_positive``. The raw size grows as ``E**2`` and the log density solves a triangular
+system, ``O(E**2)`` per sample after the factor; it suits vectors up to a few dozen elements.
+
+For longer vectors, :class:`~kleros.layers.MultivariateNormalLowRank` models the covariance
+as ``W W^T + diag(scale_diag**2)`` with a factor ``W`` of shape ``(E, R)``. A few shared
+factors, such as a level shift of a whole daily profile, often explain most of the
+correlation. Its raw size is ``E (R + 2)`` and ``log_prob`` costs ``O(E R**2)`` through the
+Woodbury identity. It draws two noise parts, ``"factor"`` of shape ``(R,)`` and ``"diag"``
+of shape ``(E,)``; an exported graph with ``noise_input=True`` takes both.
+
+.. code-block:: python
+
+    head = kleros.layers.MultivariateNormalTriL(event_shape=2)
+    head.estimate_target_stats_(y_train)
+    proj = torch.nn.Linear(64, head.input_size)
+
+.. figure:: /auto_examples/images/sphx_glr_plot_multivariate_001.png
+   :target: ../auto_examples/plot_multivariate.html
+   :align: center
+
+   Two correlated readings: only the multivariate head gets the interval of their
+   difference right (:ref:`sphx_glr_auto_examples_plot_multivariate.py`).
+
+.. figure:: /auto_examples/images/sphx_glr_plot_multivariate_002.png
+   :target: ../auto_examples/plot_multivariate.html
+   :align: center
+
+   A rank-2 head recovers the correlation between the hours of a daily profile.
+
+.. _heads-multivariate-student-t:
+
+Multivariate Student's t
+------------------------
+
+:class:`~kleros.layers.MultivariateStudentTTriL` and
+:class:`~kleros.layers.MultivariateStudentTLowRank` are the heavy-tailed counterparts of
+the two normal heads, with the same distribution parameters, raw layout and
+standardisation, and a fixed number of degrees of freedom ``df``. One outlying vector
+costs a logarithm of its Mahalanobis distance instead of its square, so it no longer
+inflates the whole covariance; the tails are shared by the elements of a vector, which
+suits outliers that hit a whole reading at once, such as a sensor fault or a market
+shock.
+
+.. code-block:: python
+
+    head = kleros.layers.MultivariateStudentTLowRank(event_shape=24, df=4.0, rank=3)
+    head.estimate_target_stats_(y_train)
+
+Each element alone is a Student's t with the same ``df``, so ``cdf``, quantiles and the
+summaries are closed form, as for :class:`~kleros.layers.IndependentStudentT`: the mean
+exists for ``df > 1`` and the standard deviation for ``df > 2``. A sub-vector is again
+a multivariate Student's t, so a ``mask`` gives the exact density of the observed
+elements. Samples draw one gamma variable per vector, an extra noise part ``"w"``,
+and are reparameterised. ``torch.distributions`` has no multivariate Student's t, so
+``to_torch`` raises. The scale matrix is not the covariance: the covariance is
+``df / (df - 2)`` times it.
+
+.. _heads-copula:
+
+Copulas
+-------
+
+The multivariate normal and Student's t heads fix the family of every element. Sales
+of related products, demand at neighbouring sites or rainfall at nearby stations are
+skewed and positive, yet correlated. :class:`~kleros.layers.GaussianCopulaLowRank`
+takes any of nine continuous marginal heads (normal, log-normal, logistic, Laplace,
+Gumbel, Weibull, Cauchy, Student's t, gamma) and couples their elements: each element
+keeps its marginal distribution, and the dependence comes from a normal with a
+low-rank correlation matrix applied to the normal scores ``z_i = Phi^-1(F_i(y_i))``
+(Salinas et al., 2019).
+
+.. code-block:: python
+
+    marginal = kleros.layers.IndependentGamma(event_shape=24)
+    head = kleros.layers.GaussianCopulaLowRank(marginal=marginal, rank=3)
+    head.estimate_target_stats_(y_train)   # the copula head standardises the marginal
+
+``cdf``, quantiles and the summaries are the marginal's, unchanged; ``log_prob`` and
+samples are joint. With normal marginals the head is a multivariate normal.
+
+The scores need the tails of the marginal. From the cdf alone, as other libraries
+compute them, every observation beyond about 5 standard deviations gets the score of
+5 in float32, and ``1 - F`` loses the upper tail: an outlier is then treated as an
+ordinary large value of its neighbours. Each marginal family computes ``log F`` and
+``log(1 - F)`` with relative accuracy in its own tail, so the scores stay within 1e-4
+out to 30 standard deviations. Samples invert the scores with closed forms, and by
+eight Newton steps on the log tail for the Student's t and gamma marginals, whose
+exported sampling graphs are therefore larger (about 5000 to 7000 ONNX nodes);
+``rsample`` is not available.
+
+A Gaussian copula makes joint extremes rare: however strong the correlation, the chance
+that two elements are both beyond their 0.999 quantile vanishes relative to the chance
+that one is. When extremes come together, as when one shock moves every element,
+:class:`~kleros.layers.StudentTCopulaLowRank` replaces the normal by a Student's t with
+fixed ``df`` and the same low-rank correlation (Demarta and McNeil, 2005): the scores are
+``t_i = T_df^-1(F_i(y_i))``, and a shared scale draw links the tails of all elements.
+A smaller ``df`` gives stronger tail dependence; as ``df`` grows the head approaches the
+Gaussian copula, their log densities differing by about ``1 / df``.
+
+.. code-block:: python
+
+    marginal = kleros.layers.IndependentGamma(event_shape=24)
+    head = kleros.layers.StudentTCopulaLowRank(marginal=marginal, df=5.0, rank=3)
+
+It takes the same nine marginals. Its scores need the log tail of the Student's t with
+relative accuracy for every ``df``: the incomplete beta series cancels there once ``df``
+is large, so from ``df = 10`` on the tail inside ``|t| < sqrt(df)`` comes from Hill's
+transform to a normal score (Hill, 1970), accurate to about ``1e-8`` in float64. Each
+score costs eight Newton steps in training, and each sample eight more per element, so
+its graphs are about as large as those of the Gaussian copula with a gamma marginal.
+
+When the target vector has several distinct solutions for the same input,
+:class:`~kleros.layers.MixtureMultivariateNormalDiag` is a mixture density network over the
+whole vector: ``K`` weights shared by the elements, and a diagonal normal per component.
+Each sample draws one component for the whole vector, so its elements come from the same
+solution. A per-element mixture such as :class:`~kleros.layers.IndependentMixtureNormal`
+has the right marginals but pairs the elements of different solutions. Its marginal
+quantiles use bisection, with the costs of the per-element mixtures.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_mixture_density_network_001.png
+   :target: ../auto_examples/plot_mixture_density_network.html
+   :align: center
+
+   Inverse kinematics of a two-link arm: only the joint mixture samples both solutions
+   with paired angles (:ref:`sphx_glr_auto_examples_plot_mixture_density_network.py`).
+
+
+.. _heads-dirichlet:
+
+Dirichlet
+---------
+
+Compositions are vectors of positive shares that sum to 1: land use, a budget split, vote
+shares, the mix of an energy supply. The shares compete, so they are negatively
+correlated, and independent heads per share miss that: their samples do not sum to 1, and
+intervals of a difference or a sum of shares are too narrow.
+:class:`~kleros.layers.Dirichlet` maps the network output to one concentration per share;
+their sum sets how tightly the compositions cluster around the mean
+``concentration / sum(concentration)``.
+
+It is a joint head: ``log_prob`` is the density on the simplex, of shape ``batch_shape``.
+Targets must have positive shares that sum to 1 within ``1e-6 * E``; normalise them before
+training. Each share alone follows a beta distribution, which gives the marginal ``cdf``,
+moments and quantiles. With a per-element ``mask`` the loss uses the aggregation property:
+the observed shares and their remainder follow a Dirichlet distribution, so a vector with
+a missing share still counts exactly. No standardisation applies.
+
+The log density uses a centred form, so concentrations of ``1e5`` and more keep float32
+accuracy. ``transform_noise`` breaks the stick with ``E - 1`` beta quantiles, each seven
+Halley steps: an exported graph grows with ``E``. ``sample`` and ``rsample``
+draw gamma variables in log space, so small concentrations do not underflow before the
+float format itself does.
+
+.. code-block:: python
+
+    head = kleros.layers.Dirichlet(event_shape=3)
+    proj = torch.nn.Linear(32, head.input_size)
+
+.. figure:: /auto_examples/images/sphx_glr_plot_compositions_001.png
+   :target: ../auto_examples/plot_compositions.html
+   :align: center
+
+   Land-use shares: independent beta heads put samples outside the simplex
+   (:ref:`sphx_glr_auto_examples_plot_compositions.py`).
+
+
+.. _heads-vonmises:
+
+Von Mises
+---------
+
+Angles such as wind or wave directions, times of day or compass bearings wrap around:
+the end of the range meets its start. A normal head on the raw angle puts directions on
+either side of the cut far apart, so near the cut it predicts a mean in the opposite
+direction and an interval over almost the whole circle.
+:class:`~kleros.layers.IndependentVonMises` is the circular analogue of the normal, with
+a mean direction ``loc`` and a concentration, about ``1 / circular_stddev**2`` for large
+concentrations.
+
+Angles are in radians. ``log_prob`` is periodic, so targets may be given in any range,
+such as ``[-pi, pi)`` or ``[0, 2 pi)``. The summaries are circular: ``mean`` is the mean
+direction in ``[-pi, pi)`` and ``circular_stddev`` replaces ``stddev``, which does not
+exist for angles. The cdf, quantiles and samples cut the circle opposite the mean
+direction, as ``scipy.stats.vonmises`` does, so a central interval never wraps; its ends
+can lie beyond ``pi`` or below ``-pi``.
+
+The cdf follows Hill's algorithm, ONNX-safe and accurate to ``3e-6``: a 52-term series for
+concentrations below 50 and a normal approximation above. Each quantile bisection step
+evaluates the series once, so an exported graph holds ``52 * bisection_steps`` sines per
+quantile level; serve ``mean`` and ``circular_stddev`` when that is too large.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentVonMises(event_shape=1)
+    proj = torch.nn.Linear(32, head.input_size)
+
+.. figure:: /auto_examples/images/sphx_glr_plot_wind_direction_001.png
+   :target: ../auto_examples/plot_wind_direction.html
+   :align: center
+
+   Wind directions that cross the cut at ``pi``: the normal head on the raw angle jumps to
+   the opposite direction (:ref:`sphx_glr_auto_examples_plot_wind_direction.py`).
+
+.. _heads-directions:
+
+Directions on the sphere
+------------------------
+
+Surface normals, 3-D wind, the orientation of a camera or a normalised embedding are unit
+vectors: points on the sphere. A normal head on their coordinates ignores the constraint,
+and its predictions leave the sphere. :class:`~kleros.layers.VonMisesFisher` and
+:class:`~kleros.layers.PowerSpherical` are joint heads over the last dim of
+``event_shape``, with a mean direction ``loc`` (a unit vector) and one ``concentration``
+per direction; for large concentrations the typical angle from ``loc`` is about
+``sqrt((E - 1) / kappa)`` for von Mises-Fisher and ``sqrt(2 (E - 1) / kappa)`` for power
+spherical. Leading dims of ``event_shape`` hold independent directions: ``(J, 3)`` for
+``J`` joints of a skeleton.
+
+.. code-block:: python
+
+    head = kleros.layers.VonMisesFisher(event_shape=3)
+    proj = torch.nn.Linear(32, head.input_size)  # 3 coordinates and 1 concentration
+
+**Which one.** Both look alike near the mean direction; they differ opposite it. The von
+Mises-Fisher density, :math:`\propto \exp(\kappa \mu^\top y)`, stays positive there,
+so an observed direction that is flipped or far off costs a finite loss: use it as the
+likelihood of observed directions, such as the normalised embeddings of a catalog,
+where its concentration sizes the candidate set of each query
+(:ref:`sphx_glr_auto_examples_plot_embedding_retrieval.py`). The power spherical
+density (De Cao and Aziz, 2020), :math:`\propto (1 + \mu^\top y)^\kappa`, falls to 0
+opposite the mean, so a few such targets dominate its loss. It needs no Bessel
+functions and has ``rsample``: use it for latent directions, such as the encoder of a
+hyperspherical variational autoencoder, with
+:meth:`~kleros.layers.PowerSpherical.kl_divergence_uniform` against the uniform prior
+(:ref:`sphx_glr_auto_examples_plot_hyperspherical_vae.py`).
+
+**What the heads compute.** ``mean`` is :math:`\mathrm{E}[y]`, a vector inside the ball
+whose length, the mean resultant length, grows from 0 to 1 with the concentration; its
+direction is ``loc``. ``stddev`` is the standard deviation of each coordinate. There is
+no cdf and there are no quantiles: points on the sphere have no order, as categories
+have none. Serve ``loc`` and ``concentration`` with ``include_params=True``. A direction
+is observed whole: a mask may drop whole vectors but not some of their coordinates.
+
+**Numerics.** The von Mises-Fisher normaliser needs :math:`\log I_\nu(\kappa)` for
+:math:`\nu = E/2 - 1`, which torch lacks beyond orders 0 and 1: kleros computes it from
+a power series and Debye's uniform expansion, to a relative 1e-7 in float32 for every
+``E`` and concentrations up to 1e6. Both densities are written around the mean direction
+(:math:`\lVert y - \mu \rVert^2` rather than :math:`1 - \mu^\top y`), so large
+concentrations keep their accuracy in float32, where the usual power spherical form
+is off by 0.05 nats at :math:`\kappa = 10^5` and returns ``-inf`` near the opposite point.
+
+**Sampling and serving.** ``transform_noise`` is an exact map of noise for both heads.
+The power spherical head inverts the beta distribution of :math:`(1 + \mu^\top y)/2` by
+seven steps of safeguarded Halley, so its exported sampling graph holds about 3600 ONNX
+nodes. The von Mises-Fisher head runs Wood's rejection sampler on 16 candidates at
+once and keeps the first accepted one: about 880 nodes, and all 16 fail with probability
+below 1.2e-8. Neither needs a loop; ``rsample`` exists for the power spherical head only.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_directions_001.png
+   :target: ../auto_examples/plot_directions.html
+   :align: center
+
+   Directions with 3 % flipped targets: the power spherical mean direction moves far from
+   the data, the von Mises-Fisher one stays within a degree
+   (:ref:`sphx_glr_auto_examples_plot_directions.py`).
+
+.. _heads-skew-student-t:
+
+Skew-Student's t
+----------------
+
+A Student's t head has heavy tails, but the same tail on both sides. When large errors
+come mostly from one side, for example a quantity that overshoots far more often than
+it undershoots, the symmetric fit widens both tails and puts its centre between the
+two. :class:`~kleros.layers.IndependentSkewStudentT` adds a learned ``asymmetry``
+:math:`\gamma > 0` to :class:`~kleros.layers.IndependentStudentT` (Fernandez and Steel,
+1998): the right half of the density is stretched by :math:`\gamma` and the left half
+by :math:`1 / \gamma`,
+
+.. math::
+
+    p(y) = \frac{2 \gamma}{(1 + \gamma^2) \sigma}
+    \begin{cases}
+        t_\nu(z / \gamma) & z \ge 0 \\
+        t_\nu(\gamma z) & z < 0
+    \end{cases}, \qquad z = \frac{y - \mu}{\sigma}.
+
+Values above 1 give a heavier right tail, values below 1 a heavier left tail, and
+:math:`\gamma = 1` is the Student's t. ``loc`` is the mode, not the median or the mean;
+:math:`P(y < \mu) = 1 / (1 + \gamma^2)`. Use it when the residuals of a Student's t fit
+are clearly skewed; :class:`~kleros.layers.IndependentJohnsonSU` learns the tail weight
+too, :class:`~kleros.layers.IndependentAsymmetricLaplace` has exponential tails and
+closed-form quantiles.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentSkewStudentT(event_shape=1, df=4.0)
+    head.estimate_target_stats_(y_train)
+
+``df`` is fixed: ``mean`` exists for ``df > 1`` and ``stddev`` for ``df > 2``. The
+quantiles cost more than those of the Student's t: the level of the active half
+depends on :math:`\gamma`, so it cannot be computed once at export. Eight safeguarded
+Newton steps invert the tail of the half-t, about 5600 ONNX nodes and 35 ms for three
+levels on a CPU, against 19 nodes for the Student's t. The tail keeps its relative
+accuracy for every ``df``, so the quantiles do too.
+
+.. _heads-wishart:
+
+Wishart and inverse-Wishart
+---------------------------
+
+Some targets are whole covariance matrices: the covariance of a window of
+observations, or a scatter matrix. Predicting each entry with its own head breaks
+symmetry and positive definiteness. :class:`~kleros.layers.Wishart` and
+:class:`~kleros.layers.InverseWishart` are joint heads (``joint_ndims = 2``) over
+symmetric positive-definite matrices of shape ``(..., p, p)``, ``p >= 2``, with fixed
+degrees of freedom ``df > p - 1``. Both predict the Cholesky factor ``scale_tril`` of
+the scale matrix :math:`V = L L^\top`. Under the Wishart head the mean is
+:math:`\nu V`; under the inverse-Wishart head it is
+:math:`V / (\nu - p - 1)`, which exists for :math:`\nu > p + 1`, and the variances have
+heavier upper tails. A larger ``df`` concentrates the matrices around their mean.
+
+There is no standardisation: the head works in the units of the target, and
+``min_positive`` is an absolute floor on the diagonal of ``scale_tril``. Start it at
+the scale of the data, or training begins orders of magnitude away:
+
+.. code-block:: python
+
+    head = kleros.layers.Wishart(event_shape=(3, 3), df=10.0)
+    proj = torch.nn.Linear(64, head.input_size)
+    start = torch.linalg.cholesky(y_train.mean(0) / head.df)  # mean = df * V
+    head.init_bias_(proj, zero_weight=True, scale_tril=start)
+
+``log_prob`` factorises the target with ``cholesky_ex`` and uses triangular solves
+only, so it never inverts a matrix or squares its condition number; a target that is
+not symmetric (within ``1e-5`` relative) or not positive definite gets ``-inf``. A
+mask must cover a matrix whole. Matrices have no order, so ``cdf`` and quantiles
+raise ``NotImplementedError``. Samples use the Bartlett factor of the noise, which
+depends only on ``df`` and ``p``, and are reparameterised; the KL divergence between
+two scale matrices with the same ``df`` is closed form. The served mean and standard
+deviation are matrix products, about 20 ONNX nodes.
+
+.. _heads-right-censored:
+
+Right-censored survival times
+-----------------------------
+
+A time until something happens is often known only partly: when observation stops
+first, the target is only known to exceed the time ``y`` reached so far. Dropping
+those targets, or treating them as observed times, biases every prediction towards
+short times. :class:`~kleros.layers.IndependentRightCensoredWeibull` and
+:class:`~kleros.layers.IndependentRightCensoredLogNormal` use the right-censored
+likelihood (Kalbfleisch and Prentice, 2002): an observed time contributes its log
+density, a censored one the log probability of exceeding ``y``,
+
+.. math::
+
+    \log p(y, e) = e \log f(y) + (1 - e) \log S(y), \qquad S(y) = P(T > y),
+
+with :math:`e` the known ``uncensored`` indicator. The Weibull hazard is monotone (it
+rises for ``concentration > 1`` and falls below); the log-normal hazard rises and then
+falls.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentRightCensoredWeibull(event_shape=1)
+    params = head(proj(x), uncensored=uncensored)  # 1 = observed, 0 = censored
+    loss = kleros.losses.NLLLoss(head)(params, y)
+
+The indicator matters only for the loss: ``mean``, ``stddev``, ``cdf``, quantiles and
+samples are those of the uncensored time :math:`T`, so inference and export need no
+indicator, and the constructor default ``uncensored=1.0`` stands in for it. The same
+default means that a training call that forgets ``uncensored=`` treats every censored
+target as observed, without an error; the loss warns once when no target of a batch
+is censored. Only right-censoring is supported: a time known to lie in an interval, or
+below a bound, needs a likelihood these heads do not have.
+
+.. _heads-discrete-laplace:
+
+Discrete Laplace
+----------------
+
+Signed integers, such as the change of a count between two periods or the difference
+of two scores, take negative values, so a count head does not fit them.
+:class:`~kleros.layers.IndependentDiscreteLaplace` models them as the difference
+:math:`G_+ - G_-` of two independent geometric counts with means ``rate_pos`` and
+``rate_neg`` (Kozubowski and Inusah, 2006). The two rates set the spread on each side
+of 0 separately, so the distribution can be skewed. Its mass function, cdf, integer
+quantiles, moments and sampling are closed form and ONNX-safe, about 60 nodes for
+three quantile levels.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentDiscreteLaplace(event_shape=1)
+    head.log_prob(head(raw), torch.tensor([[-3.0], [0.0], [2.0]]))
+
+The distribution has no location: its mode is always 0, and the mean
+``rate_pos - rate_neg`` moves only by widening the distribution, whose standard
+deviation is at least ``|rate_pos - rate_neg|``. It suits targets centred near 0; a
+target concentrated away from 0, such as ``30 ± 3``, needs a known offset subtracted
+first, or another head.
+
+.. _heads-zoib:
+
+Zero-one-inflated beta
+----------------------
+
+Proportions often hit their bounds exactly: no time spent, or the whole budget used.
+:class:`~kleros.layers.IndependentBeta` gives such targets ``log_prob = -inf``, and
+clipping them to ``1e-6`` makes the loss depend on the arbitrary clip.
+:class:`~kleros.layers.IndependentZeroOneInflatedBeta` (Ospina and Ferrari, 2010) adds
+point masses at 0 and 1: a three-way gate ``gate_logits`` gives the probabilities
+:math:`(p_0, p_{\mathrm{mid}}, p_1)` of :math:`y = 0`, :math:`0 < y < 1` and
+:math:`y = 1`, and a mean-precision beta (``proportion``, ``concentration``) describes
+the interior.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentZeroOneInflatedBeta(event_shape=1)
+    shares = [float((y_train == 0).mean()), 0.0, float((y_train == 1).mean())]
+    shares[1] = 1 - shares[0] - shares[2]
+    head.init_bias_(proj, gate_probs=shares)
+
+``log_prob`` mixes masses at the bounds with a density inside, as the zero-inflated
+heads do. The quantiles are 0 up to :math:`p_0`, 1 from :math:`p_0 + p_{\mathrm{mid}}`
+on, and the beta quantile in between, by safeguarded Halley steps with the costs of
+:class:`~kleros.layers.IndependentBeta` (about 3500 ONNX nodes).
+
+References
+----------
+
+.. [1] Bishop, C. M. (1994). Mixture density networks. Technical report NCRG/94/004,
+   Aston University.
+.. [2] Gasthaus, J., Benidis, K., Wang, Y., Rangapuram, S. S., Salinas, D., Flunkert, V.
+   and Januschowski, T. (2019). Probabilistic forecasting with spline quantile function
+   RNNs. AISTATS 2019, PMLR 89, 1901-1910.
+.. [3] Park, Y., Maddix, D., Aubet, F.-X., Kan, K., Gasthaus, J. and Wang, Y. (2022).
+   Learning quantile functions without quantile crossing for distribution-free time
+   series forecasting. AISTATS 2022. :arxiv:`2111.06581`
+.. [4] Imani, E. and White, M. (2018). Improving regression performance with
+   distributional losses. ICML 2018. :arxiv:`1806.04613`
+.. [5] Farebrother, J. et al. (2024). Stop regressing: training value functions via
+   classification for scalable deep RL. ICML 2024. :arxiv:`2403.03950`

@@ -1,0 +1,9 @@
+﻿kleros.layers.VariationalGenerativeClassificationCategorical
+============================================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: VariationalGenerativeClassificationCategorical
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

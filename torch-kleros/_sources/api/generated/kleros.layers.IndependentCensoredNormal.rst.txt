@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentCensoredNormal
+=======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentCensoredNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

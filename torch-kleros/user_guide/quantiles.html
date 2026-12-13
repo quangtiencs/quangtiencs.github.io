@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Quantiles &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/quantiles';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sampling and bound distributions" href="sampling.html" />
+    <link rel="prev" title="Training" href="training.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="heads.html">Distribution heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">Constraints and links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standardisation.html">Standardisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="last_layer.html">Variational last layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse_gp.html">Sparse GP last layers and OOD scores</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="random_features.html">Random Fourier features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_embeddings.html">Numerical embeddings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Quantiles</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="quantiles">
+<span id="id1"></span><h1>Quantiles<a class="headerlink" href="#quantiles" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.quantiles" title="kleros.layers.DistributionHead.quantiles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quantiles()</span></code></a> returns one quantile per level, in a new
+last dim: <code class="docutils literal notranslate"><span class="pre">[B...,</span> <span class="pre">*event_shape,</span> <span class="pre">S]</span></code>. Levels are Python floats in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>; they become
+constants in exported graphs. A continuous head uses one of three strategies:</p>
+<dl class="simple">
+<dt>Closed form</dt><dd><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z</span></code>, or a monotone transform of it, with <code class="docutils literal notranslate"><span class="pre">z</span></code> computed once in Python.
+The graph contains a multiply and an add per level.</p>
+</dd>
+<dt>Safeguarded Newton and Halley</dt><dd><p>For the gamma and beta families, whose cdf is an incomplete gamma or beta function
+(the skew Student’s t takes Newton steps in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code> on its half-t tail):
+solve <span class="math notranslate nohighlight">\(F(y) = q\)</span> by Newton’s method in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code> (gamma) or by Halley’s method
+in <code class="docutils literal notranslate"><span class="pre">logit</span> <span class="pre">y</span></code> (beta), inside an exact bracket. Each step shrinks the bracket by the
+sign of <span class="math notranslate nohighlight">\(F(y) - q\)</span> and takes the Newton or Halley step when it stays inside,
+the midpoint otherwise, so it never leaves the bracket and converges quadratically
+(Newton) or cubically (Halley) near the root. Halley’s step also needs the second
+derivative of the cdf, which for the beta distribution follows from its density in
+closed form, so a step costs one cdf evaluation either way. The steps start from
+Wilson-Hilferty (gamma) or the start of Numerical Recipes’ <code class="docutils literal notranslate"><span class="pre">invbetai</span></code> (beta), and
+their number is fixed, 6 and 7, enough to reach the accuracy of the cdf. Each step
+adds one cdf evaluation to an exported graph.</p>
+</dd>
+<dt>Bisection</dt><dd><p>For mixtures and the von Mises head, whose cdf may be multimodal in density: bisect
+the ONNX-safe cdf between an exact bracket for <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code> iterations
+(default 30). Each step halves the bracket and adds one cdf evaluation to an exported
+graph, so the graph grows linearly with <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code>.</p>
+</dd>
+</dl>
+<p>Count heads bisect on the integers for <span class="math notranslate nohighlight">\(\min\{k : F(k) \ge q\}\)</span>, except
+the discrete Laplace head, whose quantile is closed form, and the beta-binomial head,
+which counts a table of its cdf. The copulas return the quantiles of their marginal
+head. Labels, directions and SPD matrices have no order, so their <code class="docutils literal notranslate"><span class="pre">quantiles</span></code> raises
+<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>. The table lists the strategy of every head.</p>
+<p>Both root finders unroll their steps, so exported graphs have a fixed size. Gradients
+do not pass through the loop, whose comparisons have no derivative. They follow the
+implicit function theorem instead: <span class="math notranslate nohighlight">\(F(Q(\theta); \theta) = q\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial Q}{\partial \theta}
+= -\frac{\partial F / \partial \theta}{f(Q)},\]</div>
+<p>with <span class="math notranslate nohighlight">\(f\)</span> the density, evaluated once at the result. So a loss on these quantiles,
+such as a pinball loss or an interval width, trains as one on closed-form quantiles
+does. The extra cdf evaluation runs only while gradients are recorded; exported graphs
+do not contain it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Head</p></th>
+<th class="head"><p>Strategy</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">z</span></code> from <a class="reference external" href="https://docs.python.org/3/library/statistics.html#statistics.NormalDist" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">statistics.NormalDist</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLaplace.html#kleros.layers.IndependentLaplace" title="kleros.layers.IndependentLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLaplace</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">-sign(q</span> <span class="pre">-</span> <span class="pre">1/2)</span> <span class="pre">log(1</span> <span class="pre">-</span> <span class="pre">2</span> <span class="pre">|q</span> <span class="pre">-</span> <span class="pre">1/2|)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exp(loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">z</span></code> from a float64 bisection in Python; no extra</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>bracket: smallest and largest component quantile</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLogistic.html#kleros.layers.IndependentLogistic" title="kleros.layers.IndependentLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogistic</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">log(q</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">q))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGumbel.html#kleros.layers.IndependentGumbel" title="kleros.layers.IndependentGumbel"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGumbel</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">-</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">log(-log(q))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCauchy.html#kleros.layers.IndependentCauchy" title="kleros.layers.IndependentCauchy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCauchy</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">tan(pi</span> <span class="pre">*</span> <span class="pre">(q</span> <span class="pre">-</span> <span class="pre">1/2))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentAsymmetricLaplace.html#kleros.layers.IndependentAsymmetricLaplace" title="kleros.layers.IndependentAsymmetricLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>piecewise in <code class="docutils literal notranslate"><span class="pre">q</span></code> around <code class="docutils literal notranslate"><span class="pre">p0</span> <span class="pre">=</span> <span class="pre">k**2</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">k**2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentJohnsonSU.html#kleros.layers.IndependentJohnsonSU" title="kleros.layers.IndependentJohnsonSU"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentJohnsonSU</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">sinh((z</span> <span class="pre">-</span> <span class="pre">skewness)</span> <span class="pre">/</span> <span class="pre">tailweight)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>linear between the knots, a logarithm in the tails; the piece is found in Python</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHistogram.html#kleros.layers.IndependentHistogram" title="kleros.layers.IndependentHistogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHistogram</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>the first bin whose cumulative mass reaches <code class="docutils literal notranslate"><span class="pre">q</span></code>, then linear within it</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> if <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">&gt;</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">p</span></code> else <code class="docutils literal notranslate"><span class="pre">0</span></code>; no default levels</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentWeibull.html#kleros.layers.IndependentWeibull" title="kleros.layers.IndependentWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentWeibull</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">(-log(1</span> <span class="pre">-</span> <span class="pre">q))**(1</span> <span class="pre">/</span> <span class="pre">concentration)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
+<td><p>Newton</p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>; bracket from <code class="docutils literal notranslate"><span class="pre">P(k,</span> <span class="pre">x)</span> <span class="pre">&lt;=</span> <span class="pre">x**k</span> <span class="pre">/</span> <span class="pre">Gamma(k</span> <span class="pre">+</span> <span class="pre">1)</span></code> and Cantelli; special tier</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
+<td><p>Halley</p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">logit</span> <span class="pre">y</span></code> down to the smallest subnormal; special tier</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
+<td><p>integer bisection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code> between Cantelli brackets</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
+<td><p>integer bisection</p></td>
+<td><p>on <code class="docutils literal notranslate"><span class="pre">betainc(r,</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">p,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">p)</span></code>, Cantelli brackets</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentTruncatedNormal.html#kleros.layers.IndependentTruncatedNormal" title="kleros.layers.IndependentTruncatedNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTruncatedNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">ndtri(Phi(alpha)</span> <span class="pre">+</span> <span class="pre">q</span> <span class="pre">Z)</span></code>, ONNX-safe <code class="docutils literal notranslate"><span class="pre">ndtri</span></code>; four Newton steps on a quadrature cdf for narrow intervals</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clip(loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z,</span> <span class="pre">low,</span> <span class="pre">high)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLaplace.html#kleros.layers.IndependentMixtureLaplace" title="kleros.layers.IndependentMixtureLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLaplace</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>bracket: smallest and largest component quantile</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogistic.html#kleros.layers.IndependentMixtureLogistic" title="kleros.layers.IndependentMixtureLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogistic</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>bracket: smallest and largest component quantile</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>; bracket from the component quantiles</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>on <code class="docutils literal notranslate"><span class="pre">betainc</span></code>; special tier</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>0 below <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>, else the log-normal <code class="docutils literal notranslate"><span class="pre">ndtri</span></code> form</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleGamma.html#kleros.layers.IndependentHurdleGamma" title="kleros.layers.IndependentHurdleGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleGamma</span></code></a></p></td>
+<td><p>Newton</p></td>
+<td><p>0 below <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>, else the gamma quantile; special tier</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedPoisson.html#kleros.layers.IndependentZeroInflatedPoisson" title="kleros.layers.IndependentZeroInflatedPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedPoisson</span></code></a></p></td>
+<td><p>integer bisection</p></td>
+<td><p>on <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">F_c(k)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedNegativeBinomial.html#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="kleros.layers.IndependentZeroInflatedNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></code></a></p></td>
+<td><p>integer bisection</p></td>
+<td><p>on <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">F_c(k)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalTriL.html#kleros.layers.MultivariateNormalTriL" title="kleros.layers.MultivariateNormalTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalTriL</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">norm(L_i)</span> <span class="pre">*</span> <span class="pre">ndtri(q)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalLowRank.html#kleros.layers.MultivariateNormalLowRank" title="kleros.layers.MultivariateNormalLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalLowRank</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(norm(W_i)**2</span> <span class="pre">+</span> <span class="pre">d_i**2)</span> <span class="pre">*</span> <span class="pre">ndtri(q)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MixtureMultivariateNormalDiag.html#kleros.layers.MixtureMultivariateNormalDiag" title="kleros.layers.MixtureMultivariateNormalDiag"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureMultivariateNormalDiag</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>marginal, as <a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>of the members’ average; the view’s tier (<a class="reference internal" href="tabm.html#ensemble-average"><span class="std std-ref">The ensemble’s prediction</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Dirichlet.html#kleros.layers.Dirichlet" title="kleros.layers.Dirichlet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dirichlet</span></code></a></p></td>
+<td><p>Halley</p></td>
+<td><p>marginal <code class="docutils literal notranslate"><span class="pre">Beta(a_i,</span> <span class="pre">a_0</span> <span class="pre">-</span> <span class="pre">a_i)</span></code>; special tier</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
+<td><p>bisection</p></td>
+<td><p>centred on the mean direction, in <code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">-</span> <span class="pre">pi,</span> <span class="pre">m</span> <span class="pre">+</span> <span class="pre">pi]</span></code>; erf tier</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(noise_scale**2</span> <span class="pre">+</span> <span class="pre">epistemic_scale**2)</span> <span class="pre">*</span> <span class="pre">z</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(noise_scale**2</span> <span class="pre">+</span> <span class="pre">epistemic_scale**2)</span> <span class="pre">*</span> <span class="pre">t_q</span></code>, <code class="docutils literal notranslate"><span class="pre">t_q</span></code> for the fixed <code class="docutils literal notranslate"><span class="pre">df</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical" title="kleros.layers.VariationalDiscriminativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalDiscriminativeClassificationCategorical</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalGenerativeClassificationCategorical.html#kleros.layers.VariationalGenerativeClassificationCategorical" title="kleros.layers.VariationalGenerativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalGenerativeClassificationCategorical</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentOrdinalLogistic.html#kleros.layers.IndependentOrdinalLogistic" title="kleros.layers.IndependentOrdinalLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentOrdinalLogistic</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>counts the cutpoints with <code class="docutils literal notranslate"><span class="pre">c_k</span> <span class="pre">-</span> <span class="pre">eta</span> <span class="pre">&lt;</span> <span class="pre">logit(q)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBinomial.html#kleros.layers.IndependentBinomial" title="kleros.layers.IndependentBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBinomial</span></code></a></p></td>
+<td><p>integer bisection</p></td>
+<td><p>on <code class="docutils literal notranslate"><span class="pre">betainc</span></code>, Cantelli brackets</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBetaBinomial.html#kleros.layers.IndependentBetaBinomial" title="kleros.layers.IndependentBetaBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a></p></td>
+<td><p>enumeration</p></td>
+<td><p>counts a table of the cdf at <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">...,</span> <span class="pre">max_total_count</span></code>; NaN above it</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateStudentTTriL.html#kleros.layers.MultivariateStudentTTriL" title="kleros.layers.MultivariateStudentTTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateStudentTTriL</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">norm(L_i)</span> <span class="pre">*</span> <span class="pre">t_q</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateStudentTLowRank.html#kleros.layers.MultivariateStudentTLowRank" title="kleros.layers.MultivariateStudentTLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateStudentTLowRank</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(norm(W_i)**2</span> <span class="pre">+</span> <span class="pre">d_i**2)</span> <span class="pre">*</span> <span class="pre">t_q</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.GaussianCopulaLowRank.html#kleros.layers.GaussianCopulaLowRank" title="kleros.layers.GaussianCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianCopulaLowRank</span></code></a></p></td>
+<td><p>of the marginal</p></td>
+<td><p>those of its <code class="docutils literal notranslate"><span class="pre">marginal</span></code> head, unchanged</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VonMisesFisher.html#kleros.layers.VonMisesFisher" title="kleros.layers.VonMisesFisher"><code class="xref py py-class docutils literal notranslate"><span class="pre">VonMisesFisher</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>directions have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PowerSpherical.html#kleros.layers.PowerSpherical" title="kleros.layers.PowerSpherical"><code class="xref py py-class docutils literal notranslate"><span class="pre">PowerSpherical</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>directions have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal" title="kleros.layers.SparseGPRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPRegressionNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(noise_scale**2</span> <span class="pre">+</span> <span class="pre">epistemic_scale**2)</span> <span class="pre">*</span> <span class="pre">z</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical" title="kleros.layers.SparseGPClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPClassificationCategorical</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>SPD matrices have no total order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.InverseWishart.html#kleros.layers.InverseWishart" title="kleros.layers.InverseWishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">InverseWishart</span></code></a></p></td>
+<td><p>none</p></td>
+<td><p>SPD matrices have no total order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a></p></td>
+<td><p>Newton</p></td>
+<td><p>eight steps in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code> on the active half-t tail; special tier</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredWeibull.html#kleros.layers.IndependentRightCensoredWeibull" title="kleros.layers.IndependentRightCensoredWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredWeibull</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>of the uncensored time, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">(-log(1</span> <span class="pre">-</span> <span class="pre">q))**(1</span> <span class="pre">/</span> <span class="pre">concentration)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredLogNormal.html#kleros.layers.IndependentRightCensoredLogNormal" title="kleros.layers.IndependentRightCensoredLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredLogNormal</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>of the uncensored time, <code class="docutils literal notranslate"><span class="pre">exp(loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentDiscreteLaplace.html#kleros.layers.IndependentDiscreteLaplace" title="kleros.layers.IndependentDiscreteLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentDiscreteLaplace</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p>integer <code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code> from the two geometric tails</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a></p></td>
+<td><p>Halley</p></td>
+<td><p>0 below <code class="docutils literal notranslate"><span class="pre">p_0</span></code>, 1 above <code class="docutils literal notranslate"><span class="pre">p_0</span> <span class="pre">+</span> <span class="pre">p_mid</span></code>, else the beta quantile; special tier</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.StudentTCopulaLowRank.html#kleros.layers.StudentTCopulaLowRank" title="kleros.layers.StudentTCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentTCopulaLowRank</span></code></a></p></td>
+<td><p>of the marginal</p></td>
+<td><p>those of its <code class="docutils literal notranslate"><span class="pre">marginal</span></code> head, unchanged</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t_q</span></code> from a float64 bisection in Python for each element’s <code class="docutils literal notranslate"><span class="pre">df</span></code>; frozen in exports</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="accuracy">
+<h2>Accuracy<a class="headerlink" href="#accuracy" title="Link to this heading">#</a></h2>
+<p>Quantiles come in three accuracy tiers, for <code class="docutils literal notranslate"><span class="pre">q</span></code> in <code class="docutils literal notranslate"><span class="pre">[1e-4,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">1e-4]</span></code> in float32 and
+float64:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tier</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">|F(Q(q))</span> <span class="pre">-</span> <span class="pre">q|</span></code></p></th>
+<th class="head"><p>Heads</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>exact</p></td>
+<td><p>rounding only</p></td>
+<td><p>closed forms: most location-scale heads, Weibull</p></td>
+</tr>
+<tr class="row-odd"><td><p>erf</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">1e-5</span></code></p></td>
+<td><p>normal mixtures, truncated normal (<code class="docutils literal notranslate"><span class="pre">ndtri</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>special</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">1e-4</span></code></p></td>
+<td><p>gamma and beta (root finding on <code class="docutils literal notranslate"><span class="pre">gammainc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">betainc</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Count heads return integers, <code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code>; they may be off by one when <code class="docutils literal notranslate"><span class="pre">q</span></code>
+sits on a jump of the cdf. When a scale is near <code class="docutils literal notranslate"><span class="pre">min_positive</span></code>, only the error in
+<code class="docutils literal notranslate"><span class="pre">y</span></code> of a bisection is bounded, by the bracket width times <code class="docutils literal notranslate"><span class="pre">2**-bisection_steps</span></code>.
+Where the exact quantile is not representable in the dtype (a beta quantile within
+<code class="docutils literal notranslate"><span class="pre">6e-8</span></code> of 1 in float32, say), the result is the nearest representable value. Levels
+outside <code class="docutils literal notranslate"><span class="pre">[1e-4,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">1e-4]</span></code> are allowed but approximate: inside the mixture bisection
+the float32 normal cdf comes from <code class="docutils literal notranslate"><span class="pre">erf</span></code>, which saturates about 5.3 standard
+deviations from the location. The <code class="docutils literal notranslate"><span class="pre">cdf</span></code> methods keep relative accuracy in the lower
+tail.</p>
+<p>Every root-finding step adds one cdf evaluation to an exported graph. <code class="docutils literal notranslate"><span class="pre">gammainc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">betainc</span></code> sum series of 256 and 512 terms, <code class="docutils literal notranslate"><span class="pre">betainc</span></code> in blocks of 128 so that only 128
+terms per element exist at a time: the graphs of the gamma, beta and count heads are
+large, but their memory stays moderate. Their <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws directly and is faster than
+<code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>.</p>
+<p>The count heads bisect between Cantelli brackets about <span class="math notranslate nohighlight">\(32\sigma\)</span> apart for levels in
+<span class="math notranslate nohighlight">\([10^{-3}, 1 - 10^{-3}]\)</span>, so their quantiles are exact with
+<span class="math notranslate nohighlight">\(\lceil \log_2(32\sigma + 2) \rceil\)</span> steps, <span class="math notranslate nohighlight">\(\sigma\)</span> the largest standard
+deviation served: 8 steps at <span class="math notranslate nohighlight">\(\sigma = 5\)</span>, 15 at <span class="math notranslate nohighlight">\(10^3\)</span>, 24 at
+<span class="math notranslate nohighlight">\(3 \cdot 10^5\)</span> (a negative binomial with mean <span class="math notranslate nohighlight">\(10^5\)</span> and <code class="docutils literal notranslate"><span class="pre">concentration</span></code>
+0.1). The default of 30 covers <span class="math notranslate nohighlight">\(\sigma\)</span> up to about <span class="math notranslate nohighlight">\(3 \cdot 10^7\)</span>. When the
+counts of a model are known to be smaller, a lower <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code> shrinks the graph
+and the latency in proportion, with the same results. <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> reaches levels
+within <code class="docutils literal notranslate"><span class="pre">eps</span></code> of 1, whose bracket is about <span class="math notranslate nohighlight">\(3000\sigma\)</span> wide: keep about seven
+more steps for it. The Poisson, negative binomial and zero-inflated count heads do this
+for you with <code class="docutils literal notranslate"><span class="pre">max_stddev</span></code>: given the largest standard deviation served, each call
+bisects in just enough steps for its own levels, and <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> for the widest
+levels of its dtype (at <code class="docutils literal notranslate"><span class="pre">max_stddev=10</span></code>: 7 steps for the levels 0.05 to 0.95, 16 for
+float32 noise). Params whose standard deviation exceeds it warn in the losses and on
+export (design 0021).</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="training.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Training</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sampling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Sampling and bound distributions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy">Accuracy</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/quantiles.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

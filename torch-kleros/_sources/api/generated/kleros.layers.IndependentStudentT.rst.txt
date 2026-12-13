@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentStudentT
+=================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentStudentT
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

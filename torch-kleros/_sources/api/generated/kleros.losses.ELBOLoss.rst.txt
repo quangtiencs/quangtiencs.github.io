@@ -1,0 +1,9 @@
+﻿kleros.losses.ELBOLoss
+======================
+
+.. currentmodule:: kleros.losses
+
+.. autoclass:: ELBOLoss
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.MixtureMultivariateNormalDiag
+===========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: MixtureMultivariateNormalDiag
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

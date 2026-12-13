@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentGumbel
+===============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentGumbel
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

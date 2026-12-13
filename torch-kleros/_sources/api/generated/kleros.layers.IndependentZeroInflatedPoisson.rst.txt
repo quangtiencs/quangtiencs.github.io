@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentZeroInflatedPoisson
+============================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentZeroInflatedPoisson
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

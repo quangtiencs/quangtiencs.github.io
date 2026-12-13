@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentDiscreteLaplace
+========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentDiscreteLaplace
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

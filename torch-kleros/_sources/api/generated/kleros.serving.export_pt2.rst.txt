@@ -1,0 +1,6 @@
+﻿kleros.serving.export\_pt2
+==========================
+
+.. currentmodule:: kleros.serving
+
+.. autofunction:: export_pt2

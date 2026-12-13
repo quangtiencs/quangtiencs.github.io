@@ -1,0 +1,9 @@
+﻿kleros.layers.MatryoshkaLinear
+==============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: MatryoshkaLinear
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

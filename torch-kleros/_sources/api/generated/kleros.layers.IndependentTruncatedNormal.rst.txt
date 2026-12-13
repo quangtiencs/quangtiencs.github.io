@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentTruncatedNormal
+========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentTruncatedNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

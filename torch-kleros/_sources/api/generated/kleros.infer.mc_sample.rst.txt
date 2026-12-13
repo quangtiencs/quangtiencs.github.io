@@ -1,0 +1,6 @@
+﻿kleros.infer.mc\_sample
+=======================
+
+.. currentmodule:: kleros.infer
+
+.. autofunction:: mc_sample

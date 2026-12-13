@@ -1,0 +1,9 @@
+﻿kleros.layers.VariationalDiscriminativeClassificationCategorical
+================================================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: VariationalDiscriminativeClassificationCategorical
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

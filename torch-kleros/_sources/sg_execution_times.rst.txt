@@ -1,0 +1,139 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**41:55.253** total execution time for 35 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_plot_serving_formats.py` (``../examples/plot_serving_formats.py``)
+     - 34:21.606
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_information_bottleneck.py` (``../examples/plot_information_bottleneck.py``)
+     - 01:53.890
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_matryoshka_vae.py` (``../examples/plot_matryoshka_vae.py``)
+     - 00:58.630
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_tabm.py` (``../examples/plot_tabm.py``)
+     - 00:45.442
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_multivariate.py` (``../examples/plot_multivariate.py``)
+     - 00:39.162
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_hyperspherical_vae.py` (``../examples/plot_hyperspherical_vae.py``)
+     - 00:20.271
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_directions.py` (``../examples/plot_directions.py``)
+     - 00:17.512
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_mixture_density_network.py` (``../examples/plot_mixture_density_network.py``)
+     - 00:16.238
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_spline_quantile.py` (``../examples/plot_spline_quantile.py``)
+     - 00:14.054
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_random_fourier_features.py` (``../examples/plot_random_fourier_features.py``)
+     - 00:13.665
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_numerical_embeddings.py` (``../examples/plot_numerical_embeddings.py``)
+     - 00:10.009
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_spectral_features.py` (``../examples/plot_spectral_features.py``)
+     - 00:09.452
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_histogram.py` (``../examples/plot_histogram.py``)
+     - 00:09.033
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_sparse_gp_regression.py` (``../examples/plot_sparse_gp_regression.py``)
+     - 00:08.668
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_compositions.py` (``../examples/plot_compositions.py``)
+     - 00:08.541
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_sparse_gp_classification.py` (``../examples/plot_sparse_gp_classification.py``)
+     - 00:08.270
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_censored_targets.py` (``../examples/plot_censored_targets.py``)
+     - 00:08.192
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_embedding_retrieval.py` (``../examples/plot_embedding_retrieval.py``)
+     - 00:07.995
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_variational_last_layer.py` (``../examples/plot_variational_last_layer.py``)
+     - 00:05.379
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_variational_classification.py` (``../examples/plot_variational_classification.py``)
+     - 00:05.253
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_beta_regression.py` (``../examples/plot_beta_regression.py``)
+     - 00:04.578
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_zero_inflated.py` (``../examples/plot_zero_inflated.py``)
+     - 00:04.409
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_positive_targets.py` (``../examples/plot_positive_targets.py``)
+     - 00:03.556
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_count_regression.py` (``../examples/plot_count_regression.py``)
+     - 00:03.120
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_bayesian_regression.py` (``../examples/plot_bayesian_regression.py``)
+     - 00:03.107
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_skewed_noise.py` (``../examples/plot_skewed_noise.py``)
+     - 00:03.042
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_heavy_tails.py` (``../examples/plot_heavy_tails.py``)
+     - 00:02.160
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_mixture_normal.py` (``../examples/plot_mixture_normal.py``)
+     - 00:01.868
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_wind_direction.py` (``../examples/plot_wind_direction.py``)
+     - 00:01.590
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_vae.py` (``../examples/plot_vae.py``)
+     - 00:01.565
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_exposure.py` (``../examples/plot_exposure.py``)
+     - 00:01.277
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_binary_calibration.py` (``../examples/plot_binary_calibration.py``)
+     - 00:01.223
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_multiclass.py` (``../examples/plot_multiclass.py``)
+     - 00:00.992
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_numerical_accuracy.py` (``../examples/plot_numerical_accuracy.py``)
+     - 00:00.902
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_onnx_export.py` (``../examples/plot_onnx_export.py``)
+     - 00:00.605
+     - 0.0

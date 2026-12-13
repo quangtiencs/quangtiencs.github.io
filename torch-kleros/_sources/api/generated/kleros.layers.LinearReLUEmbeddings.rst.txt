@@ -1,0 +1,9 @@
+﻿kleros.layers.LinearReLUEmbeddings
+==================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: LinearReLUEmbeddings
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

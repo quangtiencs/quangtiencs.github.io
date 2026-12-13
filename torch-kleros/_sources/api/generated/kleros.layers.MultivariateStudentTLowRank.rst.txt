@@ -1,0 +1,9 @@
+﻿kleros.layers.MultivariateStudentTLowRank
+=========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: MultivariateStudentTLowRank
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

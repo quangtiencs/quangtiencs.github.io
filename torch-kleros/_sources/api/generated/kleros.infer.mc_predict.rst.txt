@@ -1,0 +1,6 @@
+﻿kleros.infer.mc\_predict
+========================
+
+.. currentmodule:: kleros.infer
+
+.. autofunction:: mc_predict

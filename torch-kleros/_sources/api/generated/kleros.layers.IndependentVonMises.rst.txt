@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentVonMises
+=================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentVonMises
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

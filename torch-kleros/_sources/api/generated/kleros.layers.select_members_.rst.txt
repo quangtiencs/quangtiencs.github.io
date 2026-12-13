@@ -1,0 +1,6 @@
+﻿kleros.layers.select\_members\_
+===============================
+
+.. currentmodule:: kleros.layers
+
+.. autofunction:: select_members_

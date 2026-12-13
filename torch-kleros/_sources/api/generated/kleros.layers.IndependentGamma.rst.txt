@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentGamma
+==============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentGamma
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

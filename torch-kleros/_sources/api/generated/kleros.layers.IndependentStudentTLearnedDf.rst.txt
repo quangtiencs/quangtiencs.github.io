@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentStudentTLearnedDf
+==========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentStudentTLearnedDf
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

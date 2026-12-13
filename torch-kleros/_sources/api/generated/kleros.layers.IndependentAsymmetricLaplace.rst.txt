@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentAsymmetricLaplace
+==========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentAsymmetricLaplace
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

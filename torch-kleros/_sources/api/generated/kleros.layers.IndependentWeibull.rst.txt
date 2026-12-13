@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentWeibull
+================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentWeibull
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

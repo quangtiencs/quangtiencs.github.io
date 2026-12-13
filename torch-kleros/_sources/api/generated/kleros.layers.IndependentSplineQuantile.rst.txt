@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentSplineQuantile
+=======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentSplineQuantile
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

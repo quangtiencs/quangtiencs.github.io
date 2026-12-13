@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentMixtureLaplace
+=======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentMixtureLaplace
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentCategorical
+====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentCategorical
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

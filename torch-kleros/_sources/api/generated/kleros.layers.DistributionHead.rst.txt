@@ -1,0 +1,9 @@
+﻿kleros.layers.DistributionHead
+==============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: DistributionHead
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

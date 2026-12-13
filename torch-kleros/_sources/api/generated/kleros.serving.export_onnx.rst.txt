@@ -1,0 +1,6 @@
+﻿kleros.serving.export\_onnx
+===========================
+
+.. currentmodule:: kleros.serving
+
+.. autofunction:: export_onnx

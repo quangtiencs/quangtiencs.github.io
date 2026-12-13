@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentCauchy
+===============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentCauchy
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

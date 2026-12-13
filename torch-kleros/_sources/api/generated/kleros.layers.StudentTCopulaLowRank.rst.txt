@@ -1,0 +1,9 @@
+﻿kleros.layers.StudentTCopulaLowRank
+===================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: StudentTCopulaLowRank
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

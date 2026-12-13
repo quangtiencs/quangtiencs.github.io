@@ -1,0 +1,9 @@
+﻿kleros.layers.PiecewiseLinearEmbeddings
+=======================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: PiecewiseLinearEmbeddings
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

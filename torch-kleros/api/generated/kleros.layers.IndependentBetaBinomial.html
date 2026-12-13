@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>kleros.layers.IndependentBetaBinomial &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/kleros.layers.IndependentBetaBinomial';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="kleros.layers.IndependentTruncatedNormal" href="kleros.layers.IndependentTruncatedNormal.html" />
+    <link rel="prev" title="kleros.layers.IndependentBinomial" href="kleros.layers.IndependentBinomial.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../layers.html"><code class="docutils literal notranslate"><span class="pre">kleros.layers</span></code></a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNormal.html">kleros.layers.IndependentNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLaplace.html">kleros.layers.IndependentLaplace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogistic.html">kleros.layers.IndependentLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentGumbel.html">kleros.layers.IndependentGumbel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCauchy.html">kleros.layers.IndependentCauchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentAsymmetricLaplace.html">kleros.layers.IndependentAsymmetricLaplace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentJohnsonSU.html">kleros.layers.IndependentJohnsonSU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html">kleros.layers.IndependentSplineQuantile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHistogram.html">kleros.layers.IndependentHistogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBernoulli.html">kleros.layers.IndependentBernoulli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCategorical.html">kleros.layers.IndependentCategorical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentOrdinalLogistic.html">kleros.layers.IndependentOrdinalLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBinomial.html">kleros.layers.IndependentBinomial</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">kleros.layers.IndependentBetaBinomial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentTruncatedNormal.html">kleros.layers.IndependentTruncatedNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCensoredNormal.html">kleros.layers.IndependentCensoredNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleLogNormal.html">kleros.layers.IndependentHurdleLogNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleGamma.html">kleros.layers.IndependentHurdleGamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedPoisson.html">kleros.layers.IndependentZeroInflatedPoisson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedNegativeBinomial.html">kleros.layers.IndependentZeroInflatedNegativeBinomial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateNormalTriL.html">kleros.layers.MultivariateNormalTriL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateNormalLowRank.html">kleros.layers.MultivariateNormalLowRank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateStudentTTriL.html">kleros.layers.MultivariateStudentTTriL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateStudentTLowRank.html">kleros.layers.MultivariateStudentTLowRank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.GaussianCopulaLowRank.html">kleros.layers.GaussianCopulaLowRank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.StudentTCopulaLowRank.html">kleros.layers.StudentTCopulaLowRank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.MixtureMultivariateNormalDiag.html">kleros.layers.MixtureMultivariateNormalDiag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.EnsembleAverageDistribution.html">kleros.layers.EnsembleAverageDistribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.Dirichlet.html">kleros.layers.Dirichlet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentGamma.html">kleros.layers.IndependentGamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBeta.html">kleros.layers.IndependentBeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentPoisson.html">kleros.layers.IndependentPoisson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentTLearnedDf.html">kleros.layers.IndependentStudentTLearnedDf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSkewStudentT.html">kleros.layers.IndependentSkewStudentT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDiscreteLaplace.html">kleros.layers.IndependentDiscreteLaplace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRightCensoredWeibull.html">kleros.layers.IndependentRightCensoredWeibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRightCensoredLogNormal.html">kleros.layers.IndependentRightCensoredLogNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroOneInflatedBeta.html">kleros.layers.IndependentZeroOneInflatedBeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.Wishart.html">kleros.layers.Wishart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.InverseWishart.html">kleros.layers.InverseWishart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentMixtureNormal.html">kleros.layers.IndependentMixtureNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentMixtureLaplace.html">kleros.layers.IndependentMixtureLaplace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentMixtureLogistic.html">kleros.layers.IndependentMixtureLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentMixtureLogNormal.html">kleros.layers.IndependentMixtureLogNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentMixtureStudentT.html">kleros.layers.IndependentMixtureStudentT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.BayesianLinear.html">kleros.layers.BayesianLinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.BayesianConv1d.html">kleros.layers.BayesianConv1d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.BayesianConv2d.html">kleros.layers.BayesianConv2d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.BayesianEmbedding.html">kleros.layers.BayesianEmbedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SpectralLinear.html">kleros.layers.SpectralLinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SpectralConv1d.html">kleros.layers.SpectralConv1d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SpectralConv2d.html">kleros.layers.SpectralConv2d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SpectralBatchNorm1d.html">kleros.layers.SpectralBatchNorm1d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SpectralBatchNorm2d.html">kleros.layers.SpectralBatchNorm2d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.LinearEmbeddings.html">kleros.layers.LinearEmbeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.LinearReLUEmbeddings.html">kleros.layers.LinearReLUEmbeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.PeriodicEmbeddings.html">kleros.layers.PeriodicEmbeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.PiecewiseLinearEncoding.html">kleros.layers.PiecewiseLinearEncoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.PiecewiseLinearEmbeddings.html">kleros.layers.PiecewiseLinearEmbeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.RandomFourierFeatures.html">kleros.layers.RandomFourierFeatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.TabMBackbone.html">kleros.layers.TabMBackbone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.LinearEnsemble.html">kleros.layers.LinearEnsemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.select_members_.html">kleros.layers.select_members_</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.MatryoshkaLinear.html">kleros.layers.MatryoshkaLinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.VariationalRegressionNormal.html">kleros.layers.VariationalRegressionNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.VariationalRegressionStudentT.html">kleros.layers.VariationalRegressionStudentT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.VariationalDiscriminativeClassificationCategorical.html">kleros.layers.VariationalDiscriminativeClassificationCategorical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.VariationalGenerativeClassificationCategorical.html">kleros.layers.VariationalGenerativeClassificationCategorical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SparseGPRegressionNormal.html">kleros.layers.SparseGPRegressionNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.SparseGPClassificationCategorical.html">kleros.layers.SparseGPClassificationCategorical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.DistributionHead.html">kleros.layers.DistributionHead</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.ParamSpec.html">kleros.layers.ParamSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.BayesianModule.html">kleros.layers.BayesianModule</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../losses.html"><code class="docutils literal notranslate"><span class="pre">kleros.losses</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.losses.NLLLoss.html">kleros.losses.NLLLoss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.losses.CRPSLoss.html">kleros.losses.CRPSLoss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.losses.ELBOLoss.html">kleros.losses.ELBOLoss</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../infer.html"><code class="docutils literal notranslate"><span class="pre">kleros.infer</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.infer.mc_sample.html">kleros.infer.mc_sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.infer.mc_predict.html">kleros.infer.mc_predict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.infer.kl_divergence.html">kleros.infer.kl_divergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../serving.html"><code class="docutils literal notranslate"><span class="pre">kleros.serving</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.serving.export_onnx.html">kleros.serving.export_onnx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.serving.export_pt2.html">kleros.serving.export_pt2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.serving.load_pt2.html">kleros.serving.load_pt2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.serving.ServedProgram.html">kleros.serving.ServedProgram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.serving.find_head.html">kleros.serving.find_head</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../constraints.html"><code class="docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.constraints.Constraint.html">kleros.constraints.Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.constraints.get.html">kleros.constraints.get</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.constraints.names.html">kleros.constraints.names</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../layers.html" class="nav-link"><code class="docutils literal notranslate"><span class="pre">kleros.layers</span></code></a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">kleros.layers.IndependentBetaBinomial</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="kleros-layers-independentbetabinomial">
+<h1>kleros.layers.IndependentBetaBinomial<a class="headerlink" href="#kleros-layers-independentbetabinomial" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBetaBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
+<p>Beta-binomial distribution head: overdispersed successes out of known trials.</p>
+<p>Maps the network output to the mean success probability and its precision for every
+element of the target, whose number of trials is known. The success probability varies
+between rows of the same input, so the counts spread more than a binomial’s: clustered
+patients, a batter’s form, a sensor that drifts.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/heads.html#heads-binomial"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>event_shape</strong><span class="classifier">int or tuple of int, default=()</span></dt><dd><p>Shape of one target. <code class="docutils literal notranslate"><span class="pre">()</span></code> means one scalar target per sample.</p>
+</dd>
+<dt><strong>total_count</strong><span class="classifier">float or Tensor of shape event_shape, default=None</span></dt><dd><p>Number of trials of every row. <code class="docutils literal notranslate"><span class="pre">None</span></code> means that every call passes it per row,
+<code class="docutils literal notranslate"><span class="pre">head(raw,</span> <span class="pre">total_count=...)</span></code>.</p>
+</dd>
+<dt><strong>max_total_count</strong><span class="classifier">int, default=1000</span></dt><dd><p>Largest number of trials for which the cdf, quantiles and served samples are
+computed; they are NaN above it. The exported graph grows with it.</p>
+</dd>
+<dt><strong>min_positive</strong><span class="classifier">float, default=1e-6</span></dt><dd><p>Floor of <code class="docutils literal notranslate"><span class="pre">concentration</span></code> and margin of <code class="docutils literal notranslate"><span class="pre">proportion</span></code> from 0 and 1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.input_size" title="kleros.layers.IndependentBetaBinomial.input_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_size</span></code></a><span class="classifier">int</span></dt><dd><p>Number of raw features the head expects.</p>
+</dd>
+<dt><strong>total_count</strong><span class="classifier">Tensor of shape event_shape or None</span></dt><dd><p>The constructor value of the number of trials.</p>
+</dd>
+<dt><strong>max_total_count</strong><span class="classifier">int</span></dt><dd><p>The bound of the cdf, quantiles and served samples.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">total_count</span></code> is not whole numbers &gt;= 0, or <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code> is not an
+int &gt;= 1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.layers.IndependentBinomial.html#kleros.layers.IndependentBinomial" title="kleros.layers.IndependentBinomial"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentBinomial</span></code></a></dt><dd><p>The limit of infinite <code class="docutils literal notranslate"><span class="pre">concentration</span></code>; no overdispersion.</p>
+</dd>
+<dt><a class="reference internal" href="kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></dt><dd><p>The success probability alone, observed as a proportion.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>With <span class="math notranslate nohighlight">\(\alpha = \pi c\)</span> and <span class="math notranslate nohighlight">\(\beta = (1 - \pi) c\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span> =
+<code class="docutils literal notranslate"><span class="pre">proportion</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;unit_interval&quot;</span></code>) and <span class="math notranslate nohighlight">\(c\)</span> = <code class="docutils literal notranslate"><span class="pre">concentration</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&quot;positive_exp&quot;</span></code>), the mean-precision parameterisation of
+<a class="reference internal" href="kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a>, the mass of <span class="math notranslate nohighlight">\(k\)</span> successes out of <span class="math notranslate nohighlight">\(n\)</span> =
+<code class="docutils literal notranslate"><span class="pre">total_count</span></code> trials, a known distribution parameter, is</p>
+<div class="math notranslate nohighlight">
+\[P(k) = \binom{n}{k} \frac{B(k + \alpha, n - k + \beta)}{B(\alpha, \beta)}.\]</div>
+<p>The log mass is written as two centred Bernoulli divergences,
+<span class="math notranslate nohighlight">\(-c\,\mathrm{KL}(\pi \,\|\, \tilde p) - (n + 2)\,\mathrm{KL}(p_1 \,\|\, \tilde p)\)</span>
+with <span class="math notranslate nohighlight">\(\tilde p = (k + \alpha)/(n + c)\)</span> and <span class="math notranslate nohighlight">\(p_1 = (k + 1)/(n + 2)\)</span>, plus
+logarithms of moderate size: its float32 error stays below 2e-5 relative for <span class="math notranslate nohighlight">\(n\)</span>
+up to <span class="math notranslate nohighlight">\(10^7\)</span> and <span class="math notranslate nohighlight">\(\alpha, \beta\)</span> from 0.1 to <span class="math notranslate nohighlight">\(10^7\)</span>, where sums of
+<code class="docutils literal notranslate"><span class="pre">lgamma</span></code> lose up to 3 nats (design 0003, P2d). The mean is <span class="math notranslate nohighlight">\(n\pi\)</span> and the
+standard deviation <span class="math notranslate nohighlight">\(\sqrt{n\pi(1 - \pi)(c + n)/(c + 1)}\)</span>. The cdf has no closed
+form: it sums the mass over <span class="math notranslate nohighlight">\(0, \dots, n\)</span> from a table of <code class="docutils literal notranslate"><span class="pre">max_total_count</span> <span class="pre">+</span> <span class="pre">1</span></code>
+values, which the quantiles count exactly; both are NaN where
+<span class="math notranslate nohighlight">\(n\)</span> &gt; <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code>. <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws <span class="math notranslate nohighlight">\(p\)</span> from the beta distribution
+and then a binomial count, for any <span class="math notranslate nohighlight">\(n\)</span>; served samples use the quantiles.
+<code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist, and <code class="docutils literal notranslate"><span class="pre">to_torch</span></code> raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>: torch has no
+beta-binomial distribution.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentBetaBinomial</span><span class="p">(</span><span class="n">total_count</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">input_size</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">params</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<span class="go">tensor([10., 10., 10.])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">quantiles</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([3, 3])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.base_noise">
+<span class="sig-name descname"><span class="pre">base_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.base_noise" title="Link to this definition">#</a></dt>
+<dd><p>Draw standard noise for <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.transform_noise" title="kleros.layers.IndependentBetaBinomial.transform_noise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transform_noise()</span></code></a>.</p>
+<p>The noise depends only on shapes and hyper-parameters, never on the values of the
+distribution parameters. Never call it inside an exported graph: serving takes the
+noise as an input instead (<code class="docutils literal notranslate"><span class="pre">noise_input=True</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head (only their shapes are used).</p>
+</dd>
+<dt><strong>sample_shape</strong><span class="classifier">tuple of int, default=()</span></dt><dd><p>Leading sample dims.</p>
+</dd>
+<dt><strong>generator</strong><span class="classifier">torch.Generator, default=None</span></dt><dd><p>Source of randomness. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the torch global generator.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor or dict of str to Tensor</dt><dd><p>Noise of shape <code class="docutils literal notranslate"><span class="pre">(*sample_shape,</span> <span class="pre">*batch_shape,</span> <span class="pre">*event_shape)</span></code>, or a dict of
+such tensors for multi-part noise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.transform_noise" title="kleros.layers.IndependentBetaBinomial.transform_noise"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform_noise</span></code></a></dt><dd><p>The deterministic step.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.sample" title="kleros.layers.IndependentBetaBinomial.sample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample</span></code></a></dt><dd><p>Both steps, without gradient.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">base_noise</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([10, 3, 2])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.bind">
+<span class="sig-name descname"><span class="pre">bind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.bind" title="Link to this definition">#</a></dt>
+<dd><p>Pair the head with distribution parameters.</p>
+<p>The result is a plain Python object (not a pytree) whose methods take no <code class="docutils literal notranslate"><span class="pre">p</span></code>.
+Inside compiled or exported code, call the head methods directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>BoundDistribution</dt><dd><p>The bound distribution; <code class="docutils literal notranslate"><span class="pre">mean</span></code> and <code class="docutils literal notranslate"><span class="pre">stddev</span></code> are properties.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.to_torch" title="kleros.layers.IndependentBetaBinomial.to_torch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_torch</span></code></a></dt><dd><p>A <code class="docutils literal notranslate"><span class="pre">torch.distributions</span></code> object instead.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(torch.Size([4, 1]), torch.Size([4, 1]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.cdf">
+<span class="sig-name descname"><span class="pre">cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.cdf" title="Link to this definition">#</a></dt>
+<dd><p>Compute the cumulative distribution function per element.</p>
+<p>ONNX-safe when the head’s quantiles use it; otherwise it may need scipy, as the
+head’s Notes state. In float32 the cdf saturates in the far tails, because ONNX
+has no <code class="docutils literal notranslate"><span class="pre">erfc</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Points in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">P(Y</span> <span class="pre">&lt;=</span> <span class="pre">y)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.quantile" title="kleros.layers.IndependentBetaBinomial.quantile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantile</span></code></a></dt><dd><p>The inverse function.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">cdf</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)},</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">tensor([0.5000])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.crps">
+<span class="sig-name descname"><span class="pre">crps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.crps" title="Link to this definition">#</a></dt>
+<dd><p>Compute the continuous ranked probability score of <code class="docutils literal notranslate"><span class="pre">y</span></code> per element.</p>
+<p>The CRPS compares the whole predicted cdf with the target. It is a proper scoring
+rule in the units of <code class="docutils literal notranslate"><span class="pre">y</span></code>, lower is better, and for a point prediction it is the
+absolute error. Heads with <code class="docutils literal notranslate"><span class="pre">has_crps</span></code> compute it in closed form: the location
+and scale families, the log-normal, gamma and censored normal heads, the normal
+mixture and the spline quantile head. <a class="reference internal" href="kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CRPSLoss</span></code></a> trains a
+head with it; the <a class="reference internal" href="../../user_guide/training.html#training-crps"><span class="std std-ref">User Guide</span></a> says when to prefer it to
+the likelihood.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.9.0: </span>Closed forms for eleven more heads; before, for
+<a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a> only.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Targets in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The score per element, non-negative, in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no closed-form score (<code class="docutils literal notranslate"><span class="pre">has_crps</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd>
+<dt>ValueError</dt><dd><p>If the shape of <code class="docutils literal notranslate"><span class="pre">y</span></code> does not match, or the score is infinite for every
+target (<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1/2</span></code>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.losses.CRPSLoss</span></code></a></dt><dd><p>The training loss built on it.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.log_prob" title="kleros.layers.IndependentBetaBinomial.log_prob"><code class="xref py py-obj docutils literal notranslate"><span class="pre">log_prob</span></code></a></dt><dd><p>The log density, the other proper score of a head.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>With <span class="math notranslate nohighlight">\(F\)</span> the predicted cdf,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{CRPS}(F, y) = \int_{-\infty}^{\infty}
+    \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx
+    = \mathbb{E}|X - y| - \tfrac{1}{2} \mathbb{E}|X - X'|\]</div>
+<p>with <span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span> <a class="reference internal" href="#rbd342392976c-1" id="id1">[1]</a>. The second form gives
+the Monte Carlo estimate that the error message of a head without a closed form
+names. The score is finite whenever <span class="math notranslate nohighlight">\(\mathbb{E}|X|\)</span> is, and for some
+distributions without a mean (the Cauchy); its derivative in <span class="math notranslate nohighlight">\(y\)</span> is
+<span class="math notranslate nohighlight">\(2 F(y) - 1\)</span>, between -1 and 1.</p>
+<p>Each head’s Notes give its formula. The library’s forms are centred: every term
+is of the size of the spread, so the score keeps its relative accuracy in
+float32 when the distribution is narrow or far from 0, where the published
+formulas subtract terms of the size of <code class="docutils literal notranslate"><span class="pre">y</span></code>. A target outside the support gets
+the score at the bound plus its distance to the bound.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rbd342392976c-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>T. Gneiting and A. E. Raftery, “Strictly proper scoring rules, prediction,
+and estimation”, Journal of the American Statistical Association 102(477),
+359-378, 2007. <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentSplineQuantile</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">params</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">crps</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([4, 2])</span>
+</pre></div>
+</div>
+<p>The score of a standard normal distribution at its mean and three standard
+deviations away, where it is close to the absolute error minus 0.56:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">crps</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">]))</span>
+<span class="go">tensor([0.2337, 2.4366])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.default_quantiles">
+<span class="sig-name descname"><span class="pre">default_quantiles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.default_quantiles" title="Link to this definition">#</a></dt>
+<dd><p>Return the quantile levels that <code class="docutils literal notranslate"><span class="pre">export_onnx</span></code> serves by default.</p>
+<p>Each level becomes one output, named as in SPEC §14 (<code class="docutils literal notranslate"><span class="pre">0.5</span></code> gives <code class="docutils literal notranslate"><span class="pre">&quot;p50&quot;</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple of float</dt><dd><p>Levels in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.default_summaries" title="kleros.layers.IndependentBetaBinomial.default_summaries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_summaries</span></code></a></dt><dd><p>The non-quantile summaries served by default.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span><span class="o">.</span><span class="n">default_quantiles</span><span class="p">()</span>
+<span class="go">(0.5, 0.9)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.default_summaries">
+<span class="sig-name descname"><span class="pre">default_summaries</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.default_summaries" title="Link to this definition">#</a></dt>
+<dd><p>Return the summaries that <code class="docutils literal notranslate"><span class="pre">export_onnx</span></code> serves by default.</p>
+<p>The defaults are listed per head in CATALOG.md; quantile levels are separate, see
+<a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.default_quantiles" title="kleros.layers.IndependentBetaBinomial.default_quantiles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">default_quantiles()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple of str</dt><dd><p>Names among <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.supported_summaries" title="kleros.layers.IndependentBetaBinomial.supported_summaries"><code class="xref py py-meth docutils literal notranslate"><span class="pre">supported_summaries()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.supported_summaries" title="kleros.layers.IndependentBetaBinomial.supported_summaries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supported_summaries</span></code></a></dt><dd><p>All summaries the head can serve.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.default_quantiles" title="kleros.layers.IndependentBetaBinomial.default_quantiles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_quantiles</span></code></a></dt><dd><p>The quantile levels served by default.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span><span class="o">.</span><span class="n">default_summaries</span><span class="p">()</span>
+<span class="go">('mean',)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.estimate_target_stats_">
+<span class="sig-name descname"><span class="pre">estimate_target_stats_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">robust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.estimate_target_stats_" title="Link to this definition">#</a></dt>
+<dd><p>Set <code class="docutils literal notranslate"><span class="pre">target_loc</span></code> and <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> from training targets.</p>
+<p>Computes the population mean and standard deviation (<code class="docutils literal notranslate"><span class="pre">ddof=0</span></code>) of every target
+element, accumulated in float64, over all dims except the trailing event dims.
+Masked entries and NaNs are ignored. The head’s own target transform (for example
+<code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code> for the log-normal head) is applied first. Scale-only heads (a scale role
+but no location, for positive targets and counts) set <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> to the mean of
+<code class="docutils literal notranslate"><span class="pre">y</span></code> instead and have no <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/standardisation.html#standardisation"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*N, *event_shape)</span></dt><dd><p>Training targets in original units.</p>
+</dd>
+<dt><strong>mask</strong><span class="classifier">Tensor of shape (*N,) or (*N, *event_shape), dtype=bool, default=None</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> marks observed entries. <code class="docutils literal notranslate"><span class="pre">None</span></code> means all observed.</p>
+</dd>
+<dt><strong>robust</strong><span class="classifier">bool, default=False</span></dt><dd><p>Use the median and the interquartile range divided by 1.349 (the standard
+deviation of a normal sample) instead of the mean and standard deviation. A
+few extreme targets then cannot set the scale for the bulk of the data, as
+they do for heavy-tailed or very skewed targets. Affine heads only: scale-only
+heads divide by a scale and never shift <code class="docutils literal notranslate"><span class="pre">y</span></code>, and the mean is the scale that
+keeps their standardised mean at 1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Self</dt><dd><p>The head, so that calls chain.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>TypeError</dt><dd><p>If the head has no distribution parameter with a role, <code class="docutils literal notranslate"><span class="pre">mask</span></code> is not bool, or
+<code class="docutils literal notranslate"><span class="pre">robust=True</span></code> is passed to a scale-only head.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If the shapes do not match, an observed value is out of support or infinite, or
+an element has fewer than 2 observed values or zero spread (with <code class="docutils literal notranslate"><span class="pre">robust=True</span></code>,
+a zero interquartile range; scale-only heads: no observed value, or a mean that
+is not positive).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.losses.NLLLoss</span></code></a></dt><dd><p>Trains in standardised units through the head.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">target_loc</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">target_scale</span>
+<span class="go">(tensor([2.]), tensor([1.]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.extra_repr">
+<span class="sig-name descname"><span class="pre">extra_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.extra_repr" title="Link to this definition">#</a></dt>
+<dd><p>Return the hyper-parameters shown by <code class="docutils literal notranslate"><span class="pre">repr</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_loc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">known</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.forward" title="Link to this definition">#</a></dt>
+<dd><p>Map raw network outputs to distribution parameters in original units.</p>
+<p>Splits the raw last dim in the order of <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.param_specs" title="kleros.layers.IndependentBetaBinomial.param_specs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">param_specs()</span></code></a>, applies each
+constraint and then the standardisation of each role. Uses ONNX-safe operations
+only, so it runs in exported graphs.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/per_row_stats.html#per-row-stats"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>raw</strong><span class="classifier">Tensor of shape (*batch_shape, input_size)</span></dt><dd><p>Output of the projection that feeds the head.</p>
+</dd>
+<dt><strong>target_loc, target_scale</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape), default=None</span></dt><dd><p><a class="reference internal" href="../../glossary.html#term-per-row-statistics"><span class="xref std std-term">Per-row statistics</span></a>: the standardisation of each
+row, in place of the head’s buffers of the same name. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the
+buffer. Pass one, both, or neither: an exposure needs only <code class="docutils literal notranslate"><span class="pre">target_scale</span></code>,
+a baseline prediction only <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>. <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> must be positive
+and finite; it is not checked, because the check would read tensor values.
+Compute them only from what is known when predicting, never from the row’s
+own target. Scale-only heads take <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> only.</p>
+</dd>
+<dt><strong>**known</strong><span class="classifier">Tensor of shape (*batch_shape, *spec.shape)</span></dt><dd><p>Values of the head’s known distribution parameters (<code class="docutils literal notranslate"><span class="pre">source=&quot;known&quot;</span></code> in
+<a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.param_specs" title="kleros.layers.IndependentBetaBinomial.param_specs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">param_specs()</span></code></a>), by name, for example <code class="docutils literal notranslate"><span class="pre">total_count=</span></code> of a binomial head.
+A name not passed uses the value given to the constructor.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>dict of str to Tensor</dt><dd><p>The distribution parameters, each of shape <code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*spec.shape)</span></code>, in
+the compute dtype (at least float32).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">target_loc</span></code> is passed to a scale-only head, either statistic to a head
+without a role, a statistic or known value is not a tensor, a keyword is not a
+known distribution parameter of the head, or a known distribution parameter has
+no value.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If the last dim of <code class="docutils literal notranslate"><span class="pre">raw</span></code> is not <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.input_size" title="kleros.layers.IndependentBetaBinomial.input_size"><code class="xref py py-attr docutils literal notranslate"><span class="pre">input_size</span></code></a>, or a statistic or known
+value has the wrong shape.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.param_specs" title="kleros.layers.IndependentBetaBinomial.param_specs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_specs</span></code></a></dt><dd><p>The layout of <code class="docutils literal notranslate"><span class="pre">raw</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.bind" title="kleros.layers.IndependentBetaBinomial.bind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bind</span></code></a></dt><dd><p>Pair the result with the head.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.estimate_target_stats_" title="kleros.layers.IndependentBetaBinomial.estimate_target_stats_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_target_stats_</span></code></a></dt><dd><p>One set of statistics for every row.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">))[</span><span class="s2">"scale"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([3, 1])</span>
+</pre></div>
+</div>
+<p>Per-row statistics, for example a known exposure of each row of a count head:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentPoisson</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exposure</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">target_scale</span><span class="o">=</span><span class="n">exposure</span><span class="p">)[</span><span class="s2">"rate"</span><span class="p">]</span>
+<span class="go">tensor([0.5000, 1.0000, 2.0000])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.init_bias_">
+<span class="sig-name descname"><span class="pre">init_bias_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.init_bias_" title="Link to this definition">#</a></dt>
+<dd><p>Set the bias of <code class="docutils literal notranslate"><span class="pre">proj</span></code> so that the head starts at given values.</p>
+<p>Each value goes through the inverse of its role (to standardised units), then the
+inverse of its constraint. Distribution parameters not passed keep their bias.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>proj</strong><span class="classifier">torch.nn.Linear, torch.nn.LazyLinear, LinearEnsemble or MatryoshkaLinear</span></dt><dd><p>The projection feeding the head, with <code class="docutils literal notranslate"><span class="pre">out_features</span> <span class="pre">==</span> <span class="pre">input_size</span></code>. For a
+<a class="reference internal" href="kleros.layers.LinearEnsemble.html#kleros.layers.LinearEnsemble" title="kleros.layers.LinearEnsemble"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEnsemble</span></code></a>, every member gets the same bias, and
+for a <a class="reference internal" href="kleros.layers.MatryoshkaLinear.html#kleros.layers.MatryoshkaLinear" title="kleros.layers.MatryoshkaLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatryoshkaLinear</span></code></a> every nested size.</p>
+</dd>
+<dt><strong>zero_weight</strong><span class="classifier">bool, default=False</span></dt><dd><p>Also zero the matching rows of <code class="docutils literal notranslate"><span class="pre">proj.weight</span></code> (the matching columns of every
+member for a <code class="docutils literal notranslate"><span class="pre">LinearEnsemble</span></code>, of every size for a <code class="docutils literal notranslate"><span class="pre">MatryoshkaLinear</span></code>), so
+the head starts exactly at the values for every input.</p>
+</dd>
+<dt><strong>**values</strong><span class="classifier">float or Tensor</span></dt><dd><p>Values in original units, keyed by distribution-parameter name (or the probs
+alias of a <code class="docutils literal notranslate"><span class="pre">logits</span></code> name). Each is a scalar, exactly <code class="docutils literal notranslate"><span class="pre">event_shape</span></code> (trailing
+size-1 dims are appended) or exactly the distribution parameter’s shape.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ValueError</dt><dd><p>For an unknown name, a name passed with its probs alias, a wrong shape, a value
+outside the constraint, a mismatched or uninitialised <code class="docutils literal notranslate"><span class="pre">proj</span></code>, or identical
+components with <code class="docutils literal notranslate"><span class="pre">zero_weight=True</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.estimate_target_stats_" title="kleros.layers.IndependentBetaBinomial.estimate_target_stats_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_target_stats_</span></code></a></dt><dd><p>Set the standardisation first, so values map to sensible raws.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">init_bias_</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span> <span class="n">zero_weight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="p">(</span><span class="n">proj</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">)))[</span><span class="s2">"scale"</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+<span class="go">tensor([[0.5000],</span>
+<span class="go">        [0.5000],</span>
+<span class="go">        [0.5000]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.input_size">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">input_size</span></span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.input_size" title="Link to this definition">#</a></dt>
+<dd><p>Number of raw features the head expects.</p>
+<p>Size the projection that feeds the head with it, as
+<code class="docutils literal notranslate"><span class="pre">nn.Linear(n,</span> <span class="pre">head.input_size)</span></code> or <code class="docutils literal notranslate"><span class="pre">nn.LazyLinear(head.input_size)</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.params_size" title="kleros.layers.IndependentBetaBinomial.params_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">params_size</span></code></a></dt><dd><p>The same number without an instance.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">input_size</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.kl_divergence">
+<span class="sig-name descname"><span class="pre">kl_divergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.kl_divergence" title="Link to this definition">#</a></dt>
+<dd><p>Compute the KL divergence <span class="math notranslate nohighlight">\(\mathrm{KL}(p \,\|\, q)\)</span> in closed form.</p>
+<p>Both distributions belong to this head’s family: <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span></code> are distribution
+parameters of this head with the same shapes. The formulas are centred, so that the
+divergence keeps its accuracy when <code class="docutils literal notranslate"><span class="pre">p</span></code> is close to <code class="docutils literal notranslate"><span class="pre">q</span></code> and at large
+concentrations. A variational autoencoder uses it for the divergence between the
+encoder’s posterior and the prior; the <a class="reference internal" href="../../user_guide/latent.html#latent"><span class="std std-ref">User Guide</span></a> shows how.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p, q</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters of this head, with the same shapes.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The divergence per element, or per vector for joint heads (shape
+<code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*event_shape[:-1])</span></code>). Sum over event dims for the divergence
+of the whole target.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the family has no closed-form divergence (<code class="docutils literal notranslate"><span class="pre">has_kl</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span></code> have different batch shapes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.rsample" title="kleros.layers.IndependentBetaBinomial.rsample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rsample</span></code></a></dt><dd><p>Samples for a Monte Carlo estimate where no closed form exists.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">prior</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">kl_divergence</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">prior</span><span class="p">)</span>
+<span class="go">tensor([[0.0000, 1.3069]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.log_prob">
+<span class="sig-name descname"><span class="pre">log_prob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.log_prob" title="Link to this definition">#</a></dt>
+<dd><p>Compute the log density (or log mass) of <code class="docutils literal notranslate"><span class="pre">y</span></code> per element.</p>
+<p>Out-of-support values give <code class="docutils literal notranslate"><span class="pre">-inf</span></code>, never NaN, and never raise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Targets in original units. The shape must match exactly.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Log density in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">p</span></code> is not the dict returned by the head.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If the shape of <code class="docutils literal notranslate"><span class="pre">y</span></code> does not match.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.nll" title="kleros.layers.IndependentBetaBinomial.nll"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nll</span></code></a></dt><dd><p>The negative, summed over event dims.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.pdf" title="kleros.layers.IndependentBetaBinomial.pdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pdf</span></code></a></dt><dd><p>The density itself.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([2, 1])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.mean">
+<span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.mean" title="Link to this definition">#</a></dt>
+<dd><p>Compute the mean of the distribution per element.</p>
+<p>Uses the closed form of the family, so it is exact up to rounding and ONNX-safe.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Mean in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If the mean does not exist (see <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.supported_summaries" title="kleros.layers.IndependentBetaBinomial.supported_summaries"><code class="xref py py-meth docutils literal notranslate"><span class="pre">supported_summaries()</span></code></a>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.stddev" title="kleros.layers.IndependentBetaBinomial.stddev"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stddev</span></code></a></dt><dd><p>The standard deviation.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.quantile" title="kleros.layers.IndependentBetaBinomial.quantile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantile</span></code></a></dt><dd><p>The median is <code class="docutils literal notranslate"><span class="pre">quantile(p,</span> <span class="pre">0.5)</span></code>.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">mean</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">2.0</span><span class="p">]),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)})</span>
+<span class="go">tensor([2.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.nll">
+<span class="sig-name descname"><span class="pre">nll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.nll" title="Link to this definition">#</a></dt>
+<dd><p>Compute the negative log likelihood per sample, summed over event dims.</p>
+<p>This is the predictive NLL in original units. It equals the standardised NLL plus
+<code class="docutils literal notranslate"><span class="pre">sum(log</span> <span class="pre">target_scale)</span></code> plus the log-Jacobian of the head’s own target transform.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Targets in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape batch_shape</dt><dd><p>NLL per sample.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.losses.NLLLoss</span></code></a></dt><dd><p>The training loss, with masks, weights and reductions.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">nll</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)),</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([5])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.param_specs">
+<span class="sig-name descname"><span class="pre">param_specs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.param_specs" title="Link to this definition">#</a></dt>
+<dd><p>Declare <code class="docutils literal notranslate"><span class="pre">proportion</span></code>, <code class="docutils literal notranslate"><span class="pre">concentration</span></code> (from raw) and <code class="docutils literal notranslate"><span class="pre">total_count</span></code> (known).</p>
+<p><code class="docutils literal notranslate"><span class="pre">proportion</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;unit_interval&quot;</span></code>) is the mean success probability and
+<code class="docutils literal notranslate"><span class="pre">concentration</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;positive_exp&quot;</span></code>) its precision, as <a class="reference internal" href="kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a>;
+neither has a role. <code class="docutils literal notranslate"><span class="pre">total_count</span></code> has <code class="docutils literal notranslate"><span class="pre">source=&quot;known&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>dict of str to ParamSpec</dt><dd><p>The three distribution parameters, each of shape <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.param_specs" title="kleros.layers.DistributionHead.param_specs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DistributionHead.param_specs</span></code></a></dt><dd><p>The contract of this method.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentBetaBinomial</span><span class="p">(</span><span class="n">total_count</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">param_specs</span><span class="p">())</span>
+<span class="go">['proportion', 'concentration', 'total_count']</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.params_size">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">params_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.params_size" title="Link to this definition">#</a></dt>
+<dd><p>Return the input size of a head built with <code class="docutils literal notranslate"><span class="pre">kwargs</span></code>.</p>
+<p>It builds a throwaway instance, which is cheap because constructors only store
+hyper-parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>**kwargs</strong></dt><dd><p>The constructor arguments of the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>int</dt><dd><p>Equal to <code class="docutils literal notranslate"><span class="pre">cls(**kwargs).input_size</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.input_size" title="kleros.layers.IndependentBetaBinomial.input_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_size</span></code></a></dt><dd><p>The same number on an instance.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="o">.</span><span class="n">params_size</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.pdf">
+<span class="sig-name descname"><span class="pre">pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.pdf" title="Link to this definition">#</a></dt>
+<dd><p>Compute the density (or mass) of <code class="docutils literal notranslate"><span class="pre">y</span></code> per element, <code class="docutils literal notranslate"><span class="pre">exp(log_prob)</span></code>.</p>
+<p>Prefer <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.log_prob" title="kleros.layers.IndependentBetaBinomial.log_prob"><code class="xref py py-meth docutils literal notranslate"><span class="pre">log_prob()</span></code></a> for training: the density underflows in the tails.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Targets in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Density in original units.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.log_prob" title="kleros.layers.IndependentBetaBinomial.log_prob"><code class="xref py py-obj docutils literal notranslate"><span class="pre">log_prob</span></code></a></dt><dd><p>The logarithm, more accurate in the tails.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">tensor([0.3989])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.quantile">
+<span class="sig-name descname"><span class="pre">quantile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.quantile" title="Link to this definition">#</a></dt>
+<dd><p>Compute the quantile at one level per element.</p>
+<p>Equal to <code class="docutils literal notranslate"><span class="pre">quantiles(p,</span> <span class="pre">(q,))[...,</span> <span class="pre">0]</span></code>; see <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.quantiles" title="kleros.layers.IndependentBetaBinomial.quantiles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quantiles()</span></code></a> for accuracy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>q</strong><span class="classifier">float</span></dt><dd><p>Level in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Quantile in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">q</span></code> is not in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.quantiles" title="kleros.layers.IndependentBetaBinomial.quantiles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantiles</span></code></a></dt><dd><p>Several levels at once, cheaper than repeated calls.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">quantile</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)},</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="go">tensor([0.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.quantiles">
+<span class="sig-name descname"><span class="pre">quantiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.quantiles" title="Link to this definition">#</a></dt>
+<dd><p>Compute the quantiles at several levels per element.</p>
+<p>Levels are converted with <code class="docutils literal notranslate"><span class="pre">float(q)</span></code> and become a constant tensor in exported
+graphs. The head’s Notes say how quantiles are computed (closed form or bisection)
+and how accurate they are.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>qs</strong><span class="classifier">sequence of float</span></dt><dd><p>Distinct levels in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape, len(qs))</dt><dd><p>Quantiles in original units, the last dim following <code class="docutils literal notranslate"><span class="pre">qs</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If a level is outside <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, levels repeat, or <code class="docutils literal notranslate"><span class="pre">qs</span></code> is empty.</p>
+</dd>
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.quantile" title="kleros.layers.IndependentBetaBinomial.quantile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantile</span></code></a></dt><dd><p>One level.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.cdf" title="kleros.layers.IndependentBetaBinomial.cdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cdf</span></code></a></dt><dd><p>The inverse function.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">quantiles</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([4, 1, 3])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.rsample">
+<span class="sig-name descname"><span class="pre">rsample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.rsample" title="Link to this definition">#</a></dt>
+<dd><p>Draw samples that are differentiable with respect to <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+<p>Available on reparameterisable heads only (<code class="docutils literal notranslate"><span class="pre">has_rsample</span></code>); the head’s Notes say
+whether it exists.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>sample_shape</strong><span class="classifier">tuple of int, default=()</span></dt><dd><p>Leading sample dims.</p>
+</dd>
+<dt><strong>generator</strong><span class="classifier">torch.Generator, default=None</span></dt><dd><p>Source of randomness. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the torch global generator.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*sample_shape, *batch_shape, *event_shape)</dt><dd><p>Samples in original units, with gradients.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head is not reparameterisable, for example a mixture.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.sample" title="kleros.layers.IndependentBetaBinomial.sample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample</span></code></a></dt><dd><p>Samples without gradient, available on every head.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loc</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">rsample</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">loc</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)},</span> <span class="p">(</span><span class="mi">5</span><span class="p">,))</span><span class="o">.</span><span class="n">requires_grad</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.safe_value">
+<span class="sig-name descname"><span class="pre">safe_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.safe_value" title="Link to this definition">#</a></dt>
+<dd><p>Return a detached, in-support value of the shape of <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p><a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> puts it in place of masked targets, so that masked
+NaNs never reach the loss. The default is the <code class="docutils literal notranslate"><span class="pre">location</span></code> distribution parameter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Finite values inside the support, without gradient.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.losses.NLLLoss</span></code></a></dt><dd><p>Uses it for masked targets.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">safe_value</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.5</span><span class="p">]),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)})</span>
+<span class="go">tensor([1.5000])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.sample" title="Link to this definition">#</a></dt>
+<dd><p>Draw samples without gradient.</p>
+<p>Equal to <code class="docutils literal notranslate"><span class="pre">transform_noise(p,</span> <span class="pre">base_noise(p,</span> <span class="pre">sample_shape,</span> <span class="pre">generator))</span></code> under
+<code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>. Every head has it. Heads with implicit reparameterisation (the
+head’s Notes say so) draw directly instead; their draws agree with
+<code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> in distribution, not draw by draw.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>sample_shape</strong><span class="classifier">tuple of int, default=()</span></dt><dd><p>Leading sample dims.</p>
+</dd>
+<dt><strong>generator</strong><span class="classifier">torch.Generator, default=None</span></dt><dd><p>Source of randomness. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the torch global generator.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*sample_shape, *batch_shape, *event_shape)</dt><dd><p>Detached samples in original units.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.rsample" title="kleros.layers.IndependentBetaBinomial.rsample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rsample</span></code></a></dt><dd><p>Samples with gradients, for reparameterisable heads.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([100, 3, 1])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.stddev">
+<span class="sig-name descname"><span class="pre">stddev</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.stddev" title="Link to this definition">#</a></dt>
+<dd><p>Compute the standard deviation of the distribution per element.</p>
+<p>Computed with centred formulas, so it keeps its precision for large means.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Standard deviation in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If the standard deviation does not exist (see <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.supported_summaries" title="kleros.layers.IndependentBetaBinomial.supported_summaries"><code class="xref py py-meth docutils literal notranslate"><span class="pre">supported_summaries()</span></code></a>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.mean" title="kleros.layers.IndependentBetaBinomial.mean"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mean</span></code></a></dt><dd><p>The mean.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">stddev</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">3.0</span><span class="p">])})</span>
+<span class="go">tensor([3.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.supported_summaries">
+<span class="sig-name descname"><span class="pre">supported_summaries</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.supported_summaries" title="Link to this definition">#</a></dt>
+<dd><p>Return the non-quantile summaries this head can serve.</p>
+<p>A summary is missing when it does not exist for the distribution, for example the
+mean of a Student’s t distribution with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple of str</dt><dd><p>Names of head methods that take <code class="docutils literal notranslate"><span class="pre">p</span></code>: <code class="docutils literal notranslate"><span class="pre">(&quot;mean&quot;,</span> <span class="pre">&quot;stddev&quot;)</span></code> for most heads,
+<code class="docutils literal notranslate"><span class="pre">(&quot;probs&quot;,</span> <span class="pre">&quot;mode&quot;)</span></code> for categorical heads.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.default_summaries" title="kleros.layers.IndependentBetaBinomial.default_summaries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_summaries</span></code></a></dt><dd><p>The summaries served by default.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span><span class="o">.</span><span class="n">supported_summaries</span><span class="p">()</span>
+<span class="go">('mean', 'stddev')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.to_torch">
+<span class="sig-name descname"><span class="pre">to_torch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.to_torch" title="Link to this definition">#</a></dt>
+<dd><p>Build the equivalent <code class="docutils literal notranslate"><span class="pre">torch.distributions</span></code> object.</p>
+<p>For research only, never exported. Its <code class="docutils literal notranslate"><span class="pre">log_prob(y)</span></code> equals <code class="docutils literal notranslate"><span class="pre">-nll(p,</span> <span class="pre">y)</span></code>:
+event dims are reinterpreted with <code class="docutils literal notranslate"><span class="pre">torch.distributions.Independent</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>torch.distributions.Distribution</dt><dd><p>Batch shape <code class="docutils literal notranslate"><span class="pre">batch_shape</span></code> and event shape <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If torch has no equivalent family (the head’s Notes say so).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.bind" title="kleros.layers.IndependentBetaBinomial.bind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bind</span></code></a></dt><dd><p>The Kleros view of the same distribution.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">to_torch</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">batch_shape</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">event_shape</span>
+<span class="go">(torch.Size([3]), torch.Size([2]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.train_nll">
+<span class="sig-name descname"><span class="pre">train_nll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.train_nll" title="Link to this definition">#</a></dt>
+<dd><p>Compute the per-element training loss, <code class="docutils literal notranslate"><span class="pre">-log_prob</span></code> unless the head overrides it.</p>
+<p><a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> sums this over event dims, so a head can train with
+a different objective than its predictive NLL.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Targets in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Loss per element.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.nll" title="kleros.layers.IndependentBetaBinomial.nll"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nll</span></code></a></dt><dd><p>The predictive NLL per sample.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">train_nll</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">torch.Size([2])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial.transform_noise">
+<span class="sig-name descname"><span class="pre">transform_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial.transform_noise" title="Link to this definition">#</a></dt>
+<dd><p>Map standard noise to samples in original units.</p>
+<p>Deterministic, differentiable in <code class="docutils literal notranslate"><span class="pre">p</span></code> and ONNX-safe: exported graphs with
+<code class="docutils literal notranslate"><span class="pre">noise_input=True</span></code> call it on noise drawn by the caller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>noise</strong><span class="classifier">Tensor or dict of str to Tensor</span></dt><dd><p>Noise as returned by <a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.base_noise" title="kleros.layers.IndependentBetaBinomial.base_noise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">base_noise()</span></code></a>, of shape
+<code class="docutils literal notranslate"><span class="pre">(*sample_shape,</span> <span class="pre">*batch_shape,</span> <span class="pre">*event_shape)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*sample_shape, *batch_shape, *event_shape)</dt><dd><p>Samples in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If the noise has the wrong parts or shapes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentBetaBinomial.base_noise" title="kleros.layers.IndependentBetaBinomial.base_noise"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base_noise</span></code></a></dt><dd><p>The random step.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">]),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">2.0</span><span class="p">])}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">transform_noise</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.5</span><span class="p">]]))</span>
+<span class="go">tensor([[2.]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="kleros.layers.IndependentBinomial.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">kleros.layers.IndependentBinomial</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="kleros.layers.IndependentTruncatedNormal.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">kleros.layers.IndependentTruncatedNormal</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.base_noise"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.base_noise()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.bind"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.bind()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.cdf"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.cdf()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.crps"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.crps()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.default_quantiles"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.default_quantiles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.default_summaries"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.default_summaries()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.estimate_target_stats_"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.estimate_target_stats_()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.extra_repr"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.extra_repr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.forward"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.forward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.init_bias_"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.init_bias_()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.input_size"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.input_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.kl_divergence"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.kl_divergence()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.log_prob"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.log_prob()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.mean"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.mean()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.nll"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.nll()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.param_specs"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.param_specs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.params_size"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.params_size()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.pdf"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.pdf()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.quantile"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.quantile()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.quantiles"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.quantiles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.rsample"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.rsample()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.safe_value"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.safe_value()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.sample"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.sample()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.stddev"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.stddev()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.supported_summaries"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.supported_summaries()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.to_torch"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.to_torch()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.train_nll"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.train_nll()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentBetaBinomial.transform_noise"><code class="docutils literal notranslate"><span class="pre">IndependentBetaBinomial.transform_noise()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/api/generated/kleros.layers.IndependentBetaBinomial.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

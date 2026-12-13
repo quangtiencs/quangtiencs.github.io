@@ -1,0 +1,9 @@
+﻿kleros.constraints.Constraint
+=============================
+
+.. currentmodule:: kleros.constraints
+
+.. autoclass:: Constraint
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.PowerSpherical
+============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: PowerSpherical
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -1,0 +1,9 @@
+﻿kleros.layers.VariationalRegressionNormal
+=========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: VariationalRegressionNormal
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

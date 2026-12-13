@@ -1,0 +1,9 @@
+﻿kleros.losses.CRPSLoss
+======================
+
+.. currentmodule:: kleros.losses
+
+.. autoclass:: CRPSLoss
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

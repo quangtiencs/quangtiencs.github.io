@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentNegativeBinomial
+=========================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentNegativeBinomial
+   :members:
+   :inherited-members: Module
+   :show-inheritance:
