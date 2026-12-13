@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -571,10 +571,10 @@ accuracy of 1e-4 out to 30 standard deviations. <code class="docutils literal no
 quantiles and the summaries are those of the marginal, unchanged. A <code class="docutils literal notranslate"><span class="pre">mask</span></code> gives
 the exact density of the observed elements. Samples draw <span class="math notranslate nohighlight">\(z \sim N(0, C)\)</span> from
 the noise parts <code class="docutils literal notranslate"><span class="pre">&quot;factor&quot;</span></code> (shape <code class="docutils literal notranslate"><span class="pre">(R,)</span></code>) and <code class="docutils literal notranslate"><span class="pre">&quot;diag&quot;</span></code> (shape <code class="docutils literal notranslate"><span class="pre">(E,)</span></code>), then
-<span class="math notranslate nohighlight">\(y_i = F_i^{-1}(\Phi(z_i))\)</span>, in closed form or, for the Student’s t and gamma
-marginals, by eight steps of safeguarded Newton on the log tail, so <code class="docutils literal notranslate"><span class="pre">rsample</span></code> is not
-available. <code class="docutils literal notranslate"><span class="pre">torch.distributions</span></code> has no
-equivalent, so <code class="docutils literal notranslate"><span class="pre">to_torch</span></code> raises.</p>
+<span class="math notranslate nohighlight">\(y_i = F_i^{-1}(\Phi(z_i))\)</span>, in closed form or by safeguarded Newton on the
+log tail: eight steps for the gamma marginal, four for the Student’s t where its
+Chebyshev form exists (eight otherwise). <code class="docutils literal notranslate"><span class="pre">rsample</span></code> is not available.
+<code class="docutils literal notranslate"><span class="pre">torch.distributions</span></code> has no equivalent, so <code class="docutils literal notranslate"><span class="pre">to_torch</span></code> raises.</p>
 <p>In the evaluation of the heads, a gamma marginal makes the head stable to raw
 outputs ten times their typical size; at thirty times, normal scores of order 1e13
 and a nearly singular correlation overflow float32 in 3 % of the losses.</p>

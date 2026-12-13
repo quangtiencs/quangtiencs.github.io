@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -690,8 +690,9 @@ e.g. <code class="docutils literal notranslate"><span class="pre">(y</span> <spa
 other values have <code class="docutils literal notranslate"><span class="pre">log_prob</span> <span class="pre">=</span> <span class="pre">-inf</span></code>. Standardisation is scale-only on <code class="docutils literal notranslate"><span class="pre">rate</span></code>:
 <code class="docutils literal notranslate"><span class="pre">estimate_target_stats_</span></code> sets <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> to the mean count and <code class="docutils literal notranslate"><span class="pre">y</span></code> is never transformed,
 as in DeepAR’s mean scaling. <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> uses a centred form that stays accurate in float32
-for counts in the millions. Quantiles are integers, found by integer bisection on the
-ONNX-safe cdf.</p>
+for counts in the millions. Quantiles are integers: a signed root of the divergence, which
+proven bounds put within one count of the quantile, then two steps of integer bisection on
+the ONNX-safe cdf pick it, at any rate (<a class="reference internal" href="quantiles.html#quantiles"><span class="std std-ref">Quantiles</span></a>).</p>
 </section>
 <section id="negative-binomial">
 <span id="heads-negative-binomial"></span><h2>Negative binomial<a class="headerlink" href="#negative-binomial" title="Link to this heading">#</a></h2>
@@ -794,7 +795,8 @@ or to the constructor for every row, and the head checks that <code class="docut
 <p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBetaBinomial.html#kleros.layers.IndependentBetaBinomial" title="kleros.layers.IndependentBetaBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a> adds overdispersion: the success
 probability varies between rows of the same input, with mean <code class="docutils literal notranslate"><span class="pre">proportion</span></code> and precision
 <code class="docutils literal notranslate"><span class="pre">concentration</span></code>, as <a class="reference internal" href="../api/generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a>. Its cdf and quantiles sum the
-mass up to <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code> (1000 by default), and are NaN above it.</p>
+mass up to <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code> (by default the <code class="docutils literal notranslate"><span class="pre">total_count</span></code> of the constructor, or 1000
+without one), and are NaN above it; a larger per-row <code class="docutils literal notranslate"><span class="pre">total_count</span></code> warns.</p>
 <p>Both log masses are written without large cancelling terms: the binomial as a centred
 beta prefactor, the beta-binomial as two Bernoulli divergences. In float32 they stay within
 6e-5 and 2e-5 relative up to ten million trials, where the usual sums of <code class="docutils literal notranslate"><span class="pre">lgamma</span></code> lose up
@@ -1120,9 +1122,9 @@ compute them, every observation beyond about 5 standard deviations gets the scor
 ordinary large value of its neighbours. Each marginal family computes <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">F</span></code> and
 <code class="docutils literal notranslate"><span class="pre">log(1</span> <span class="pre">-</span> <span class="pre">F)</span></code> with relative accuracy in its own tail, so the scores stay within 1e-4
 out to 30 standard deviations. Samples invert the scores with closed forms, and by
-eight Newton steps on the log tail for the Student’s t and gamma marginals, whose
-exported sampling graphs are therefore larger (about 5000 to 7000 ONNX nodes);
-<code class="docutils literal notranslate"><span class="pre">rsample</span></code> is not available.</p>
+Newton steps on the log tail for the gamma marginal (eight) and the Student’s t marginal
+(four on its Chebyshev form, eight without it), whose exported sampling graphs are
+therefore larger; <code class="docutils literal notranslate"><span class="pre">rsample</span></code> is not available.</p>
 <p>A Gaussian copula makes joint extremes rare: however strong the correlation, the chance
 that two elements are both beyond their 0.999 quantile vanishes relative to the chance
 that one is. When extremes come together, as when one shock moves every element,
@@ -1136,11 +1138,13 @@ Gaussian copula, their log densities differing by about <code class="docutils li
 </pre></div>
 </div>
 <p>It takes the same nine marginals. Its scores need the log tail of the Student’s t with
-relative accuracy for every <code class="docutils literal notranslate"><span class="pre">df</span></code>: the incomplete beta series cancels there once <code class="docutils literal notranslate"><span class="pre">df</span></code>
-is large, so from <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">10</span></code> on the tail inside <code class="docutils literal notranslate"><span class="pre">|t|</span> <span class="pre">&lt;</span> <span class="pre">sqrt(df)</span></code> comes from Hill’s
-transform to a normal score (Hill, 1970), accurate to about <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> in float64. Each
-score costs eight Newton steps in training, and each sample eight more per element, so
-its graphs are about as large as those of the Gaussian copula with a gamma marginal.</p>
+relative accuracy for every <code class="docutils literal notranslate"><span class="pre">df</span></code>. It comes from the Chebyshev form of the Student’s t
+cdf fitted once for <code class="docutils literal notranslate"><span class="pre">df</span></code> (float32 up to <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">1000</span></code>, float64 up to about 200), which
+keeps that accuracy below the smallest float. Beyond, the incomplete beta series cancels
+once <code class="docutils literal notranslate"><span class="pre">df</span></code> is large, so from <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">10</span></code> on the tail inside <code class="docutils literal notranslate"><span class="pre">|t|</span> <span class="pre">&lt;</span> <span class="pre">sqrt(df)</span></code> comes
+from Hill’s transform to a normal score (Hill, 1970), accurate to about <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> in
+float64. Each score costs four Newton steps in training on the Chebyshev form (eight
+without it), and each sample as many again per element.</p>
 <p>When the target vector has several distinct solutions for the same input,
 <a class="reference internal" href="../api/generated/kleros.layers.MixtureMultivariateNormalDiag.html#kleros.layers.MixtureMultivariateNormalDiag" title="kleros.layers.MixtureMultivariateNormalDiag"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureMultivariateNormalDiag</span></code></a> is a mixture density network over the
 whole vector: <code class="docutils literal notranslate"><span class="pre">K</span></code> weights shared by the elements, and a diagonal normal per component.
@@ -1206,9 +1210,10 @@ exist for angles. The cdf, quantiles and samples cut the circle opposite the mea
 direction, as <code class="docutils literal notranslate"><span class="pre">scipy.stats.vonmises</span></code> does, so a central interval never wraps; its ends
 can lie beyond <code class="docutils literal notranslate"><span class="pre">pi</span></code> or below <code class="docutils literal notranslate"><span class="pre">-pi</span></code>.</p>
 <p>The cdf follows Hill’s algorithm, ONNX-safe and accurate to <code class="docutils literal notranslate"><span class="pre">3e-6</span></code>: a 52-term series for
-concentrations below 50 and a normal approximation above. Each quantile bisection step
-evaluates the series once, so an exported graph holds <code class="docutils literal notranslate"><span class="pre">52</span> <span class="pre">*</span> <span class="pre">bisection_steps</span></code> sines per
-quantile level; serve <code class="docutils literal notranslate"><span class="pre">mean</span></code> and <code class="docutils literal notranslate"><span class="pre">circular_stddev</span></code> when that is too large.</p>
+concentrations below 50 and a normal approximation above. Above 50 the quantile inverts
+that approximation in closed form; below, six Newton steps on the series reach its
+rounding, about <code class="docutils literal notranslate"><span class="pre">1e-15</span></code> in float64 and <code class="docutils literal notranslate"><span class="pre">2e-7</span></code> in float32. An exported graph serving
+the mean and two quantiles has about 750 nodes.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentVonMises</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
@@ -1305,10 +1310,11 @@ closed-form quantiles.</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">df</span></code> is fixed: <code class="docutils literal notranslate"><span class="pre">mean</span></code> exists for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">stddev</span></code> for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">2</span></code>. The
 quantiles cost more than those of the Student’s t: the level of the active half
-depends on <span class="math notranslate nohighlight">\(\gamma\)</span>, so it cannot be computed once at export. Eight safeguarded
-Newton steps invert the tail of the half-t, about 5600 ONNX nodes and 35 ms for three
-levels on a CPU, against 19 nodes for the Student’s t. The tail keeps its relative
-accuracy for every <code class="docutils literal notranslate"><span class="pre">df</span></code>, so the quantiles do too.</p>
+depends on <span class="math notranslate nohighlight">\(\gamma\)</span>, so it cannot be computed once at export. Four safeguarded
+Newton steps invert the tail of the half-t on its Chebyshev form (eight where <code class="docutils literal notranslate"><span class="pre">df</span></code> has
+none: float64 above about 200), about 1000 ONNX nodes and 3 ms for three levels on a
+CPU, against 19 nodes for the Student’s t. The tail keeps its relative accuracy for
+every <code class="docutils literal notranslate"><span class="pre">df</span></code>, so the quantiles do too.</p>
 </section>
 <section id="wishart-and-inverse-wishart">
 <span id="heads-wishart"></span><h2>Wishart and inverse-Wishart<a class="headerlink" href="#wishart-and-inverse-wishart" title="Link to this heading">#</a></h2>

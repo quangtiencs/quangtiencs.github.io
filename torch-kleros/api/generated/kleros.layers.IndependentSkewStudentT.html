@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -566,11 +566,14 @@ variance is <span class="math notranslate nohighlight">\(\sigma^2 ((M_2 - M_1^2)
 for <span class="math notranslate nohighlight">\(\nu &gt; 2\)</span>), a sum of non-negative terms. Otherwise <code class="docutils literal notranslate"><span class="pre">mean</span></code> and <code class="docutils literal notranslate"><span class="pre">stddev</span></code>
 raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and are not served.</p>
 <p>The cdf is <span class="math notranslate nohighlight">\(2 p_0 \, T_\nu(\gamma z)\)</span> for <span class="math notranslate nohighlight">\(z &lt; 0\)</span> and
-<span class="math notranslate nohighlight">\(1 - 2 (1 - p_0) \, T_\nu(-z / \gamma)\)</span> for <span class="math notranslate nohighlight">\(z \ge 0\)</span>, from the
-ONNX-safe incomplete beta function. Quantiles invert the active half-t tail by eight
-steps of safeguarded Newton in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code> (special tier) with implicit-function
-gradients. Samples draw a standard Student’s t and a uniform side indicator, so
-<code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist. <code class="docutils literal notranslate"><span class="pre">to_torch</span></code> raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
+<span class="math notranslate nohighlight">\(1 - 2 (1 - p_0) \, T_\nu(-z / \gamma)\)</span> for <span class="math notranslate nohighlight">\(z \ge 0\)</span>, ONNX-safe: the
+Student’s t tail comes from a Chebyshev series fitted once for <code class="docutils literal notranslate"><span class="pre">df</span></code> (float32 up to
+<code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">1000</span></code>, float64 up to about 200), the incomplete beta function otherwise.
+Quantiles invert the active half-t tail by safeguarded Newton in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code>, four
+steps on the Chebyshev tail and eight on the incomplete beta function (special
+tier), with implicit-function gradients. Samples draw a standard Student’s t and a
+uniform side indicator, so <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist. <code class="docutils literal notranslate"><span class="pre">to_torch</span></code> raises
+<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r27f8ae2928ee-1" role="doc-biblioentry">

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -555,7 +555,8 @@ Standardisation is scale-only. <code class="docutils literal notranslate"><span 
 the standard deviation <span class="math notranslate nohighlight">\(\sqrt{k}\,\theta\)</span>.</p>
 <p>The cdf is the ONNX-safe regularised incomplete gamma function. Quantiles solve
 <span class="math notranslate nohighlight">\(F(y) = q\)</span> in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code> by six steps of safeguarded Newton from the
-Wilson-Hilferty approximation, inside the bracket from
+Wilson-Hilferty approximation (from the right-tail asymptote above the median when
+<code class="docutils literal notranslate"><span class="pre">concentration</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>), inside the bracket from
 <span class="math notranslate nohighlight">\(\theta (q\,\Gamma(k + 1))^{1/k}\)</span> (from <span class="math notranslate nohighlight">\(P(k, x) \le x^k / \Gamma(k + 1)\)</span>)
 to the Cantelli bound <span class="math notranslate nohighlight">\(\theta (k + \sqrt{k}\sqrt{q / (1 - q)})\)</span>; each step costs
 one evaluation of the cdf. They reach the accuracy of the cdf, so they meet

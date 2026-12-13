@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
 <h1>kleros.layers.IndependentZeroInflatedNegativeBinomial<a class="headerlink" href="#kleros-layers-independentzeroinflatednegativebinomial" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentZeroInflatedNegativeBinomial">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bisection_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_stddev</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_ZeroHead</span></code></p>
 <p>Zero-inflated negative binomial head: extra zeros on overdispersed counts.</p>
 <p>Maps the network output to the probability of a structural zero and the mean count
@@ -515,22 +515,10 @@ or claims.</p>
 <dt><strong>min_positive</strong><span class="classifier">float, default=1e-6</span></dt><dd><p>Floor of the positive distribution parameters (scales relative to
 <code class="docutils literal notranslate"><span class="pre">target_scale</span></code>).</p>
 </dd>
-<dt><strong>bisection_steps</strong><span class="classifier">int, default=None</span></dt><dd><p>Integer bisection iterations of the quantiles and of <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>.
-<code class="docutils literal notranslate"><span class="pre">None</span></code> means 30, or the steps derived from <code class="docutils literal notranslate"><span class="pre">max_stddev</span></code>.</p>
-</dd>
-<dt><strong>max_stddev</strong><span class="classifier">float, default=None</span></dt><dd><p>Largest standard deviation of the count component the head will serve, as for
-<a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a>. The level of the count component is at
-most the level asked for, so the steps follow the largest level. Pass it or
-<code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code>, not both.</p>
-</dd>
 </dl>
 </dd>
 <dt class="field-even">Attributes<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt><strong>bisection_steps</strong><span class="classifier">int or None</span></dt><dd><p>Integer bisection iterations of the quantiles, as given.</p>
-</dd>
-<dt><strong>max_stddev</strong><span class="classifier">float or None</span></dt><dd><p>Largest standard deviation the derived steps cover, as given.</p>
-</dd>
 <dt><a class="reference internal" href="#kleros.layers.IndependentZeroInflatedNegativeBinomial.input_size" title="kleros.layers.IndependentZeroInflatedNegativeBinomial.input_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_size</span></code></a><span class="classifier">int</span></dt><dd><p>Number of raw features the head expects.</p>
 </dd>
 </dl>
@@ -539,8 +527,7 @@ most the level asked for, so the steps follow the largest level. Pass it or
 <dd class="field-odd"><dl class="simple">
 <dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">target_loc</span></code> is passed: the head is scale-only.</p>
 </dd>
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">bisection_steps</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">max_stddev</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>, both are given, or another
-argument is invalid.</p>
+<dt>ValueError</dt><dd><p>If an argument is invalid.</p>
 </dd>
 </dl>
 </dd>
@@ -566,8 +553,9 @@ the raw layout. The zero term is a <code class="docutils literal notranslate"><s
 <code class="docutils literal notranslate"><span class="pre">rate</span></code>, over all targets, as for the base head. The mean is <span class="math notranslate nohighlight">\((1 - \pi) \mu\)</span>
 and the variance the centred <span class="math notranslate nohighlight">\((1 - \pi) \operatorname{Var}[Y_c] + \pi (1 -
 \pi) \mu^2\)</span>. Quantiles are 0 for <span class="math notranslate nohighlight">\(q \le \pi\)</span>, and otherwise the base
-head’s integer quantile at <span class="math notranslate nohighlight">\((q - \pi) / (1 - \pi)\)</span>, one integer bisection;
-they may be off by one where <code class="docutils literal notranslate"><span class="pre">q</span></code> sits on a jump.
+head’s integer quantile at <span class="math notranslate nohighlight">\((q - \pi) / (1 - \pi)\)</span>, from the gamma quantile, a
+signed root and two integer bisection steps (design 0024), with the normal quantile
+of that level taken from both of its tails so that levels near 1 keep their digits.
 <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws the gate and the base directly; <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> is the
 ONNX-safe inverse cdf of <code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> noise. <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist.
 <code class="docutils literal notranslate"><span class="pre">init_bias_</span></code> accepts <code class="docutils literal notranslate"><span class="pre">gate_probs=</span></code> for <code class="docutils literal notranslate"><span class="pre">gate_logits</span></code>. <code class="docutils literal notranslate"><span class="pre">to_torch</span></code> raises

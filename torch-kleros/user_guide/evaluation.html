@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -482,7 +482,7 @@ is limited by the 8000 training samples, the same for every head. Verdicts: <str
 <section id="inference-support">
 <h3>Inference support<a class="headerlink" href="#inference-support" title="Link to this heading">#</a></h3>
 <p>From the code: whether the cdf exists, how quantiles are computed (closed form, safeguarded
-Newton, bisection, or integer bisection for counts) and whether <code class="docutils literal notranslate"><span class="pre">rsample</span></code> exists. Measured on a small model with a
+Newton, bisection, or a signed root for counts) and whether <code class="docutils literal notranslate"><span class="pre">rsample</span></code> exists. Measured on a small model with a
 batch of 1024 rows, serving the head’s default summaries and quantiles: the median latency of
 the eager model, of the ONNX graph in onnxruntime (and its number of nodes), of the <code class="docutils literal notranslate"><span class="pre">.pt2</span></code>
 program and of the AOTInductor package. Every head exports to all three formats; the
@@ -507,8 +507,8 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Dirichlet.html#kleros.layers.Dirichlet" title="kleros.layers.Dirichlet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dirichlet</span></code></a></p></td>
-<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 4e-06 (wide 1e-04); quantiles 5e-05 (wide 5e-05)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.83, at 2000 steps 0.009</p></td>
+<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 6e-07 (wide 1e-04); quantiles 5e-05 (wide 5e-05)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.85, at 2000 steps 0.010</p></td>
 <td><p>Quantiles: Halley; rsample: yes. Eager 32.25 ms; ONNX 68.44 ms (3361 nodes); .pt2 34.28 ms; AOTI 23.41 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a></p></td>
@@ -532,19 +532,19 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: no. Eager 0.05 ms; ONNX 0.04 ms (10 nodes); .pt2 0.08 ms; AOTI 0.27 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.8%. log_prob 2e-06 (wide 5e-06); quantiles 5e-05 (wide 5e-05)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 1.00, at 2000 steps -0.005</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.8%. log_prob 4e-07 (wide 9e-07); quantiles 5e-05 (wide 5e-05)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 1.05, at 2000 steps 0.003</p></td>
 <td><p>Quantiles: Halley; rsample: yes. Eager 12.68 ms; ONNX 28.65 ms (3364 nodes); .pt2 13.43 ms; AOTI 9.63 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBetaBinomial.html#kleros.layers.IndependentBetaBinomial" title="kleros.layers.IndependentBetaBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a></p></td>
-<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 2e-06 (wide 3e-06); quantiles exact 100% (wide 100%)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.43, at 2000 steps 0.014</p></td>
-<td><p>Quantiles: closed form; rsample: no. Eager 80.76 ms; ONNX 68.47 ms (1257 nodes); .pt2 51.71 ms; AOTI 16.28 ms</p></td>
+<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 5e-07 (wide 2e-06); quantiles exact 100% (wide 100%)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.43, at 2000 steps 0.011</p></td>
+<td><p>Quantiles: closed form; rsample: no. Eager 3.12 ms; ONNX 4.75 ms (1257 nodes); .pt2 3.65 ms; AOTI 2.23 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBinomial.html#kleros.layers.IndependentBinomial" title="kleros.layers.IndependentBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBinomial</span></code></a></p></td>
-<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 1e-06 (wide 1e-06); quantiles exact 100% (wide 100%)</p></td>
+<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 3e-07 (wide 6e-07); quantiles exact 100% (wide 100%)</p></td>
 <td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 25. Excess at start 2.75, at 2000 steps 0.014</p></td>
-<td><p>Quantiles: integer bisection; rsample: no. Eager 9.13 ms; ONNX 22.57 ms (3092 nodes); .pt2 10.66 ms; AOTI 11.47 ms</p></td>
+<td><p>Quantiles: signed root; rsample: no. Eager 4.62 ms; ONNX 9.64 ms (2315 nodes); .pt2 5.50 ms; AOTI 3.82 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 9e-08 (wide 1e-07); no quantiles</p></td>
@@ -567,9 +567,9 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: no. Eager 0.28 ms; ONNX 0.14 ms (57 nodes); .pt2 0.16 ms; AOTI 0.18 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.6%. log_prob 1e-06 (wide 2e-06); quantiles 3e-06 (wide 8e-06)</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.6%. log_prob 2e-07 (wide 1e-06); quantiles 3e-06 (wide 8e-06)</p></td>
 <td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.91, at 2000 steps 0.020</p></td>
-<td><p>Quantiles: Newton; rsample: yes. Eager 5.18 ms; ONNX 11.74 ms (2009 nodes); .pt2 5.95 ms; AOTI 3.92 ms</p></td>
+<td><p>Quantiles: Newton; rsample: yes. Eager 5.42 ms; ONNX 12.62 ms (2163 nodes); .pt2 6.31 ms; AOTI 4.56 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGumbel.html#kleros.layers.IndependentGumbel" title="kleros.layers.IndependentGumbel"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGumbel</span></code></a></p></td>
 <td><p><strong>limited: non-finite at raw x10</strong>. Finite gradients at raw x30: 77.4%. log_prob 2e-07 (wide 3e-07); quantiles 2e-07 (wide 5e-05)</p></td>
@@ -582,9 +582,9 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: no. Eager 0.25 ms; ONNX 0.21 ms (58 nodes); .pt2 0.37 ms; AOTI 0.15 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleGamma.html#kleros.layers.IndependentHurdleGamma" title="kleros.layers.IndependentHurdleGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleGamma</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.7%. log_prob 1e-06 (wide 1e-06); quantiles 2e-06 (wide 5e-05)</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.7%. log_prob 2e-07 (wide 1e-06); quantiles 2e-06 (wide 5e-05)</p></td>
 <td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 75. Excess at start 0.68, at 2000 steps 0.014</p></td>
-<td><p>Quantiles: Newton; rsample: no. Eager 5.33 ms; ONNX 12.01 ms (2211 nodes); .pt2 6.11 ms; AOTI 3.89 ms</p></td>
+<td><p>Quantiles: Newton; rsample: no. Eager 5.60 ms; ONNX 12.60 ms (2369 nodes); .pt2 6.38 ms; AOTI 4.13 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 3e-07 (wide 1e-04); quantiles 4e-05 (wide 6e-04)</p></td>
@@ -634,12 +634,12 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 1e-07 (wide 4e-07); quantiles 6e-07 (wide 1e-04)</p></td>
 <td><p><strong>moderate</strong>. Steps to remove 90% of the excess NLL: 975. Excess at start 0.34, at 2000 steps 0.035</p></td>
-<td><p>Quantiles: bisection; rsample: no. Eager 5.78 ms; ONNX 10.47 ms (2251 nodes); .pt2 6.38 ms; AOTI 0.70 ms</p></td>
+<td><p>Quantiles: bisection; rsample: no. Eager 5.00 ms; ONNX 9.95 ms (2251 nodes); .pt2 5.97 ms; AOTI 1.04 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 98.5%. log_prob 2e-06 (wide 4e-06); quantiles exact 100% (wide 100%)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.35, at 2000 steps 0.009</p></td>
-<td><p>Quantiles: integer bisection; rsample: no. Eager 53.50 ms; ONNX 167.56 ms (17751 nodes); .pt2 82.76 ms; AOTI 114.32 ms</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 98.5%. log_prob 3e-07 (wide 1e-06); quantiles exact 100% (wide 100%)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.44, at 2000 steps 0.008</p></td>
+<td><p>Quantiles: signed root; rsample: no. Eager 9.50 ms; ONNX 21.51 ms (4008 nodes); .pt2 11.48 ms; AOTI 7.08 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 2e-07 (wide 3e-07); quantiles 1e-07 (wide 3e-05)</p></td>
@@ -652,9 +652,9 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: no. Eager 0.39 ms; ONNX 0.27 ms (86 nodes); .pt2 0.32 ms; AOTI 0.26 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
-<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 8e-07 (wide 1e-06); quantiles exact 100% (wide 100%)</p></td>
+<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 1e-07 (wide 1e-06); quantiles exact 100% (wide 100%)</p></td>
 <td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 25. Excess at start 0.88, at 2000 steps 0.010</p></td>
-<td><p>Quantiles: integer bisection; rsample: no. Eager 26.79 ms; ONNX 71.42 ms (10496 nodes); .pt2 29.05 ms; AOTI 19.57 ms</p></td>
+<td><p>Quantiles: signed root; rsample: no. Eager 2.23 ms; ONNX 5.50 ms (1156 nodes); .pt2 2.65 ms; AOTI 2.63 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredLogNormal.html#kleros.layers.IndependentRightCensoredLogNormal" title="kleros.layers.IndependentRightCensoredLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredLogNormal</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 3e-07 (wide 1e-05); quantiles 3e-07 (wide 7e-05)</p></td>
@@ -668,8 +668,8 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a></p></td>
 <td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.8%. log_prob 2e-07 (wide 3e-07); quantiles 2e-07 (wide 4e-05)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 250. Excess at start 0.97, at 2000 steps 0.038</p></td>
-<td><p>Quantiles: Newton; rsample: no. Eager 23.17 ms; ONNX 38.79 ms (5594 nodes); .pt2 17.42 ms; AOTI 12.89 ms</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 350. Excess at start 1.07, at 2000 steps 0.040</p></td>
+<td><p>Quantiles: Newton; rsample: no. Eager 1.35 ms; ONNX 2.67 ms (1042 nodes); .pt2 1.67 ms; AOTI 1.18 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 3e-06 (wide 7e-05); quantiles 5e-07 (wide 3e-04)</p></td>
@@ -678,8 +678,8 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 2e-07 (wide 2e-07); quantiles 2e-07 (wide 3e-05)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 425. Excess at start 0.64, at 2000 steps 0.022</p></td>
-<td><p>Quantiles: closed form; rsample: yes. Eager 0.08 ms; ONNX 0.06 ms (19 nodes); .pt2 0.11 ms; AOTI 0.13 ms</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 475. Excess at start 0.63, at 2000 steps 0.020</p></td>
+<td><p>Quantiles: closed form; rsample: yes. Eager 0.08 ms; ONNX 0.06 ms (19 nodes); .pt2 0.11 ms; AOTI 0.11 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 2e-07 (wide 3e-07); quantiles 1e-07 (wide 4e-05)</p></td>
@@ -693,8 +693,8 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 2e-07 (wide 4e-06); quantiles 1e-07 (wide 3e-06)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 75. Excess at start 0.48, at 2000 steps 0.014</p></td>
-<td><p>Quantiles: bisection; rsample: no. Eager 8.18 ms; ONNX 31.90 ms (9868 nodes); .pt2 11.39 ms; AOTI 5.80 ms</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 125. Excess at start 0.42, at 2000 steps 0.011</p></td>
+<td><p>Quantiles: Newton; rsample: no. Eager 1.50 ms; ONNX 2.36 ms (737 nodes); .pt2 1.91 ms; AOTI 1.23 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentWeibull.html#kleros.layers.IndependentWeibull" title="kleros.layers.IndependentWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentWeibull</span></code></a></p></td>
 <td><p><strong>limited: non-finite at raw x10</strong>. Finite gradients at raw x30: 79.2%. log_prob 4e-07 (wide 2e-05); quantiles 3e-07 (wide 5e-05)</p></td>
@@ -702,18 +702,18 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: yes. Eager 0.34 ms; ONNX 0.32 ms (126 nodes); .pt2 0.49 ms; AOTI 0.07 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedNegativeBinomial.html#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="kleros.layers.IndependentZeroInflatedNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.2%. log_prob 3e-06 (wide 3e-06); quantiles exact 100% (wide 100%)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.37, at 2000 steps 0.006</p></td>
-<td><p>Quantiles: integer bisection; rsample: no. Eager 65.51 ms; ONNX 148.12 ms (17783 nodes); .pt2 81.40 ms; AOTI 49.88 ms</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.2%. log_prob 3e-07 (wide 1e-06); quantiles exact 100% (wide 100%)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.36, at 2000 steps 0.009</p></td>
+<td><p>Quantiles: signed root; rsample: no. Eager 9.72 ms; ONNX 22.53 ms (4219 nodes); .pt2 11.10 ms; AOTI 6.69 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedPoisson.html#kleros.layers.IndependentZeroInflatedPoisson" title="kleros.layers.IndependentZeroInflatedPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedPoisson</span></code></a></p></td>
-<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 8e-07 (wide 7e-07); quantiles exact 100% (wide 100%)</p></td>
+<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 1e-07 (wide 3e-07); quantiles exact 100% (wide 100%)</p></td>
 <td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.69, at 2000 steps 0.010</p></td>
-<td><p>Quantiles: integer bisection; rsample: no. Eager 25.49 ms; ONNX 67.25 ms (10529 nodes); .pt2 29.19 ms; AOTI 18.91 ms</p></td>
+<td><p>Quantiles: signed root; rsample: no. Eager 2.38 ms; ONNX 5.38 ms (1357 nodes); .pt2 2.81 ms; AOTI 2.70 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.9%. log_prob 4e-06 (wide 3e-06); quantiles 2e-05 (wide 5e-05)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.94, at 2000 steps 0.011</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.9%. log_prob 3e-07 (wide 1e-06); quantiles 2e-05 (wide 5e-05)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 50. Excess at start 0.59, at 2000 steps 0.016</p></td>
 <td><p>Quantiles: Halley; rsample: no. Eager 12.03 ms; ONNX 26.98 ms (3566 nodes); .pt2 13.54 ms; AOTI 10.11 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.InverseWishart.html#kleros.layers.InverseWishart" title="kleros.layers.InverseWishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">InverseWishart</span></code></a></p></td>
@@ -747,8 +747,8 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: yes. Eager 0.20 ms; ONNX 0.19 ms (33 nodes); .pt2 0.26 ms; AOTI 0.27 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PowerSpherical.html#kleros.layers.PowerSpherical" title="kleros.layers.PowerSpherical"><code class="xref py py-class docutils literal notranslate"><span class="pre">PowerSpherical</span></code></a></p></td>
-<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 2e-06 (wide 3e-06); no quantiles</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 75. Excess at start 0.14, at 2000 steps 0.006</p></td>
+<td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 3e-07 (wide 5e-07); no quantiles</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 75. Excess at start 0.19, at 2000 steps 0.006</p></td>
 <td><p>Quantiles: none; rsample: yes. Eager 0.08 ms; ONNX 0.05 ms (24 nodes); .pt2 0.11 ms; AOTI 0.17 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical" title="kleros.layers.SparseGPClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPClassificationCategorical</span></code></a></p></td>
@@ -762,9 +762,9 @@ latencies are those of CPU inference, on the machine recorded in the JSON file.<
 <td><p>Quantiles: closed form; rsample: yes. Eager 0.50 ms; ONNX 0.21 ms (49 nodes); .pt2 0.51 ms; AOTI 0.74 ms</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.StudentTCopulaLowRank.html#kleros.layers.StudentTCopulaLowRank" title="kleros.layers.StudentTCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentTCopulaLowRank</span></code></a></p></td>
-<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.3%. log_prob 1e-05 (wide 1e-03); quantiles 5e-06 (wide 4e-05)</p></td>
-<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 100. Excess at start 1.86, at 2000 steps 0.032</p></td>
-<td><p>Quantiles: closed form; rsample: no. Eager 11.48 ms; ONNX 25.03 ms (1493 nodes); .pt2 12.15 ms; AOTI 7.91 ms</p></td>
+<td><p><strong>stable to raw x10</strong>. Finite gradients at raw x30: 99.3%. log_prob 1e-05 (wide 9e-04); quantiles 5e-06 (wide 4e-05)</p></td>
+<td><p><strong>fast</strong>. Steps to remove 90% of the excess NLL: 125. Excess at start 2.08, at 2000 steps 0.032</p></td>
+<td><p>Quantiles: closed form; rsample: no. Eager 20.03 ms; ONNX 28.14 ms (2009 nodes); .pt2 14.27 ms; AOTI 8.78 ms</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical" title="kleros.layers.VariationalDiscriminativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalDiscriminativeClassificationCategorical</span></code></a></p></td>
 <td><p><strong>stable</strong>. Finite gradients at raw x30: 100.0%. log_prob 8e-08 (wide 1e-07); no quantiles</p></td>
@@ -840,17 +840,16 @@ normal, whose quantiles work in log space so that a vanishing interval mass cann
 underflow, takes about 3 ms eager and 9 ms in onnxruntime. Heads whose quantiles are
 found by root finding evaluate the cdf at every step. Newton’s and Halley’s methods
 need few steps: the gamma and hurdle gamma heads take about 5 ms, the beta head 12 ms
-and the Dirichlet head 32 ms. Bisection needs more: the mixtures take 3 to 6 ms (the
-Student-t mixture bisects on a Chebyshev series of its cdf, design 0021), the von
-Mises and binomial heads 8 to 9 ms (the binomial bisects in as many steps as the
-<code class="docutils literal notranslate"><span class="pre">total_count</span></code> of its constructor needs), the Poisson heads 26 ms and the negative
-binomial heads 54 to 66 ms, with ONNX graphs of up to 18 000 nodes. For them
-onnxruntime is 1.7 to 3.9 times slower than eager PyTorch. AOTInductor is 2.9 to 8
-times faster than eager for the mixtures and 1.2 to 1.5 times for the gamma, beta,
-Dirichlet, Poisson and zero-inflated heads, but slower for the binomial and negative
-binomial heads. These numbers use the default 30 steps of the count heads; with
-<code class="docutils literal notranslate"><span class="pre">max_stddev=100</span></code> their graphs are 2.1 to 3.3 times smaller and onnxruntime serves
-them 2 to 3.7 times faster (design 0021). Serve fewer levels, or <code class="docutils literal notranslate"><span class="pre">mean</span></code> and
+and the Dirichlet head 32 ms. Bisection needs more steps but a cheaper cdf: the
+mixtures take 3 to 6 ms (the Student-t mixture bisects on a Chebyshev series of its
+cdf, design 0021). The count heads need no bisection beyond two steps: Newton on a
+signed root puts their quantile within one count (design 0024). The Poisson and
+binomial heads serve in 2 to 5 ms eager and 5 to 10 ms in onnxruntime, with 1 200 to
+2 300 nodes; the negative binomial heads, which first solve for a gamma quantile, in
+10 ms eager and 22 ms in onnxruntime, with about 4 000 nodes. onnxruntime is 1.6 to
+3.1 times slower than eager PyTorch for these heads. AOTInductor is 2.9 to 4.8 times
+faster than eager for the mixtures (not for the average of an ensemble) and up to 1.5
+times for the other heads that find a root. Serve fewer levels, or <code class="docutils literal notranslate"><span class="pre">mean</span></code> and
 <code class="docutils literal notranslate"><span class="pre">stddev</span></code> only, when latency matters.</p></li>
 <li><p>A negative excess NLL at the end (beta) is sampling noise of the 4000 test targets, about
 0.02 nats.</p></li>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
 <h1>kleros.layers.IndependentNegativeBinomial<a class="headerlink" href="#kleros-layers-independentnegativebinomial" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentNegativeBinomial">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentNegativeBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bisection_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_stddev</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentNegativeBinomial" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentNegativeBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentNegativeBinomial" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
 <p>Negative binomial distribution head for overdispersed counts.</p>
 <p>Maps the network output to the mean count and the concentration of an independent
@@ -516,26 +516,10 @@ count.</p>
 </dd>
 <dt><strong>min_positive</strong><span class="classifier">float, default=1e-6</span></dt><dd><p>Floor of <code class="docutils literal notranslate"><span class="pre">rate</span></code> (relative to <code class="docutils literal notranslate"><span class="pre">target_scale</span></code>) and of <code class="docutils literal notranslate"><span class="pre">concentration</span></code>.</p>
 </dd>
-<dt><strong>bisection_steps</strong><span class="classifier">int, default=None</span></dt><dd><p>Integer bisection iterations of the quantiles and of <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>. The
-quantiles at levels in <code class="docutils literal notranslate"><span class="pre">[1e-3,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">1e-3]</span></code> are exact with
-<code class="docutils literal notranslate"><span class="pre">ceil(log2(32</span> <span class="pre">*</span> <span class="pre">stddev</span> <span class="pre">+</span> <span class="pre">2))</span></code> steps. <code class="docutils literal notranslate"><span class="pre">None</span></code> means 30, which covers a standard
-deviation up to about 3e7, or the steps derived from <code class="docutils literal notranslate"><span class="pre">max_stddev</span></code>.</p>
-</dd>
-<dt><strong>max_stddev</strong><span class="classifier">float, default=None</span></dt><dd><p>Largest standard deviation of the counts the head will serve. When given, every
-call bisects in just enough steps for its levels at that standard deviation, for
-example 7 instead of 30 for the levels 0.05 to 0.95 at <code class="docutils literal notranslate"><span class="pre">max_stddev=10</span></code>;
-samples use the widest levels of the noise’s dtype (16 steps in float32). Params
-with a larger standard deviation warn in losses and on export. Pass it or
-<code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code>, not both.</p>
-</dd>
 </dl>
 </dd>
 <dt class="field-even">Attributes<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt><strong>bisection_steps</strong><span class="classifier">int or None</span></dt><dd><p>Integer bisection iterations of the quantiles, as given.</p>
-</dd>
-<dt><strong>max_stddev</strong><span class="classifier">float or None</span></dt><dd><p>Largest standard deviation the derived steps cover, as given.</p>
-</dd>
 <dt><a class="reference internal" href="#kleros.layers.IndependentNegativeBinomial.input_size" title="kleros.layers.IndependentNegativeBinomial.input_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_size</span></code></a><span class="classifier">int</span></dt><dd><p>Number of raw features the head expects.</p>
 </dd>
 </dl>
@@ -544,8 +528,7 @@ with a larger standard deviation warn in losses and on export. Pass it or
 <dd class="field-odd"><dl class="simple">
 <dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">target_loc</span></code> is passed: the head is scale-only.</p>
 </dd>
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">bisection_steps</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">max_stddev</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>, both are given, or another
-argument is invalid.</p>
+<dt>ValueError</dt><dd><p>If an argument is invalid.</p>
 </dd>
 </dl>
 </dd>
@@ -572,10 +555,27 @@ Standardisation is scale-only on <code class="docutils literal notranslate"><spa
 centred beta prefactor, so no <code class="docutils literal notranslate"><span class="pre">lgamma</span></code> differences cancel for large counts.</p>
 <p>The cdf is <span class="math notranslate nohighlight">\(I_p(r, \lfloor y \rfloor + 1)\)</span> with the ONNX-safe incomplete beta
 function, given <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(1 - p = \mu / (r + \mu)\)</span> separately. Quantiles
-are integers from integer bisection between Cantelli brackets; when <code class="docutils literal notranslate"><span class="pre">q</span></code> lies within
-1e-4 of a jump of <code class="docutils literal notranslate"><span class="pre">F</span></code> they may be off by one. <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws a gamma rate and then
+are integers, <span class="math notranslate nohighlight">\(\min\{k : F(k) \ge q\}\)</span>. With <span class="math notranslate nohighlight">\(x_q\)</span> the quantile of the
+gamma distribution with shape <span class="math notranslate nohighlight">\(r\)</span> and mean <span class="math notranslate nohighlight">\(\mu\)</span>, and <span class="math notranslate nohighlight">\(m\)</span> the root of
+<span class="math notranslate nohighlight">\(G(m) = G_\Gamma(x_q)\)</span>, where <span class="math notranslate nohighlight">\(G\)</span> and <span class="math notranslate nohighlight">\(G_\Gamma\)</span> are the signed
+roots of twice the divergences of the two families from their member with mean
+<span class="math notranslate nohighlight">\(\mu\)</span>, <span class="math notranslate nohighlight">\(P(Y &lt; m) \le q \le P(Y \le m)\)</span> <a class="reference internal" href="#r69bfe9a68f3d-1" id="id1">[1]</a>: the quantile is
+<span class="math notranslate nohighlight">\(\lceil m \rceil - 1\)</span> or <span class="math notranslate nohighlight">\(\lceil m \rceil\)</span>. Six Newton steps give
+<span class="math notranslate nohighlight">\(x_q\)</span>, four give <span class="math notranslate nohighlight">\(m\)</span>, and two steps of integer bisection with the cdf pick
+the quantile, at any mean and concentration (design 0024). Where <code class="docutils literal notranslate"><span class="pre">q</span></code> lies within the
+accuracy of the cdf of a jump of <span class="math notranslate nohighlight">\(F\)</span>, the neighbouring count can come out; for
+heavy tails (<code class="docutils literal notranslate"><span class="pre">concentration</span></code> below 0.1) in float32 that can be far, while the level
+stays within the special tier. <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws a gamma rate and then
 a Poisson count; <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> is the ONNX-safe inverse cdf of <code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> noise.
 <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r69bfe9a68f3d-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Harremoës, P. (2016). Bounds on tail probabilities for negative binomial
+distributions. <em>Kybernetika</em> 52(6), 943–966. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1601.05179">arXiv:1601.05179</a></p>
+</div>
+</div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
@@ -770,7 +770,7 @@ target (<a class="reference internal" href="kleros.layers.IndependentStudentT.ht
 \[\mathrm{CRPS}(F, y) = \int_{-\infty}^{\infty}
     \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx
     = \mathbb{E}|X - y| - \tfrac{1}{2} \mathbb{E}|X - X'|\]</div>
-<p>with <span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span> <a class="reference internal" href="#r077d4aaa5622-1" id="id1">[1]</a>. The second form gives
+<p>with <span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span> <a class="reference internal" href="#r077d4aaa5622-1" id="id3">[1]</a>. The second form gives
 the Monte Carlo estimate that the error message of a head without a closed form
 names. The score is finite whenever <span class="math notranslate nohighlight">\(\mathbb{E}|X|\)</span> is, and for some
 distributions without a mean (the Cauchy); its derivative in <span class="math notranslate nohighlight">\(y\)</span> is
@@ -783,7 +783,7 @@ the score at the bound plus its distance to the bound.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r077d4aaa5622-1" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">1</a><span class="fn-bracket">]</span></span>
 <p>T. Gneiting and A. E. Raftery, “Strictly proper scoring rules, prediction,
 and estimation”, Journal of the American Statistical Association 102(477),
 359-378, 2007. <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>

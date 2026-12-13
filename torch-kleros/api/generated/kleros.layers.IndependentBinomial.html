@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
 <h1>kleros.layers.IndependentBinomial<a class="headerlink" href="#kleros-layers-independentbinomial" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentBinomial">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bisection_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBinomial" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBinomial" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
 <p>Binomial distribution head: successes out of a known number of trials.</p>
 <p>Maps the network output to the success probability of a binomial distribution for every
@@ -512,14 +512,6 @@ taken, the days observed. The number of trials can differ from row to row.</p>
 <dt><strong>total_count</strong><span class="classifier">float or Tensor of shape event_shape, default=None</span></dt><dd><p>Number of trials of every row. <code class="docutils literal notranslate"><span class="pre">None</span></code> means that every call passes it per row,
 <code class="docutils literal notranslate"><span class="pre">head(raw,</span> <span class="pre">total_count=...)</span></code>.</p>
 </dd>
-<dt><strong>bisection_steps</strong><span class="classifier">int, default=None</span></dt><dd><p>Halvings of the integer bisection of the quantiles; covers counts up to
-<code class="docutils literal notranslate"><span class="pre">2**bisection_steps</span> <span class="pre">-</span> <span class="pre">1</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> means just enough for the <code class="docutils literal notranslate"><span class="pre">total_count</span></code> of
-the constructor, <span class="math notranslate nohighlight">\(\lceil \log_2(n + 1) \rceil\)</span> (5 for <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code>), or 30
-without one; <code class="docutils literal notranslate"><span class="pre">load_state_dict</span></code> derives them again from the loaded
-<code class="docutils literal notranslate"><span class="pre">total_count</span></code>. A per-row <code class="docutils literal notranslate"><span class="pre">total_count</span></code> above it gets wrong quantiles and
-samples, and warns in the losses and on export. Each step adds a cdf evaluation
-to an exported graph.</p>
-</dd>
 </dl>
 </dd>
 <dt class="field-even">Attributes<span class="colon">:</span></dt>
@@ -532,7 +524,7 @@ to an exported graph.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">total_count</span></code> is not whole numbers &gt;= 0, or <code class="docutils literal notranslate"><span class="pre">bisection_steps</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>.</p>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">total_count</span></code> is not whole numbers &gt;= 0.</p>
 </dd>
 </dl>
 </dd>
@@ -560,11 +552,26 @@ form <span class="math notranslate nohighlight">\(\log\frac{x^a y^b}{B(a, b)} - 
 up to <span class="math notranslate nohighlight">\(n = 10^7\)</span>; the sum of <code class="docutils literal notranslate"><span class="pre">lgamma</span></code> terms loses 2.7 nats there (design 0003,
 P2). Targets that are not whole numbers in <span class="math notranslate nohighlight">\([0, n]\)</span> have <code class="docutils literal notranslate"><span class="pre">log_prob</span> <span class="pre">=</span> <span class="pre">-inf</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">NLLLoss(validate=True)</span></code> reports them. The cdf is the regularised incomplete beta
-function <span class="math notranslate nohighlight">\(I_{1 - p}(n - k, k + 1)\)</span> (special tier); quantiles bisect it between
-Cantelli brackets and may be off by one where a level sits within 1e-4 of a jump. The
+function <span class="math notranslate nohighlight">\(I_{1 - p}(n - k, k + 1)\)</span> (special tier). Quantiles are
+<span class="math notranslate nohighlight">\(\lceil x \rceil - 1\)</span> or <span class="math notranslate nohighlight">\(\lceil x \rceil\)</span> for the root <span class="math notranslate nohighlight">\(x\)</span> of
+<span class="math notranslate nohighlight">\(G(x) = \Phi^{-1}(q)\)</span>, with
+<span class="math notranslate nohighlight">\(G(x) = \operatorname{sgn}(x - np) \sqrt{2 n \operatorname{KL}(x / n \,\|\, p)}\)</span>,
+since <span class="math notranslate nohighlight">\(F(k - 1) \le \Phi(G(k)) \le F(k)\)</span> for every integer <span class="math notranslate nohighlight">\(k\)</span> <a class="reference internal" href="#rf922926fcfb4-1" id="id1">[1]</a>: six
+safeguarded Newton steps find <span class="math notranslate nohighlight">\(x\)</span> and two steps of integer bisection with the
+cdf pick the quantile, for any number of trials (design 0024). Where a level lies
+within the accuracy of the cdf of a jump, the neighbouring count can come out. The
 mean is <span class="math notranslate nohighlight">\(np\)</span> and the standard deviation <span class="math notranslate nohighlight">\(\sqrt{np(1 - p)}\)</span>. Labels are not
 standardised. <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist. <code class="docutils literal notranslate"><span class="pre">init_bias_(proj,</span> <span class="pre">probs=...)</span></code> sets the
 starting success probability.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="rf922926fcfb4-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Zubkov, A. M. and Serov, A. A. (2013). A complete proof of universal
+inequalities for the distribution function of the binomial law. <em>Theory of
+Probability and Its Applications</em> 57(3). <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1207.3838">arXiv:1207.3838</a></p>
+</div>
+</div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
@@ -763,7 +770,7 @@ target (<a class="reference internal" href="kleros.layers.IndependentStudentT.ht
 \[\mathrm{CRPS}(F, y) = \int_{-\infty}^{\infty}
     \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx
     = \mathbb{E}|X - y| - \tfrac{1}{2} \mathbb{E}|X - X'|\]</div>
-<p>with <span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span> <a class="reference internal" href="#rf9576c9e21b7-1" id="id1">[1]</a>. The second form gives
+<p>with <span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span> <a class="reference internal" href="#rf9576c9e21b7-1" id="id3">[1]</a>. The second form gives
 the Monte Carlo estimate that the error message of a head without a closed form
 names. The score is finite whenever <span class="math notranslate nohighlight">\(\mathbb{E}|X|\)</span> is, and for some
 distributions without a mean (the Cauchy); its derivative in <span class="math notranslate nohighlight">\(y\)</span> is
@@ -776,7 +783,7 @@ the score at the bound plus its distance to the bound.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="rf9576c9e21b7-1" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">1</a><span class="fn-bracket">]</span></span>
 <p>T. Gneiting and A. E. Raftery, “Strictly proper scoring rules, prediction,
 and estimation”, Journal of the American Statistical Association 102(477),
 359-378, 2007. <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>

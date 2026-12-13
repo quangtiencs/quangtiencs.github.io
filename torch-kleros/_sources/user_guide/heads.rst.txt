@@ -288,8 +288,9 @@ Poisson
 other values have ``log_prob = -inf``. Standardisation is scale-only on ``rate``:
 ``estimate_target_stats_`` sets ``target_scale`` to the mean count and ``y`` is never transformed,
 as in DeepAR's mean scaling. ``log_prob`` uses a centred form that stays accurate in float32
-for counts in the millions. Quantiles are integers, found by integer bisection on the
-ONNX-safe cdf.
+for counts in the millions. Quantiles are integers: a signed root of the divergence, which
+proven bounds put within one count of the quantile, then two steps of integer bisection on
+the ONNX-safe cdf pick it, at any rate (:ref:`quantiles`).
 
 
 .. _heads-negative-binomial:
@@ -414,7 +415,8 @@ or to the constructor for every row, and the head checks that ``y <= total_count
 :class:`~kleros.layers.IndependentBetaBinomial` adds overdispersion: the success
 probability varies between rows of the same input, with mean ``proportion`` and precision
 ``concentration``, as :class:`~kleros.layers.IndependentBeta`. Its cdf and quantiles sum the
-mass up to ``max_total_count`` (1000 by default), and are NaN above it.
+mass up to ``max_total_count`` (by default the ``total_count`` of the constructor, or 1000
+without one), and are NaN above it; a larger per-row ``total_count`` warns.
 
 Both log masses are written without large cancelling terms: the binomial as a centred
 beta prefactor, the beta-binomial as two Bernoulli divergences. In float32 they stay within
@@ -796,9 +798,9 @@ compute them, every observation beyond about 5 standard deviations gets the scor
 ordinary large value of its neighbours. Each marginal family computes ``log F`` and
 ``log(1 - F)`` with relative accuracy in its own tail, so the scores stay within 1e-4
 out to 30 standard deviations. Samples invert the scores with closed forms, and by
-eight Newton steps on the log tail for the Student's t and gamma marginals, whose
-exported sampling graphs are therefore larger (about 5000 to 7000 ONNX nodes);
-``rsample`` is not available.
+Newton steps on the log tail for the gamma marginal (eight) and the Student's t marginal
+(four on its Chebyshev form, eight without it), whose exported sampling graphs are
+therefore larger; ``rsample`` is not available.
 
 A Gaussian copula makes joint extremes rare: however strong the correlation, the chance
 that two elements are both beyond their 0.999 quantile vanishes relative to the chance
@@ -815,11 +817,13 @@ Gaussian copula, their log densities differing by about ``1 / df``.
     head = kleros.layers.StudentTCopulaLowRank(marginal=marginal, df=5.0, rank=3)
 
 It takes the same nine marginals. Its scores need the log tail of the Student's t with
-relative accuracy for every ``df``: the incomplete beta series cancels there once ``df``
-is large, so from ``df = 10`` on the tail inside ``|t| < sqrt(df)`` comes from Hill's
-transform to a normal score (Hill, 1970), accurate to about ``1e-8`` in float64. Each
-score costs eight Newton steps in training, and each sample eight more per element, so
-its graphs are about as large as those of the Gaussian copula with a gamma marginal.
+relative accuracy for every ``df``. It comes from the Chebyshev form of the Student's t
+cdf fitted once for ``df`` (float32 up to ``df = 1000``, float64 up to about 200), which
+keeps that accuracy below the smallest float. Beyond, the incomplete beta series cancels
+once ``df`` is large, so from ``df = 10`` on the tail inside ``|t| < sqrt(df)`` comes
+from Hill's transform to a normal score (Hill, 1970), accurate to about ``1e-8`` in
+float64. Each score costs four Newton steps in training on the Chebyshev form (eight
+without it), and each sample as many again per element.
 
 When the target vector has several distinct solutions for the same input,
 :class:`~kleros.layers.MixtureMultivariateNormalDiag` is a mixture density network over the
@@ -897,9 +901,10 @@ direction, as ``scipy.stats.vonmises`` does, so a central interval never wraps; 
 can lie beyond ``pi`` or below ``-pi``.
 
 The cdf follows Hill's algorithm, ONNX-safe and accurate to ``3e-6``: a 52-term series for
-concentrations below 50 and a normal approximation above. Each quantile bisection step
-evaluates the series once, so an exported graph holds ``52 * bisection_steps`` sines per
-quantile level; serve ``mean`` and ``circular_stddev`` when that is too large.
+concentrations below 50 and a normal approximation above. Above 50 the quantile inverts
+that approximation in closed form; below, six Newton steps on the series reach its
+rounding, about ``1e-15`` in float64 and ``2e-7`` in float32. An exported graph serving
+the mean and two quantiles has about 750 nodes.
 
 .. code-block:: python
 
@@ -1011,10 +1016,11 @@ closed-form quantiles.
 
 ``df`` is fixed: ``mean`` exists for ``df > 1`` and ``stddev`` for ``df > 2``. The
 quantiles cost more than those of the Student's t: the level of the active half
-depends on :math:`\gamma`, so it cannot be computed once at export. Eight safeguarded
-Newton steps invert the tail of the half-t, about 5600 ONNX nodes and 35 ms for three
-levels on a CPU, against 19 nodes for the Student's t. The tail keeps its relative
-accuracy for every ``df``, so the quantiles do too.
+depends on :math:`\gamma`, so it cannot be computed once at export. Four safeguarded
+Newton steps invert the tail of the half-t on its Chebyshev form (eight where ``df`` has
+none: float64 above about 200), about 1000 ONNX nodes and 3 ms for three levels on a
+CPU, against 19 nodes for the Student's t. The tail keeps its relative accuracy for
+every ``df``, so the quantiles do too.
 
 .. _heads-wishart:
 

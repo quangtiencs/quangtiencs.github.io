@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -417,20 +417,23 @@ the midpoint otherwise, so it never leaves the bracket and converges quadratical
 (Newton) or cubically (Halley) near the root. Halley’s step also needs the second
 derivative of the cdf, which for the beta distribution follows from its density in
 closed form, so a step costs one cdf evaluation either way. The steps start from
-Wilson-Hilferty (gamma) or the start of Numerical Recipes’ <code class="docutils literal notranslate"><span class="pre">invbetai</span></code> (beta), and
-their number is fixed, 6 and 7, enough to reach the accuracy of the cdf. Each step
-adds one cdf evaluation to an exported graph.</p>
+Wilson-Hilferty (gamma; far in the right tail, from the root of the asymptote
+<span class="math notranslate nohighlight">\(Q(k, x) \approx x^{k-1} e^{-x} (1 + (k - 1)/x) / \Gamma(k)\)</span>, which
+Wilson-Hilferty misses by units of <span class="math notranslate nohighlight">\(x\)</span>) or the start of Numerical Recipes’ <code class="docutils literal notranslate"><span class="pre">invbetai</span></code>
+(beta), and their number is fixed, 6 and 7, enough to reach the accuracy of the cdf.
+Each step adds one cdf evaluation to an exported graph.</p>
 </dd>
-<dt>Bisection</dt><dd><p>For mixtures and the von Mises head, whose cdf may be multimodal in density: bisect
+<dt>Bisection</dt><dd><p>For mixtures, whose cdf may be multimodal in density: bisect
 the ONNX-safe cdf between an exact bracket for <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code> iterations
 (default 30). Each step halves the bracket and adds one cdf evaluation to an exported
 graph, so the graph grows linearly with <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code>.</p>
 </dd>
 </dl>
-<p>Count heads bisect on the integers for <span class="math notranslate nohighlight">\(\min\{k : F(k) \ge q\}\)</span>, except
-the discrete Laplace head, whose quantile is closed form, and the beta-binomial head,
-which counts a table of its cdf. The copulas return the quantiles of their marginal
-head. Labels, directions and SPD matrices have no order, so their <code class="docutils literal notranslate"><span class="pre">quantiles</span></code> raises
+<p>Count heads return <span class="math notranslate nohighlight">\(\min\{k : F(k) \ge q\}\)</span>. The Poisson, binomial and negative
+binomial heads find it from a signed root (below), the discrete Laplace head in closed
+form, and the beta-binomial head by counting a table of its cdf. The copulas return the
+quantiles of their marginal head. Labels, directions and SPD matrices have no order, so
+their <code class="docutils literal notranslate"><span class="pre">quantiles</span></code> raises
 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>. The table lists the strategy of every head.</p>
 <p>Both root finders unroll their steps, so exported graphs have a fixed size. Gradients
 do not pass through the loop, whose comparisons have no derivative. They follow the
@@ -515,12 +518,12 @@ do not contain it.</p>
 <td><p>in <code class="docutils literal notranslate"><span class="pre">logit</span> <span class="pre">y</span></code> down to the smallest subnormal; special tier</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
-<td><p>integer bisection</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code> between Cantelli brackets</p></td>
+<td><p>signed root</p></td>
+<td><p>Newton on <code class="docutils literal notranslate"><span class="pre">G(x)</span> <span class="pre">=</span> <span class="pre">ndtri(q)</span></code>, then two integer bisection steps</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
-<td><p>integer bisection</p></td>
-<td><p>on <code class="docutils literal notranslate"><span class="pre">betainc(r,</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">p,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">p)</span></code>, Cantelli brackets</p></td>
+<td><p>signed root</p></td>
+<td><p>from the gamma quantile, Newton on <code class="docutils literal notranslate"><span class="pre">G(m)</span> <span class="pre">=</span> <span class="pre">G_gamma(x_q)</span></code>, then two integer bisection steps</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
 <td><p>none</p></td>
@@ -559,12 +562,12 @@ do not contain it.</p>
 <td><p>0 below <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>, else the gamma quantile; special tier</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedPoisson.html#kleros.layers.IndependentZeroInflatedPoisson" title="kleros.layers.IndependentZeroInflatedPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedPoisson</span></code></a></p></td>
-<td><p>integer bisection</p></td>
-<td><p>on <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">F_c(k)</span></code></p></td>
+<td><p>signed root</p></td>
+<td><p>0 below <code class="docutils literal notranslate"><span class="pre">pi</span></code>, else the Poisson quantile at <code class="docutils literal notranslate"><span class="pre">(q</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedNegativeBinomial.html#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="kleros.layers.IndependentZeroInflatedNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></code></a></p></td>
-<td><p>integer bisection</p></td>
-<td><p>on <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">F_c(k)</span></code></p></td>
+<td><p>signed root</p></td>
+<td><p>0 below <code class="docutils literal notranslate"><span class="pre">pi</span></code>, else the negative binomial quantile at <code class="docutils literal notranslate"><span class="pre">(q</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalTriL.html#kleros.layers.MultivariateNormalTriL" title="kleros.layers.MultivariateNormalTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalTriL</span></code></a></p></td>
 <td><p>closed form</p></td>
@@ -587,8 +590,8 @@ do not contain it.</p>
 <td><p>marginal <code class="docutils literal notranslate"><span class="pre">Beta(a_i,</span> <span class="pre">a_0</span> <span class="pre">-</span> <span class="pre">a_i)</span></code>; special tier</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
-<td><p>bisection</p></td>
-<td><p>centred on the mean direction, in <code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">-</span> <span class="pre">pi,</span> <span class="pre">m</span> <span class="pre">+</span> <span class="pre">pi]</span></code>; erf tier</p></td>
+<td><p>Newton</p></td>
+<td><p>centred on the mean direction, in <code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">-</span> <span class="pre">pi,</span> <span class="pre">m</span> <span class="pre">+</span> <span class="pre">pi]</span></code>; closed form above a concentration of 50; erf tier</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
@@ -611,8 +614,8 @@ do not contain it.</p>
 <td><p>counts the cutpoints with <code class="docutils literal notranslate"><span class="pre">c_k</span> <span class="pre">-</span> <span class="pre">eta</span> <span class="pre">&lt;</span> <span class="pre">logit(q)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBinomial.html#kleros.layers.IndependentBinomial" title="kleros.layers.IndependentBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBinomial</span></code></a></p></td>
-<td><p>integer bisection</p></td>
-<td><p>on <code class="docutils literal notranslate"><span class="pre">betainc</span></code>, Cantelli brackets</p></td>
+<td><p>signed root</p></td>
+<td><p>Newton on <code class="docutils literal notranslate"><span class="pre">G(x)</span> <span class="pre">=</span> <span class="pre">ndtri(q)</span></code> below the mean (mirrored), then two integer bisection steps</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBetaBinomial.html#kleros.layers.IndependentBetaBinomial" title="kleros.layers.IndependentBetaBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a></p></td>
 <td><p>enumeration</p></td>
@@ -656,7 +659,7 @@ do not contain it.</p>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a></p></td>
 <td><p>Newton</p></td>
-<td><p>eight steps in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code> on the active half-t tail; special tier</p></td>
+<td><p>four steps in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code> on the active half-t tail (eight without its Chebyshev form); special tier</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredWeibull.html#kleros.layers.IndependentRightCensoredWeibull" title="kleros.layers.IndependentRightCensoredWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredWeibull</span></code></a></p></td>
 <td><p>closed form</p></td>
@@ -713,8 +716,8 @@ float64:</p>
 </tbody>
 </table>
 </div>
-<p>Count heads return integers, <code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code>; they may be off by one when <code class="docutils literal notranslate"><span class="pre">q</span></code>
-sits on a jump of the cdf. When a scale is near <code class="docutils literal notranslate"><span class="pre">min_positive</span></code>, only the error in
+<p>Count heads return integers, <code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code>; where <code class="docutils literal notranslate"><span class="pre">q</span></code> lies within the accuracy
+of the cdf of a jump, the neighbouring count can come out. When a scale is near <code class="docutils literal notranslate"><span class="pre">min_positive</span></code>, only the error in
 <code class="docutils literal notranslate"><span class="pre">y</span></code> of a bisection is bounded, by the bracket width times <code class="docutils literal notranslate"><span class="pre">2**-bisection_steps</span></code>.
 Where the exact quantile is not representable in the dtype (a beta quantile within
 <code class="docutils literal notranslate"><span class="pre">6e-8</span></code> of 1 in float32, say), the result is the nearest representable value. Levels
@@ -727,21 +730,29 @@ tail.</p>
 terms per element exist at a time: the graphs of the gamma, beta and count heads are
 large, but their memory stays moderate. Their <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws directly and is faster than
 <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>.</p>
-<p>The count heads bisect between Cantelli brackets about <span class="math notranslate nohighlight">\(32\sigma\)</span> apart for levels in
-<span class="math notranslate nohighlight">\([10^{-3}, 1 - 10^{-3}]\)</span>, so their quantiles are exact with
-<span class="math notranslate nohighlight">\(\lceil \log_2(32\sigma + 2) \rceil\)</span> steps, <span class="math notranslate nohighlight">\(\sigma\)</span> the largest standard
-deviation served: 8 steps at <span class="math notranslate nohighlight">\(\sigma = 5\)</span>, 15 at <span class="math notranslate nohighlight">\(10^3\)</span>, 24 at
-<span class="math notranslate nohighlight">\(3 \cdot 10^5\)</span> (a negative binomial with mean <span class="math notranslate nohighlight">\(10^5\)</span> and <code class="docutils literal notranslate"><span class="pre">concentration</span></code>
-0.1). The default of 30 covers <span class="math notranslate nohighlight">\(\sigma\)</span> up to about <span class="math notranslate nohighlight">\(3 \cdot 10^7\)</span>. When the
-counts of a model are known to be smaller, a lower <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code> shrinks the graph
-and the latency in proportion, with the same results. <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> reaches levels
-within <code class="docutils literal notranslate"><span class="pre">eps</span></code> of 1, whose bracket is about <span class="math notranslate nohighlight">\(3000\sigma\)</span> wide: keep about seven
-more steps for it. The Poisson, negative binomial and zero-inflated count heads do this
-for you with <code class="docutils literal notranslate"><span class="pre">max_stddev</span></code>: given the largest standard deviation served, each call
-bisects in just enough steps for its own levels, and <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> for the widest
-levels of its dtype (at <code class="docutils literal notranslate"><span class="pre">max_stddev=10</span></code>: 7 steps for the levels 0.05 to 0.95, 16 for
-float32 noise). Params whose standard deviation exceeds it warn in the losses and on
-export (design 0021).</p>
+<p>The Poisson and zero-inflated Poisson heads need no steps argument. Their quantile is
+<span class="math notranslate nohighlight">\(\lceil x \rceil - 1\)</span> or <span class="math notranslate nohighlight">\(\lceil x \rceil\)</span>, where <span class="math notranslate nohighlight">\(x\)</span> solves
+<span class="math notranslate nohighlight">\(G(x) = \Phi^{-1}(q)\)</span> for the signed root
+<span class="math notranslate nohighlight">\(G(x) = \operatorname{sgn}(x - \lambda) \sqrt{2 (x \log(x / \lambda) - x + \lambda)}\)</span>
+of twice the divergence: <span class="math notranslate nohighlight">\(F(k - 1) \le \Phi(G(k)) \le F(k)\)</span> for every integer
+<span class="math notranslate nohighlight">\(k\)</span> (Harremoës, 2016). Four safeguarded Newton steps in <span class="math notranslate nohighlight">\(\sqrt{x}\)</span>, where
+<span class="math notranslate nohighlight">\(G\)</span> is nearly linear, and one in <span class="math notranslate nohighlight">\(x - \lambda\)</span> find <span class="math notranslate nohighlight">\(x\)</span>; two steps of
+integer bisection with the cdf then pick the quantile among three integers, so the graph
+holds two cdf evaluations per level at any rate, and <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> stays within two
+counts of the quantile even at levels the cdf cannot resolve (design 0024). The binomial
+head does the same with <span class="math notranslate nohighlight">\(G(x) = \operatorname{sgn}(x - np) \sqrt{2 n
+\operatorname{KL}(x / n \,\|\, p)}\)</span>, for which Zubkov and Serov (2013) prove the same
+bound: six Newton steps, solved below the mean and mirrored above it, and two bisection
+steps capped at <code class="docutils literal notranslate"><span class="pre">total_count</span></code>, for any number of trials.</p>
+<p>The negative binomial and zero-inflated negative binomial heads start from the quantile
+<span class="math notranslate nohighlight">\(x_q\)</span> of the gamma distribution with shape <span class="math notranslate nohighlight">\(r\)</span> and mean <span class="math notranslate nohighlight">\(\mu\)</span>, the
+mixing distribution of the counts, and carry it over with the signed roots of both
+families: the root <span class="math notranslate nohighlight">\(m\)</span> of <span class="math notranslate nohighlight">\(G(m) = G_\Gamma(x_q)\)</span> satisfies
+<span class="math notranslate nohighlight">\(P(Y &lt; m) \le q \le P(Y \le m)\)</span> (Harremoës, 2016, Theorem 7.1). Six Newton steps
+give <span class="math notranslate nohighlight">\(x_q\)</span>, four give <span class="math notranslate nohighlight">\(m\)</span>, and two bisection steps pick the quantile, at any
+mean and concentration. The bound fails by less than <code class="docutils literal notranslate"><span class="pre">1e-7</span></code> in level for concentrations
+below 0.02 with means above <span class="math notranslate nohighlight">\(10^6\)</span>, within the accuracy of the cdf. No count head
+takes a number of steps.</p>
 </section>
 </section>
 

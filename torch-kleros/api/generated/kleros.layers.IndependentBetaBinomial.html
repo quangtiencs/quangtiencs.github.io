@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
 <h1>kleros.layers.IndependentBetaBinomial<a class="headerlink" href="#kleros-layers-independentbetabinomial" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentBetaBinomial">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBetaBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBetaBinomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_total_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBetaBinomial" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
 <p>Beta-binomial distribution head: overdispersed successes out of known trials.</p>
 <p>Maps the network output to the mean success probability and its precision for every
@@ -513,8 +513,12 @@ patients, a batter’s form, a sensor that drifts.</p>
 <dt><strong>total_count</strong><span class="classifier">float or Tensor of shape event_shape, default=None</span></dt><dd><p>Number of trials of every row. <code class="docutils literal notranslate"><span class="pre">None</span></code> means that every call passes it per row,
 <code class="docutils literal notranslate"><span class="pre">head(raw,</span> <span class="pre">total_count=...)</span></code>.</p>
 </dd>
-<dt><strong>max_total_count</strong><span class="classifier">int, default=1000</span></dt><dd><p>Largest number of trials for which the cdf, quantiles and served samples are
-computed; they are NaN above it. The exported graph grows with it.</p>
+<dt><strong>max_total_count</strong><span class="classifier">int, default=None</span></dt><dd><p>Largest number of trials for which the cdf, quantiles and served samples are
+computed; they are NaN above it. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the largest <code class="docutils literal notranslate"><span class="pre">total_count</span></code> of
+the constructor, or 1000 without one; <code class="docutils literal notranslate"><span class="pre">load_state_dict</span></code> derives it again from
+the loaded <code class="docutils literal notranslate"><span class="pre">total_count</span></code>. A per-row <code class="docutils literal notranslate"><span class="pre">total_count</span></code> above a derived bound warns
+in the losses and on export. The cdf and quantiles sum a table of
+<code class="docutils literal notranslate"><span class="pre">max_total_count</span> <span class="pre">+</span> <span class="pre">1</span></code> masses for every row, so their cost grows with it.</p>
 </dd>
 <dt><strong>min_positive</strong><span class="classifier">float, default=1e-6</span></dt><dd><p>Floor of <code class="docutils literal notranslate"><span class="pre">concentration</span></code> and margin of <code class="docutils literal notranslate"><span class="pre">proportion</span></code> from 0 and 1.</p>
 </dd>
@@ -526,14 +530,23 @@ computed; they are NaN above it. The exported graph grows with it.</p>
 </dd>
 <dt><strong>total_count</strong><span class="classifier">Tensor of shape event_shape or None</span></dt><dd><p>The constructor value of the number of trials.</p>
 </dd>
-<dt><strong>max_total_count</strong><span class="classifier">int</span></dt><dd><p>The bound of the cdf, quantiles and served samples.</p>
+<dt><strong>max_total_count</strong><span class="classifier">int</span></dt><dd><p>The bound of the cdf, quantiles and served samples: the constructor value, or
+the one derived from <code class="docutils literal notranslate"><span class="pre">total_count</span></code>.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">total_count</span></code> is not whole numbers &gt;= 0, or <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code> is not an
-int &gt;= 1.</p>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">total_count</span></code> is not whole numbers &gt;= 0, or <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code> is neither
+<code class="docutils literal notranslate"><span class="pre">None</span></code> nor an int &gt;= 1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Warns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>UserWarning</dt><dd><p>In the losses and on export, when <code class="docutils literal notranslate"><span class="pre">max_total_count</span></code> is derived from the
+constructor <code class="docutils literal notranslate"><span class="pre">total_count</span></code> and params have a larger <code class="docutils literal notranslate"><span class="pre">total_count</span></code>: their cdf
+and quantiles are NaN.</p>
 </dd>
 </dl>
 </dd>

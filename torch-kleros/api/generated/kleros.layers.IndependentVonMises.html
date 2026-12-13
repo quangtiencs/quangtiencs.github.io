@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ef97403f"></script>
+    <script src="../../_static/documentation_options.js?v=7de89ed4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.15.0" />
+  <meta name="docsearch:version" content="0.16.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
 <h1>kleros.layers.IndependentVonMises<a class="headerlink" href="#kleros-layers-independentvonmises" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentVonMises">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentVonMises</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bisection_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentVonMises" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentVonMises</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_positive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentVonMises" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
 <p>Von Mises distribution head for angles, such as wind or wave directions.</p>
 <p>Maps the network output to the mean direction and the concentration of an
@@ -512,22 +512,17 @@ normal head on the raw angle cannot know.</p>
 </dd>
 <dt><strong>min_positive</strong><span class="classifier">float, default=1e-6</span></dt><dd><p>Floor of <code class="docutils literal notranslate"><span class="pre">concentration</span></code>.</p>
 </dd>
-<dt><strong>bisection_steps</strong><span class="classifier">int, default=30</span></dt><dd><p>Bisection iterations of the quantiles and of <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>, unrolled in
-exported graphs.</p>
-</dd>
 </dl>
 </dd>
 <dt class="field-even">Attributes<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt><strong>bisection_steps</strong><span class="classifier">int</span></dt><dd><p>Bisection iterations of the quantiles.</p>
-</dd>
 <dt><a class="reference internal" href="#kleros.layers.IndependentVonMises.input_size" title="kleros.layers.IndependentVonMises.input_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_size</span></code></a><span class="classifier">int</span></dt><dd><p>Number of raw features the head expects.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">bisection_steps</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, or another argument is invalid.</p>
+<dt>ValueError</dt><dd><p>If an argument is invalid.</p>
 </dd>
 </dl>
 </dd>
@@ -560,8 +555,10 @@ central interval never wraps; wrap a result to <span class="math notranslate noh
 <p>The cdf uses the algorithm of Hill <a class="reference internal" href="#rb795a6f4ca57-1" id="id1">[1]</a>, ONNX-safe: for <span class="math notranslate nohighlight">\(\kappa &lt; 50\)</span> a series
 of 52 terms in <span class="math notranslate nohighlight">\(\sin(n x)\)</span> with Bessel ratios from a backward recurrence, and
 above a normal approximation in <span class="math notranslate nohighlight">\(\sin(x / 2)\)</span>. Its error is at most
-<span class="math notranslate nohighlight">\(3 \cdot 10^{-6}\)</span> (“erf” tier); every quantile bisection step evaluates the
-series once, so an exported graph holds <code class="docutils literal notranslate"><span class="pre">52</span> <span class="pre">*</span> <span class="pre">bisection_steps</span></code> sines per level.
+<span class="math notranslate nohighlight">\(3 \cdot 10^{-6}\)</span> (“erf” tier). Above the switch the quantile inverts the
+normal approximation in closed form; below, six evaluations of safeguarded Newton
+on the series reach its rounding, about <span class="math notranslate nohighlight">\(10^{-15}\)</span> in float64 and
+<span class="math notranslate nohighlight">\(2 \cdot 10^{-7}\)</span> in float32.
 <code class="docutils literal notranslate"><span class="pre">sample</span></code> uses the rejection sampler of <code class="docutils literal notranslate"><span class="pre">torch.distributions.VonMises</span></code>.
 <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> inverts the cdf on <code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> noise, and so does <code class="docutils literal notranslate"><span class="pre">sample</span></code>
 when it is given a <code class="docutils literal notranslate"><span class="pre">generator</span></code>, which that sampler does not take. <code class="docutils literal notranslate"><span class="pre">rsample</span></code>
