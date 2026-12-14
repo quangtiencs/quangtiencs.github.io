@@ -743,7 +743,12 @@ standardised as for the Poisson head. Its cdf is the ONNX-safe incomplete beta f
 <section id="bernoulli">
 <span id="heads-bernoulli"></span><h2>Bernoulli<a class="headerlink" href="#bernoulli" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> predicts the logit of <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">1)</span></code> for binary
-targets; its NLL is the binary cross-entropy. Targets may be float, integer or bool; values
+targets; its NLL is the binary cross-entropy and its CRPS is the Brier score
+<span class="math notranslate nohighlight">\((y - p)^2\)</span>. <code class="docutils literal notranslate"><span class="pre">link</span></code> selects how the raw network output maps to <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">1)</span></code>:
+<code class="docutils literal notranslate"><span class="pre">&quot;logit&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;probit&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cloglog&quot;</span></code> (complementary log-log, useful for
+discrete-time hazards and asymmetric tails) or <code class="docutils literal notranslate"><span class="pre">&quot;cauchit&quot;</span></code> (heavy-tailed, less sensitive
+to label noise). The distribution parameter is always <code class="docutils literal notranslate"><span class="pre">logits</span></code>, so every method, summary
+and export works the same way for every link. Targets may be float, integer or bool; values
 other than 0 and 1 have <code class="docutils literal notranslate"><span class="pre">log_prob</span> <span class="pre">=</span> <span class="pre">-inf</span></code>, and <code class="docutils literal notranslate"><span class="pre">NLLLoss</span></code> reports them. The head has no
 standardisation. Start it at the base rate of the training data, which speeds up training
 on imbalanced data:</p>

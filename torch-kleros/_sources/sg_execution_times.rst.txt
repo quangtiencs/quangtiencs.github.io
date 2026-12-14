@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**42:03.387** total execution time for 35 files **from all galleries**:
+**42:00.997** total execution time for 35 files **from all galleries**:
 
 .. container::
 
@@ -56,11 +56,11 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_mixture_density_network.py` (``../examples/plot_mixture_density_network.py``)
      - 00:16.238
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_plot_spline_quantile.py` (``../examples/plot_spline_quantile.py``)
-     - 00:14.054
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_random_fourier_features.py` (``../examples/plot_random_fourier_features.py``)
      - 00:13.665
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_spline_quantile.py` (``../examples/plot_spline_quantile.py``)
+     - 00:11.664
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_numerical_embeddings.py` (``../examples/plot_numerical_embeddings.py``)
      - 00:10.009

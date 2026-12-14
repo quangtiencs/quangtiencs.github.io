@@ -89,7 +89,7 @@ Only the loss differs: :class:`~kleros.losses.CRPSLoss` for the spline quantile 
 :class:`~kleros.losses.NLLLoss` for the families. ``NLLLoss`` refuses the spline
 quantile head, whose density is a step function that maximum likelihood cannot fit.
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-83
+.. GENERATED FROM PYTHON SOURCE LINES 59-87
 
 .. code-block:: Python
 
@@ -106,7 +106,11 @@ quantile head, whose density is a step function that maximum likelihood cannot f
         head.estimate_target_stats_(y_train)
         proj = nn.Linear(64, head.input_size)
         model = nn.Sequential(nn.Linear(1, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), proj, head)
-        loss_fn = kleros.losses.CRPSLoss(head) if head.has_crps else kleros.losses.NLLLoss(head)
+        loss_fn = (
+            kleros.losses.CRPSLoss(head)
+            if isinstance(head, kleros.layers.IndependentSplineQuantile)
+            else kleros.losses.NLLLoss(head)
+        )
         optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
         for _ in range(2000):
             optimizer.zero_grad()
@@ -124,7 +128,7 @@ quantile head, whose density is a step function that maximum likelihood cannot f
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-90
+.. GENERATED FROM PYTHON SOURCE LINES 88-94
 
 Compare the quantiles with the true ones
 ----------------------------------------
@@ -133,7 +137,7 @@ its quantiles at nine levels, in units of the true interquartile range, and by t
 share of test targets inside its 90 % interval. The CRPS of a head without a closed
 form is twice the mean pinball loss over a fine grid of levels.
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-112
+.. GENERATED FROM PYTHON SOURCE LINES 94-116
 
 .. code-block:: Python
 
@@ -177,7 +181,7 @@ form is twice the mean pinball loss over a fine grid of levels.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-118
+.. GENERATED FROM PYTHON SOURCE LINES 117-122
 
 Plot the quantiles of each head
 -------------------------------
@@ -185,7 +189,7 @@ The dashed lines are the true 5 %, 25 %, 50 %, 75 % and 95 % quantiles. The lowe
 holds 30 % of the probability, so the 25 % quantile lies in it and the median in the
 upper mode, for every input. A family with one mode puts them between the two.
 
-.. GENERATED FROM PYTHON SOURCE LINES 118-138
+.. GENERATED FROM PYTHON SOURCE LINES 122-142
 
 .. code-block:: Python
 
@@ -224,7 +228,7 @@ upper mode, for every input. A family with one mode puts them between the two.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.054 seconds)
+   **Total running time of the script:** (0 minutes 11.664 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_spline_quantile.py:

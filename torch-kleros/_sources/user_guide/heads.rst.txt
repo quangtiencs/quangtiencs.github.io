@@ -317,7 +317,12 @@ Bernoulli
 ---------
 
 :class:`~kleros.layers.IndependentBernoulli` predicts the logit of ``P(y = 1)`` for binary
-targets; its NLL is the binary cross-entropy. Targets may be float, integer or bool; values
+targets; its NLL is the binary cross-entropy and its CRPS is the Brier score
+:math:`(y - p)^2`. ``link`` selects how the raw network output maps to ``P(y = 1)``:
+``"logit"`` (default), ``"probit"``, ``"cloglog"`` (complementary log-log, useful for
+discrete-time hazards and asymmetric tails) or ``"cauchit"`` (heavy-tailed, less sensitive
+to label noise). The distribution parameter is always ``logits``, so every method, summary
+and export works the same way for every link. Targets may be float, integer or bool; values
 other than 0 and 1 have ``log_prob = -inf``, and ``NLLLoss`` reports them. The head has no
 standardisation. Start it at the base rate of the training data, which speeds up training
 on imbalanced data:

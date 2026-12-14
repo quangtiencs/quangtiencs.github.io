@@ -527,23 +527,32 @@
 <h1>kleros.layers.IndependentBernoulli<a class="headerlink" href="#kleros-layers-independentbernoulli" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentBernoulli">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBernoulli</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBernoulli" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentBernoulli</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'logit'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBernoulli" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
 <p>Bernoulli distribution head for binary targets.</p>
-<p>Maps the network output to the logit of <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">1)</span></code> for every element of the target.
-It is binary classification with a calibrated probability: its NLL is the binary
-cross-entropy, and it serves the probability, its standard deviation and samples.</p>
+<p>Maps the network output through a link function (<code class="docutils literal notranslate"><span class="pre">&quot;logit&quot;</span></code> by default) to the
+logit of <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">1)</span></code> for every element of the target. It is binary classification
+with a calibrated probability: its NLL is the binary cross-entropy, its CRPS is the
+Brier score, and it serves the probability, its standard deviation and samples.</p>
 <p>Read more in the <a class="reference internal" href="../../user_guide/heads.html#heads-bernoulli"><span class="std std-ref">User Guide</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt><strong>event_shape</strong><span class="classifier">int or tuple of int, default=()</span></dt><dd><p>Shape of one target. <code class="docutils literal notranslate"><span class="pre">()</span></code> means one scalar target per sample.</p>
 </dd>
+<dt><strong>link</strong><span class="classifier">{“logit”, “probit”, “cloglog”, “cauchit”}, default=”logit”</span></dt><dd><p>Link function mapping the raw network output <span class="math notranslate nohighlight">\(\eta\)</span> to <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">1)</span></code>:
+<code class="docutils literal notranslate"><span class="pre">&quot;logit&quot;</span></code> (<span class="math notranslate nohighlight">\(\operatorname{sigmoid}(\eta)\)</span>), <code class="docutils literal notranslate"><span class="pre">&quot;probit&quot;</span></code>
+(<span class="math notranslate nohighlight">\(\Phi(\eta)\)</span>), <code class="docutils literal notranslate"><span class="pre">&quot;cloglog&quot;</span></code> (<span class="math notranslate nohighlight">\(1 - \exp(-e^\eta)\)</span>) or <code class="docutils literal notranslate"><span class="pre">&quot;cauchit&quot;</span></code>
+(<span class="math notranslate nohighlight">\(\tfrac{1}{2} + \arctan(\eta)/\pi\)</span>). The distribution parameter is always
+<code class="docutils literal notranslate"><span class="pre">logits</span></code> = <span class="math notranslate nohighlight">\(\operatorname{logit}(p)\)</span>.</p>
+</dd>
 </dl>
 </dd>
 <dt class="field-even">Attributes<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
 <dt><a class="reference internal" href="#kleros.layers.IndependentBernoulli.input_size" title="kleros.layers.IndependentBernoulli.input_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_size</span></code></a><span class="classifier">int</span></dt><dd><p>Number of raw features the head expects.</p>
+</dd>
+<dt><strong>link</strong><span class="classifier">str</span></dt><dd><p>Link function name.</p>
 </dd>
 </dl>
 </dd>
@@ -552,7 +561,7 @@ cross-entropy, and it serves the probability, its standard deviation and samples
 <dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">target_loc</span></code> or <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> is passed: binary targets are not
 standardised.</p>
 </dd>
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">event_shape</span></code> is invalid.</p>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">event_shape</span></code> is invalid or <code class="docutils literal notranslate"><span class="pre">link</span></code> is unknown.</p>
 </dd>
 </dl>
 </dd>
@@ -569,18 +578,23 @@ standardised.</p>
 <div class="math notranslate nohighlight">
 \[P(y) = p^y (1 - p)^{1 - y}, \quad y \in \{0, 1\}, \qquad
 p = \operatorname{sigmoid}(\ell)\]</div>
-<p>with <span class="math notranslate nohighlight">\(\ell\)</span> = <code class="docutils literal notranslate"><span class="pre">logits</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code>, no role). Targets may have any
-real, integer or bool dtype; values other than 0 and 1 have <code class="docutils literal notranslate"><span class="pre">log_prob</span> <span class="pre">=</span> <span class="pre">-inf</span></code>.
-<code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is <code class="docutils literal notranslate"><span class="pre">-binary_cross_entropy_with_logits</span></code>, computed with <code class="docutils literal notranslate"><span class="pre">softplus</span></code>. The
-mean is <span class="math notranslate nohighlight">\(p\)</span> and the standard deviation <span class="math notranslate nohighlight">\(\sqrt{p (1 - p)}\)</span>, both computed as
-exponentials of <code class="docutils literal notranslate"><span class="pre">-softplus</span></code> so that small probabilities keep relative accuracy in
-ONNX (onnxruntime’s sigmoid underflows below about -40). The cdf is a step:
-<span class="math notranslate nohighlight">\(1 - p\)</span> on <span class="math notranslate nohighlight">\([0, 1)\)</span>. The quantile is 1 when <span class="math notranslate nohighlight">\(q &gt; 1 - p\)</span> and 0
-otherwise, computed by comparing <span class="math notranslate nohighlight">\(\ell\)</span> with the constant
-<span class="math notranslate nohighlight">\(-\operatorname{logit}(q)\)</span>. The default summary is <code class="docutils literal notranslate"><span class="pre">mean</span></code>, without quantiles.
-<code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist, because the outcome is discrete. <code class="docutils literal notranslate"><span class="pre">init_bias_</span></code> accepts
-<code class="docutils literal notranslate"><span class="pre">probs=</span></code> for <code class="docutils literal notranslate"><span class="pre">logits</span></code>.</p>
-<p><a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.kl_divergence" title="kleros.layers.DistributionHead.kl_divergence"><code class="xref py py-meth docutils literal notranslate"><span class="pre">kl_divergence()</span></code></a> has a closed form between two
+<p>with <span class="math notranslate nohighlight">\(\ell\)</span> = <code class="docutils literal notranslate"><span class="pre">logits</span></code> (constraint <code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;probit_logits&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;cloglog_logits&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cauchit_logits&quot;</span></code> according to <code class="docutils literal notranslate"><span class="pre">link</span></code>, no role). Targets
+may have any real, integer or bool dtype; values other than 0 and 1 have
+<code class="docutils literal notranslate"><span class="pre">log_prob</span> <span class="pre">=</span> <span class="pre">-inf</span></code>. <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is <code class="docutils literal notranslate"><span class="pre">-binary_cross_entropy_with_logits</span></code>, computed
+with <code class="docutils literal notranslate"><span class="pre">softplus</span></code>. The mean is <span class="math notranslate nohighlight">\(p\)</span> and the standard deviation
+<span class="math notranslate nohighlight">\(\sqrt{p (1 - p)}\)</span>, both computed as exponentials of <code class="docutils literal notranslate"><span class="pre">-softplus</span></code> so that
+small probabilities keep relative accuracy in ONNX (onnxruntime’s sigmoid underflows
+below about -40). The cdf is a step: <span class="math notranslate nohighlight">\(1 - p\)</span> on <span class="math notranslate nohighlight">\([0, 1)\)</span>. The quantile is
+1 when <span class="math notranslate nohighlight">\(q &gt; 1 - p\)</span> and 0 otherwise, computed by comparing <span class="math notranslate nohighlight">\(\ell\)</span> with the
+constant <span class="math notranslate nohighlight">\(-\operatorname{logit}(q)\)</span>. The default summary is <code class="docutils literal notranslate"><span class="pre">mean</span></code>, without
+quantiles. <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist, because the outcome is discrete. <code class="docutils literal notranslate"><span class="pre">init_bias_</span></code>
+accepts <code class="docutils literal notranslate"><span class="pre">probs=</span></code> for <code class="docutils literal notranslate"><span class="pre">logits</span></code>, inverted through <code class="docutils literal notranslate"><span class="pre">link</span></code>.</p>
+<p><a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.crps" title="kleros.layers.DistributionHead.crps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crps()</span></code></a> is the Brier score,
+<span class="math notranslate nohighlight">\((y - p)^2\)</span> on <span class="math notranslate nohighlight">\(\{0, 1\}\)</span>, written as
+<span class="math notranslate nohighlight">\(t (1 - p)^2 + (1 - t) p^2 + \max(-y, 0) + \max(y - 1, 0)\)</span> with
+<span class="math notranslate nohighlight">\(t = \operatorname{clamp}(y, 0, 1)\)</span> and both squares from <code class="docutils literal notranslate"><span class="pre">-2</span> <span class="pre">softplus</span></code>.
+<a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.kl_divergence" title="kleros.layers.DistributionHead.kl_divergence"><code class="xref py py-meth docutils literal notranslate"><span class="pre">kl_divergence()</span></code></a> has a closed form between two
 parameter sets of this head, centred so that it stays accurate when they are close.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -1284,7 +1298,7 @@ of the whole target.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.IndependentBernoulli.param_specs">
 <span class="sig-name descname"><span class="pre">param_specs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentBernoulli.param_specs" title="Link to this definition">#</a></dt>
-<dd><p>Declare <code class="docutils literal notranslate"><span class="pre">logits</span></code>, of shape <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>, with constraint <code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code>.</p>
+<dd><p>Declare <code class="docutils literal notranslate"><span class="pre">logits</span></code>, of shape <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>, with the link’s constraint.</p>
 <p><code class="docutils literal notranslate"><span class="pre">logits</span></code> has no role, so the head owns no standardisation buffers.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1305,6 +1319,8 @@ of the whole target.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentBernoulli</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">param_specs</span><span class="p">()</span>
 <span class="go">{'logits': ParamSpec(shape=(2,), constraint='logits_sigmoid', role=None)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentBernoulli</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">link</span><span class="o">=</span><span class="s2">"probit"</span><span class="p">)</span><span class="o">.</span><span class="n">param_specs</span><span class="p">()</span>
+<span class="go">{'logits': ParamSpec(shape=(2,), constraint='probit_logits', role=None)}</span>
 </pre></div>
 </div>
 </dd></dl>

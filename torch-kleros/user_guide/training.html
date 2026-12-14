@@ -489,10 +489,11 @@ weights, reductions and checks:</p>
 (for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1/2</span></code>), <a class="reference internal" href="../api/generated/kleros.layers.IndependentAsymmetricLaplace.html#kleros.layers.IndependentAsymmetricLaplace" title="kleros.layers.IndependentAsymmetricLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace</span></code></a>,
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a>,
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a> and
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a>. For any other head the loss raises
-<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> and names the loss that trains it. The score is that of one real
-variable, so joint, directional and nominal heads have none.</p>
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a>,
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a> and
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> (the Brier score). For any other head the
+loss raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> and names the loss that trains it. The score is
+that of one real variable, so joint, directional and nominal heads have none.</p>
 <p><strong>When to use it.</strong> It is the only loss of
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a>, whose step density maximum likelihood
 cannot fit (<a class="reference internal" href="heads.html#heads-spline-quantile"><span class="std std-ref">Spline quantile function</span></a>). For the other heads it is an alternative to the
@@ -571,15 +572,17 @@ forms, accurate to 1e-6 there. Two limits remain. The score of
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a> loses its digits where float32 no longer
 resolves the spread of the target, as their <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> does, and overflows where their
 mean does. And the cost differs by head: per 4000 elements on one thread, the loss and
-its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy and asymmetric Laplace
-heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture, censored normal and
-log-normal heads; 7 ms for the gamma head and 10 ms for the Student’s t head, which need
-an incomplete gamma or beta function per element.</p>
+its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy, asymmetric Laplace
+and Bernoulli heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture,
+censored normal and log-normal heads; 7 ms for the gamma head and 10 ms for the
+Student’s t head, which need an incomplete gamma or beta function per element.</p>
 <p><strong>Without a closed form.</strong> For a head without <code class="docutils literal notranslate"><span class="pre">has_crps</span></code>, the score can be estimated
-from two sets of draws of <code class="docutils literal notranslate"><span class="pre">rsample</span></code>, <span class="math notranslate nohighlight">\(\mathbb{E}|X - y| - \tfrac12
-\mathbb{E}|X - X'|\)</span>. With 16 draws per set its quantiles are 8 % further off than those
-of the closed form, at 7 to 18 times its cost for the normal, Laplace, logistic, Cauchy
-and asymmetric Laplace heads, and it does not converge for a distribution without a mean.</p>
+from two sets of draws — <a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.sample" title="kleros.layers.DistributionHead.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> for evaluation,
+or <code class="docutils literal notranslate"><span class="pre">rsample</span></code> to train with gradients — as
+<span class="math notranslate nohighlight">\(\mathbb{E}|X - y| - \tfrac12 \mathbb{E}|X - X'|\)</span>. With 16 draws per set its
+quantiles are 8 % further off than those of the closed form, at 7 to 18 times its cost
+for the normal, Laplace, logistic, Cauchy and asymmetric Laplace heads, and it does not
+converge for a distribution without a mean.</p>
 </section>
 <section id="optimizer-and-weight-decay">
 <span id="training-weight-decay"></span><h2>Optimizer and weight decay<a class="headerlink" href="#optimizer-and-weight-decay" title="Link to this heading">#</a></h2>

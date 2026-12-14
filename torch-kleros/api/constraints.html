@@ -567,11 +567,26 @@ valid value back to a raw value (the inverse map, used by <code class="docutils 
 <td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">/</span> <span class="pre">‖x‖</span></code> on the last axis</p></td>
 <td><p>identity, for unit vectors</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;probit_logits&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit(Phi(x))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Phi^-1(sigmoid(v))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cloglog_logits&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit(1</span> <span class="pre">-</span> <span class="pre">exp(-e^x))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">log(softplus(v))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cauchit_logits&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logit(1/2</span> <span class="pre">+</span> <span class="pre">atan(x)</span> <span class="pre">/</span> <span class="pre">pi)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tan(pi</span> <span class="pre">(sigmoid(v)</span> <span class="pre">-</span> <span class="pre">1/2))</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>Here <code class="docutils literal notranslate"><span class="pre">m</span></code> is <code class="docutils literal notranslate"><span class="pre">min_positive</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;positive&quot;</span></code> suits scales, which standardisation keeps near 1;
-<code class="docutils literal notranslate"><span class="pre">&quot;positive_exp&quot;</span></code> (a log link) suits unitless shape values that span orders of magnitude.</p>
+<code class="docutils literal notranslate"><span class="pre">&quot;positive_exp&quot;</span></code> (a log link) suits unitless shape values that span orders of magnitude.
+The last three are the probit, complementary log-log and cauchit links of a probability:
+their value is the logit of the probability, as for <code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code>, so a head reads
+it the same way whatever the link.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.constraints.Constraint.html#kleros.constraints.Constraint" title="kleros.constraints.Constraint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Constraint</span></code></a></p></td>

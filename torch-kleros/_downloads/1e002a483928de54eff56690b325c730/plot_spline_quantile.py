@@ -69,7 +69,11 @@ def fit(head: kleros.layers.DistributionHead) -> nn.Module:
     head.estimate_target_stats_(y_train)
     proj = nn.Linear(64, head.input_size)
     model = nn.Sequential(nn.Linear(1, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), proj, head)
-    loss_fn = kleros.losses.CRPSLoss(head) if head.has_crps else kleros.losses.NLLLoss(head)
+    loss_fn = (
+        kleros.losses.CRPSLoss(head)
+        if isinstance(head, kleros.layers.IndependentSplineQuantile)
+        else kleros.losses.NLLLoss(head)
+    )
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
     for _ in range(2000):
         optimizer.zero_grad()

@@ -76,10 +76,11 @@ weights, reductions and checks:
 (for ``df > 1/2``), :class:`~kleros.layers.IndependentAsymmetricLaplace`,
 :class:`~kleros.layers.IndependentLogNormal`, :class:`~kleros.layers.IndependentGamma`,
 :class:`~kleros.layers.IndependentCensoredNormal`,
-:class:`~kleros.layers.IndependentMixtureNormal` and
-:class:`~kleros.layers.IndependentSplineQuantile`. For any other head the loss raises
-``NotImplementedError`` and names the loss that trains it. The score is that of one real
-variable, so joint, directional and nominal heads have none.
+:class:`~kleros.layers.IndependentMixtureNormal`,
+:class:`~kleros.layers.IndependentSplineQuantile` and
+:class:`~kleros.layers.IndependentBernoulli` (the Brier score). For any other head the
+loss raises ``NotImplementedError`` and names the loss that trains it. The score is
+that of one real variable, so joint, directional and nominal heads have none.
 
 **When to use it.** It is the only loss of
 :class:`~kleros.layers.IndependentSplineQuantile`, whose step density maximum likelihood
@@ -149,16 +150,18 @@ forms, accurate to 1e-6 there. Two limits remain. The score of
 :class:`~kleros.layers.IndependentGamma` loses its digits where float32 no longer
 resolves the spread of the target, as their ``log_prob`` does, and overflows where their
 mean does. And the cost differs by head: per 4000 elements on one thread, the loss and
-its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy and asymmetric Laplace
-heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture, censored normal and
-log-normal heads; 7 ms for the gamma head and 10 ms for the Student's t head, which need
-an incomplete gamma or beta function per element.
+its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy, asymmetric Laplace
+and Bernoulli heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture,
+censored normal and log-normal heads; 7 ms for the gamma head and 10 ms for the
+Student's t head, which need an incomplete gamma or beta function per element.
 
 **Without a closed form.** For a head without ``has_crps``, the score can be estimated
-from two sets of draws of ``rsample``, :math:`\mathbb{E}|X - y| - \tfrac12
-\mathbb{E}|X - X'|`. With 16 draws per set its quantiles are 8 % further off than those
-of the closed form, at 7 to 18 times its cost for the normal, Laplace, logistic, Cauchy
-and asymmetric Laplace heads, and it does not converge for a distribution without a mean.
+from two sets of draws — :meth:`~kleros.layers.DistributionHead.sample` for evaluation,
+or ``rsample`` to train with gradients — as
+:math:`\mathbb{E}|X - y| - \tfrac12 \mathbb{E}|X - X'|`. With 16 draws per set its
+quantiles are 8 % further off than those of the closed form, at 7 to 18 times its cost
+for the normal, Laplace, logistic, Cauchy and asymmetric Laplace heads, and it does not
+converge for a distribution without a mean.
 
 .. _training-weight-decay:
 
