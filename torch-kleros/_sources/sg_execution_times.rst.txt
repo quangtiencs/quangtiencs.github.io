@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**41:55.253** total execution time for 35 files **from all galleries**:
+**42:03.387** total execution time for 35 files **from all galleries**:
 
 .. container::
 
@@ -41,8 +41,8 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_matryoshka_vae.py` (``../examples/plot_matryoshka_vae.py``)
      - 00:58.630
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_plot_tabm.py` (``../examples/plot_tabm.py``)
-     - 00:45.442
+   * - :ref:`sphx_glr_auto_examples_plot_classifier_comparison.py` (``../examples/plot_classifier_comparison.py``)
+     - 00:53.577
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_multivariate.py` (``../examples/plot_multivariate.py``)
      - 00:39.162

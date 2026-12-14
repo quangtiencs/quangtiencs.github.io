@@ -88,6 +88,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A fair comparison of Kleros&#x27;s classifiers across four 2-D binary classification tasks, modelled on scikit-learn&#x27;s classifier comparison. Every model uses its idiomatic Kleros architecture, trains with torch.optim.Adam, stops early on the validation negative log likelihood (NLL), and is evaluated on 1 000 held-out in-distribution test points plus 1 000 out-of-distribution (OOD) points sampled in a ring outside the data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_classifier_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_classifier_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier comparison</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="The land of a region splits into forest, farmland and urban area: three positive shares that sum to 1. Independent beta heads, one per share, can describe each share on its own, but their samples do not sum to 1, and they miss that the shares compete: more forest means less of the rest. Any statement about several shares at once, such as the gap between forest and farmland, comes out wrong. kleros.layers.Dirichlet models the shares jointly, on the simplex.">
 
 .. only:: html
@@ -513,23 +530,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A network with a distribution head learns the noise of the data (aleatoric uncertainty), but it is as confident far from the training data as near it. An ensemble adds what the members disagree on (epistemic uncertainty): they agree where the data was dense and differ where it was not. TabMBackbone packs an ensemble of MLPs into one module whose members share most of their weights, so the ensemble trains and serves in one forward pass.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_tabm_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_tabm`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">TabM: an ensemble of predictive distributions from one model</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) has two distributions: the encoder&#x27;s posterior of a latent code z, and the decoder&#x27;s likelihood of the data x given z. Both are Kleros heads. The encoder ends in kleros.layers.IndependentNormal, whose kl_divergence against the prior N(0, I) is closed form, and its rsample gives reparameterised codes. The decoder ends in a head for the data. Here the noise of the data depends on where it lies, so a decoder with a learned scale is compared with the usual squared-error decoder, a normal of fixed scale.">
 
 .. only:: html
@@ -627,6 +627,7 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_beta_regression
    /auto_examples/plot_binary_calibration
    /auto_examples/plot_censored_targets
+   /auto_examples/plot_classifier_comparison
    /auto_examples/plot_compositions
    /auto_examples/plot_count_regression
    /auto_examples/plot_directions
@@ -652,7 +653,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_sparse_gp_regression
    /auto_examples/plot_spectral_features
    /auto_examples/plot_spline_quantile
-   /auto_examples/plot_tabm
    /auto_examples/plot_vae
    /auto_examples/plot_variational_classification
    /auto_examples/plot_variational_last_layer

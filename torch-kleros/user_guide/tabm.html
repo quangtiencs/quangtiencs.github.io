@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=7de89ed4"></script>
+    <script src="../_static/documentation_options.js?v=0c3dd48d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.16.0" />
+  <meta name="docsearch:version" content="0.17.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -205,6 +205,21 @@
   </ul>
 </div></div>
       
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
     </div>
     
   </div>
@@ -302,6 +317,21 @@
     <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
         
       </div>
     
@@ -445,14 +475,6 @@ member. Behind
 encoded categorical columns, whenever a plain MLP would do: it is usually more accurate,
 and it gives an epistemic uncertainty for free. It is not for images or sequences, whose
 backbones are not MLPs.</p>
-<figure class="align-center">
-<a class="reference external image-reference" href="../auto_examples/plot_tabm.html"><img alt="../_images/sphx_glr_plot_tabm_001.png" src="../_images/sphx_glr_plot_tabm_001.png" />
-</a>
-</figure>
-<p>In <a class="reference internal" href="../auto_examples/plot_tabm.html#sphx-glr-auto-examples-plot-tabm-py"><span class="std std-ref">TabM: an ensemble of predictive distributions from one model</span></a>, the training data of a regression has a
-gap. On the test rows, an MLP and TabM reach a test NLL of 0.26 and 0.23. In the gap,
-the MLP’s 90% intervals cover 58% of the rows (NLL 1.26); TabM’s cover 90% (NLL −0.01),
-and its members disagree 2.5 times more there than on the test rows.</p>
 </section>
 <section id="train-the-members-not-the-ensemble">
 <h2>Train the members, not the ensemble<a class="headerlink" href="#train-the-members-not-the-ensemble" title="Link to this heading">#</a></h2>
@@ -466,10 +488,7 @@ mixture density or the averaged mean).</p>
 members that make up for each other. Each one stops fitting the data on its own: one
 predicts too high where another predicts too low, and they spread apart even on the
 training rows. Their disagreement then no longer says where the model lacks data, which
-is the point of the ensemble. In the example above, TabM trained on the loss of the
-mixture has members that disagree <em>more</em> on the test rows than in the gap (epistemic
-standard deviation 0.19 against 0.16, where the right training gives 0.03 against 0.07),
-and its 90% intervals cover 85% of the test rows and 75% of the gap.</p>
+is the point of the ensemble.</p>
 <p>With Kleros, the right loss is the loss of the member head: give the params
 <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">...]</span></code> and the target repeated for every member, <code class="docutils literal notranslate"><span class="pre">head.member_target(y)</span></code> of
 shape <code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">k,</span> <span class="pre">*event_shape]</span></code>, to <a class="reference internal" href="../api/generated/kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> of <code class="docutils literal notranslate"><span class="pre">head.member</span></code>
@@ -575,10 +594,9 @@ keeps a subset of the members, in every ensemble module of the model at once, so
 each member keeps its own output layer. Choose the members on held-out validation rows,
 never on the training rows, where the members that overfit look best and all members
 agree more than on new data. A greedy choice, adding at each step the member that lowers
-the ensemble’s validation NLL the most, works well; the gallery keeps 8 of 32 members at
-no loss. Pruning is optional: a model that is not pruned serves the full ensemble, at
-<code class="docutils literal notranslate"><span class="pre">k</span></code> times the cost of one member. Training with <code class="docutils literal notranslate"><span class="pre">k=32</span></code> and keeping 8 members gives a
-better model than training with <code class="docutils literal notranslate"><span class="pre">k=8</span></code> <a class="footnote-reference brackets" href="#id8" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+the ensemble’s validation NLL the most, works well. Pruning is optional: a model that is
+not pruned serves the full ensemble, at <code class="docutils literal notranslate"><span class="pre">k</span></code> times the cost of one member. Training
+with <code class="docutils literal notranslate"><span class="pre">k=32</span></code> and keeping 8 members gives a better model than training with <code class="docutils literal notranslate"><span class="pre">k=8</span></code> <a class="footnote-reference brackets" href="#id8" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
 </section>
 <section id="the-math">
 <h2>The math<a class="headerlink" href="#the-math" title="Link to this heading">#</a></h2>

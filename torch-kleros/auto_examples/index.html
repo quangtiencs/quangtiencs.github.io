@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=7de89ed4"></script>
+    <script src="../_static/documentation_options.js?v=0c3dd48d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.16.0" />
+  <meta name="docsearch:version" content="0.17.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -204,6 +204,21 @@
   </ul>
 </div></div>
       
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
     </div>
     
   </div>
@@ -302,6 +317,21 @@
   </ul>
 </div></div>
         
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
       </div>
     
   </div>
@@ -324,6 +354,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_beta_regression.html">Beta regression: why the concentration uses a log link</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_binary_calibration.html">Rare binary events: start at the base rate and check calibration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_censored_targets.html">Clipped readings: normal, truncated and censored heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_classifier_comparison.html">Classifier comparison</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_compositions.html">Compositions: Dirichlet against independent beta heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_count_regression.html">Overdispersed counts: Poisson against negative binomial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_directions.html">Directions on the sphere: von Mises-Fisher against power spherical</a></li>
@@ -349,7 +380,6 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_regression.html">Out-of-distribution scores for regression: a sparse GP last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_spectral_features.html">Distance-aware features with spectral layers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_spline_quantile.html">A shape outside every family: the spline quantile head</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot_tabm.html">TabM: an ensemble of predictive distributions from one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_vae.html">Variational autoencoder with a distribution head</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_variational_classification.html">Out-of-distribution scores: variational classification heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_variational_last_layer.html">Epistemic uncertainty without sampling: a variational last layer</a></li>
@@ -428,6 +458,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="A sensor saturates: it reports clip(y, 0, 10). Readings at 0 or 10 mean &quot;at or beyond the bound&quot;. A normal head treats them as exact values and bends its estimate of the signal towards the bounds. A truncated head is no fix: it assumes values never reach the bounds, so it can only explain piles of readings at a bound by moving the parent loc far outside. The censored (Tobit) head models the clipping itself and recovers the latent signal."><img alt="" src="../_images/sphx_glr_plot_censored_targets_thumb.png" />
 <p><a class="reference internal" href="plot_censored_targets.html"><span class="doc">Clipped readings: normal, truncated and censored heads</span></a></p>
   <div class="sphx-glr-thumbnail-title">Clipped readings: normal, truncated and censored heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A fair comparison of Kleros&#x27;s classifiers across four 2-D binary classification tasks, modelled on scikit-learn&#x27;s classifier comparison. Every model uses its idiomatic Kleros architecture, trains with torch.optim.Adam, stops early on the validation negative log likelihood (NLL), and is evaluated on 1 000 held-out in-distribution test points plus 1 000 out-of-distribution (OOD) points sampled in a ring outside the data."><img alt="" src="../_images/sphx_glr_plot_classifier_comparison_thumb.png" />
+<p><a class="reference internal" href="plot_classifier_comparison.html"><span class="doc">Classifier comparison</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Classifier comparison</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="The land of a region splits into forest, farmland and urban area: three positive shares that sum to 1. Independent beta heads, one per share, can describe each share on its own, but their samples do not sum to 1, and they miss that the shares compete: more forest means less of the rest. Any statement about several shares at once, such as the gap between forest and farmland, comes out wrong. kleros.layers.Dirichlet models the shares jointly, on the simplex."><img alt="" src="../_images/sphx_glr_plot_compositions_thumb.png" />
 <p><a class="reference internal" href="plot_compositions.html"><span class="doc">Compositions: Dirichlet against independent beta heads</span></a></p>
   <div class="sphx-glr-thumbnail-title">Compositions: Dirichlet against independent beta heads</div>
@@ -503,9 +536,6 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="The target has two modes whose distance changes with the input, and the lower mode holds 30 % of the probability. No family with one mode can follow it: a normal head and a Johnson SU head put their median between the modes, where there is no data. The spline quantile head predicts the quantiles themselves, at fixed levels, and joins them with straight lines, so it assumes no family. It is trained with the continuous ranked probability score (CRPS) instead of the likelihood. A mixture of normals, which contains the true distribution here, is the reference."><img alt="" src="../_images/sphx_glr_plot_spline_quantile_thumb.png" />
 <p><a class="reference internal" href="plot_spline_quantile.html"><span class="doc">A shape outside every family: the spline quantile head</span></a></p>
   <div class="sphx-glr-thumbnail-title">A shape outside every family: the spline quantile head</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A network with a distribution head learns the noise of the data (aleatoric uncertainty), but it is as confident far from the training data as near it. An ensemble adds what the members disagree on (epistemic uncertainty): they agree where the data was dense and differ where it was not. TabMBackbone packs an ensemble of MLPs into one module whose members share most of their weights, so the ensemble trains and serves in one forward pass."><img alt="" src="../_images/sphx_glr_plot_tabm_thumb.png" />
-<p><a class="reference internal" href="plot_tabm.html"><span class="doc">TabM: an ensemble of predictive distributions from one model</span></a></p>
-  <div class="sphx-glr-thumbnail-title">TabM: an ensemble of predictive distributions from one model</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) has two distributions: the encoder&#x27;s posterior of a latent code z, and the decoder&#x27;s likelihood of the data x given z. Both are Kleros heads. The encoder ends in kleros.layers.IndependentNormal, whose kl_divergence against the prior N(0, I) is closed form, and its rsample gives reparameterised codes. The decoder ends in a head for the data. Here the noise of the data depends on where it lies, so a decoder with a learned scale is compared with the usual squared-error decoder, a normal of fixed scale."><img alt="" src="../_images/sphx_glr_plot_vae_thumb.png" />
 <p><a class="reference internal" href="plot_vae.html"><span class="doc">Variational autoencoder with a distribution head</span></a></p>
   <div class="sphx-glr-thumbnail-title">Variational autoencoder with a distribution head</div>

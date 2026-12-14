@@ -204,7 +204,7 @@ optimizer with a decay term, decay the weight matrices of the plain layers only:
 
 No kleros layer subclasses a torch layer, so ``plain`` matches none of them. The
 feature layers (numerical embeddings, spectral layers, the TabM backbone) own no
-posterior and no distribution parameter; three gallery scripts train them with
+posterior and no distribution parameter; two gallery scripts train them with
 ``AdamW`` and a light decay.
 
 Initialising the head

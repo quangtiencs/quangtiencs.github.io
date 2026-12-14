@@ -53,15 +53,6 @@ encoded categorical columns, whenever a plain MLP would do: it is usually more a
 and it gives an epistemic uncertainty for free. It is not for images or sequences, whose
 backbones are not MLPs.
 
-.. figure:: ../auto_examples/images/sphx_glr_plot_tabm_001.png
-   :target: ../auto_examples/plot_tabm.html
-   :align: center
-
-In :ref:`sphx_glr_auto_examples_plot_tabm.py`, the training data of a regression has a
-gap. On the test rows, an MLP and TabM reach a test NLL of 0.26 and 0.23. In the gap,
-the MLP's 90% intervals cover 58% of the rows (NLL 1.26); TabM's cover 90% (NLL −0.01),
-and its members disagree 2.5 times more there than on the test rows.
-
 Train the members, not the ensemble
 -----------------------------------
 
@@ -75,10 +66,7 @@ Why: the ensemble's prediction is a combination of the members, so its loss rewa
 members that make up for each other. Each one stops fitting the data on its own: one
 predicts too high where another predicts too low, and they spread apart even on the
 training rows. Their disagreement then no longer says where the model lacks data, which
-is the point of the ensemble. In the example above, TabM trained on the loss of the
-mixture has members that disagree *more* on the test rows than in the gap (epistemic
-standard deviation 0.19 against 0.16, where the right training gives 0.03 against 0.07),
-and its 90% intervals cover 85% of the test rows and 75% of the gap.
+is the point of the ensemble.
 
 With Kleros, the right loss is the loss of the member head: give the params
 ``[B, k, ...]`` and the target repeated for every member, ``head.member_target(y)`` of
@@ -200,10 +188,9 @@ keeps a subset of the members, in every ensemble module of the model at once, so
 each member keeps its own output layer. Choose the members on held-out validation rows,
 never on the training rows, where the members that overfit look best and all members
 agree more than on new data. A greedy choice, adding at each step the member that lowers
-the ensemble's validation NLL the most, works well; the gallery keeps 8 of 32 members at
-no loss. Pruning is optional: a model that is not pruned serves the full ensemble, at
-``k`` times the cost of one member. Training with ``k=32`` and keeping 8 members gives a
-better model than training with ``k=8`` [1]_.
+the ensemble's validation NLL the most, works well. Pruning is optional: a model that is
+not pruned serves the full ensemble, at ``k`` times the cost of one member. Training
+with ``k=32`` and keeping 8 members gives a better model than training with ``k=8`` [1]_.
 
 The math
 --------

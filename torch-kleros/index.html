@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=7de89ed4"></script>
+    <script src="_static/documentation_options.js?v=0c3dd48d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.16.0" />
+  <meta name="docsearch:version" content="0.17.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -203,6 +203,21 @@
   </ul>
 </div></div>
       
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
     </div>
     
   </div>
@@ -303,6 +318,21 @@
   </ul>
 </div></div>
         
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
       </div>
     
   </div>
@@ -335,7 +365,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <a class="reference internal image-reference" href="_images/torch_kleros.png"><img alt="torch-kleros, probabilistic deep learning" class="align-center" src="_images/torch_kleros.png" style="width: 320px;" />
+  <a class="reference internal image-reference" href="_images/torch_kleros.png"><img alt="torch-kleros, probabilistic deep learning" class="align-center" src="_images/torch_kleros.png" style="width: 240px;" />
 </a>
 <section id="torch-kleros">
 <h1>torch-kleros<a class="headerlink" href="#torch-kleros" title="Link to this heading">#</a></h1>
@@ -355,14 +385,19 @@ standard deviations, quantiles and samples.</p>
 <span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_onnx</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"model.onnx"</span><span class="p">,</span> <span class="n">quantiles</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span>
 </pre></div>
 </div>
-<section id="coding-agents">
-<h2>Coding agents<a class="headerlink" href="#coding-agents" title="Link to this heading">#</a></h2>
-<p>The repository ships an <a class="reference external" href="https://agentskills.io">Agent Skill</a> in <code class="docutils literal notranslate"><span class="pre">skills/kleros</span></code>: a
-short workflow, the head catalog, and the fixes of common errors, written for Claude Code
-and other agents that read the format. Copy it from the same version as the installed
-library, into <code class="docutils literal notranslate"><span class="pre">~/.claude/skills/</span></code> for every project or <code class="docutils literal notranslate"><span class="pre">.claude/skills/</span></code> for one:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/quangtiencs/torch-kleros.git
-cp<span class="w"> </span>-r<span class="w"> </span>torch-kleros/skills/kleros<span class="w"> </span>~/.claude/skills/
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<p>Requires Python 3.11 or later and <code class="docutils literal notranslate"><span class="pre">torch</span> <span class="pre">&gt;=</span> <span class="pre">2.14</span></code>. Install from
+<a class="reference external" href="https://pypi.org/project/torch-kleros/">PyPI</a> with
+<a class="reference external" href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>add<span class="w"> </span>torch-kleros<span class="w">                 </span><span class="c1"># add to pyproject.toml and install</span>
+uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"torch-kleros[export]"</span><span class="w">       </span><span class="c1"># with onnx, onnxscript and onnxruntime</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>torch-kleros<span class="w">         </span><span class="c1"># into the active environment</span>
+</pre></div>
+</div>
+<p>or with pip:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>torch-kleros<span class="w">            </span><span class="c1"># the library</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torch-kleros[export]"</span><span class="w">  </span><span class="c1"># with onnx, onnxscript and onnxruntime</span>
 </pre></div>
 </div>
 <div class="toctree-wrapper compound">
@@ -441,7 +476,7 @@ cp<span class="w"> </span>-r<span class="w"> </span>torch-kleros/skills/kleros<s
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coding-agents">Coding agents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
 </ul>
   </nav></div>
 

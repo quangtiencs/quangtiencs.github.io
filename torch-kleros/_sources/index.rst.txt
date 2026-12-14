@@ -1,6 +1,6 @@
 .. image:: _static/torch_kleros.png
    :alt: torch-kleros, probabilistic deep learning
-   :width: 320px
+   :width: 240px
    :align: center
 
 torch-kleros
@@ -24,18 +24,25 @@ standard deviations, quantiles and samples.
     loss = kleros.losses.NLLLoss(head)(model(x), y)
     kleros.serving.export_onnx(model, x[:8], "model.onnx", quantiles=(0.1, 0.5, 0.9))
 
-Coding agents
--------------
+Installation
+------------
 
-The repository ships an `Agent Skill <https://agentskills.io>`_ in ``skills/kleros``: a
-short workflow, the head catalog, and the fixes of common errors, written for Claude Code
-and other agents that read the format. Copy it from the same version as the installed
-library, into ``~/.claude/skills/`` for every project or ``.claude/skills/`` for one:
+Requires Python 3.11 or later and ``torch >= 2.14``. Install from
+`PyPI <https://pypi.org/project/torch-kleros/>`_ with
+`uv <https://docs.astral.sh/uv/>`_:
 
 .. code-block:: bash
 
-    git clone --depth 1 https://github.com/quangtiencs/torch-kleros.git
-    cp -r torch-kleros/skills/kleros ~/.claude/skills/
+    uv add torch-kleros                 # add to pyproject.toml and install
+    uv add "torch-kleros[export]"       # with onnx, onnxscript and onnxruntime
+    uv pip install torch-kleros         # into the active environment
+
+or with pip:
+
+.. code-block:: bash
+
+    pip install torch-kleros            # the library
+    pip install "torch-kleros[export]"  # with onnx, onnxscript and onnxruntime
 
 .. toctree::
    :maxdepth: 2
