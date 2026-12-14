@@ -369,10 +369,40 @@
 </a>
 <section id="torch-kleros">
 <h1>torch-kleros<a class="headerlink" href="#torch-kleros" title="Link to this heading">#</a></h1>
-<p>Probabilistic layers for PyTorch. A <strong>distribution head</strong> maps the output of a network to
-the distribution parameters of the conditional distribution <code class="docutils literal notranslate"><span class="pre">p(y</span> <span class="pre">|</span> <span class="pre">x)</span></code>. It trains with the
-negative log likelihood and exports to a deterministic ONNX graph that serves means,
-standard deviations, quantiles and samples.</p>
+<p><strong>torch-kleros</strong> is a PyTorch library of probabilistic layers for predictive
+uncertainty. <strong>Distribution heads</strong> parameterise the conditional distribution
+<code class="docutils literal notranslate"><span class="pre">p(y</span> <span class="pre">|</span> <span class="pre">x)</span></code> to capture aleatoric uncertainty, while <strong>Bayesian layers</strong>,
+<strong>variational last layers</strong>, and <strong>ensembles</strong> maintain posteriors over weights to
+capture epistemic uncertainty. <strong>Distance-preserving backbones</strong> prevent feature
+collapse so that uncertainty grows reliably away from the training manifold. Layers are
+numerically stable across training and inference, and models export to ONNX and PyTorch
+PT2 archive as deterministic computation graphs.</p>
+<p>The library provides:</p>
+<ul class="simple">
+<li><p><strong>58 distribution heads</strong> spanning continuous, bounded/survival, count and
+signed-integer, categorical/ordinal, directional, compositional, symmetric
+positive-definite matrix, and correlated multivariate or multimodal targets—plus two
+non-parametric heads and an ensemble-averaging head.</p></li>
+<li><p><strong>Numerical stability:</strong> centred, overflow-safe parameterisations accurate in both
+<code class="docutils literal notranslate"><span class="pre">float32</span></code> and <code class="docutils literal notranslate"><span class="pre">float64</span></code>.</p></li>
+<li><p><strong>Deterministic serving:</strong> verified export to ONNX and <code class="docutils literal notranslate"><span class="pre">.pt2</span></code> for every head, with
+optional AOTInductor compilation.</p></li>
+<li><p><strong>Bayesian &amp; variational last layers:</strong> weight posteriors at any depth, and
+closed-form posterior marginalisation at the last layer—returning aleatoric and
+epistemic uncertainty (plus an OOD score for GP last layers) in a single forward
+pass.</p></li>
+<li><p><strong>Spectral normalisation:</strong> drop-in linear, convolutional, and batch-normalisation
+layers with bounded Lipschitz constants for distance-preserving representations.</p></li>
+<li><p><strong>Random Fourier features:</strong> orthogonal-frequency approximations to RBF and Matérn
+kernels with a learned lengthscale, turning a variational last layer into an
+approximate Gaussian process.</p></li>
+<li><p><strong>Tabular embeddings:</strong> periodic and piecewise-linear encodings for continuous
+numerical features.</p></li>
+<li><p><strong>Tabular ensembles:</strong> parameter-efficient ensemble backbones pairing per-member
+distribution heads with a mixture-averaged serving head.</p></li>
+<li><p><strong>Nested-prefix linear layers:</strong> Matryoshka projections supporting post-training
+truncation of feature vectors and latent codes.</p></li>
+</ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
 

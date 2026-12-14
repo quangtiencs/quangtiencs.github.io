@@ -6,10 +6,40 @@
 torch-kleros
 ============
 
-Probabilistic layers for PyTorch. A **distribution head** maps the output of a network to
-the distribution parameters of the conditional distribution ``p(y | x)``. It trains with the
-negative log likelihood and exports to a deterministic ONNX graph that serves means,
-standard deviations, quantiles and samples.
+**torch-kleros** is a PyTorch library of probabilistic layers for predictive
+uncertainty. **Distribution heads** parameterise the conditional distribution
+``p(y | x)`` to capture aleatoric uncertainty, while **Bayesian layers**,
+**variational last layers**, and **ensembles** maintain posteriors over weights to
+capture epistemic uncertainty. **Distance-preserving backbones** prevent feature
+collapse so that uncertainty grows reliably away from the training manifold. Layers are
+numerically stable across training and inference, and models export to ONNX and PyTorch
+PT2 archive as deterministic computation graphs.
+
+The library provides:
+
+- **58 distribution heads** spanning continuous, bounded/survival, count and
+  signed-integer, categorical/ordinal, directional, compositional, symmetric
+  positive-definite matrix, and correlated multivariate or multimodal targets—plus two
+  non-parametric heads and an ensemble-averaging head.
+- **Numerical stability:** centred, overflow-safe parameterisations accurate in both
+  ``float32`` and ``float64``.
+- **Deterministic serving:** verified export to ONNX and ``.pt2`` for every head, with
+  optional AOTInductor compilation.
+- **Bayesian & variational last layers:** weight posteriors at any depth, and
+  closed-form posterior marginalisation at the last layer—returning aleatoric and
+  epistemic uncertainty (plus an OOD score for GP last layers) in a single forward
+  pass.
+- **Spectral normalisation:** drop-in linear, convolutional, and batch-normalisation
+  layers with bounded Lipschitz constants for distance-preserving representations.
+- **Random Fourier features:** orthogonal-frequency approximations to RBF and Matérn
+  kernels with a learned lengthscale, turning a variational last layer into an
+  approximate Gaussian process.
+- **Tabular embeddings:** periodic and piecewise-linear encodings for continuous
+  numerical features.
+- **Tabular ensembles:** parameter-efficient ensemble backbones pairing per-member
+  distribution heads with a mixture-averaged serving head.
+- **Nested-prefix linear layers:** Matryoshka projections supporting post-training
+  truncation of feature vectors and latent codes.
 
 .. code-block:: python
 
