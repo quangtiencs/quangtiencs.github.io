@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=0c3dd48d"></script>
+    <script src="../../_static/documentation_options.js?v=ba2e7b09"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.17.0" />
+  <meta name="docsearch:version" content="0.18.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -538,10 +538,7 @@ standardisation and the slices that <code class="docutils literal notranslate"><
 <dt><strong>shape</strong><span class="classifier">tuple of int</span></dt><dd><p>Shape of the constrained distribution parameter, without batch dims. Distribution
 parameters with a role start with the head’s <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>.</p>
 </dd>
-<dt><strong>constraint</strong><span class="classifier">str</span></dt><dd><p>Name of the constraint in <a class="reference internal" href="../constraints.html#module-kleros.constraints" title="kleros.constraints"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a> that maps raw outputs to values
-(<code class="docutils literal notranslate"><span class="pre">&quot;real&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;positive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;positive_exp&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;unit_interval&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;logits_softmax&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lower_cholesky&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;unit_vector&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;probit_logits&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cloglog_logits&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cauchit_logits&quot;</span></code>).</p>
+<dt><strong>constraint</strong><span class="classifier">{“real”, “positive”, “positive_exp”, “unit_interval”, “logits_softmax”, “logits_sigmoid”}</span></dt><dd><p>Name of the constraint in <a class="reference internal" href="../constraints.html#module-kleros.constraints" title="kleros.constraints"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a> that maps raw outputs to values.</p>
 </dd>
 <dt><strong>role</strong><span class="classifier">{None, “location”, “scale”}, default=None</span></dt><dd><p>How standardisation transforms the value: <code class="docutils literal notranslate"><span class="pre">&quot;location&quot;</span></code> becomes
 <code class="docutils literal notranslate"><span class="pre">target_loc</span> <span class="pre">+</span> <span class="pre">target_scale</span> <span class="pre">*</span> <span class="pre">v</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;scale&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">target_scale</span> <span class="pre">*</span> <span class="pre">v</span></code> and

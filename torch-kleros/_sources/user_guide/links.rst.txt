@@ -20,15 +20,8 @@ Constraint                Forward (raw to value)              Used for
 ``"positive"``            ``softplus(x) + min_positive``      scales (role ``"scale"``)
 ``"positive_exp"``        ``exp(min(x, 80)) + min_positive``  unitless shape values: asymmetry, tail weight
 ``"logits_softmax"``      identity, then ``softmax``          mixture weights, classes
-``"logits_sigmoid"``      identity, then ``sigmoid``          probabilities of binary events (logit link)
-``"probit_logits"``       ``logit(Phi(x))``                   binary events (probit link)
-``"cloglog_logits"``      ``logit(1 - exp(-e^x))``            binary events (complementary log-log link)
-``"cauchit_logits"``      ``logit(1/2 + atan(x) / pi)``       binary events (cauchit link)
+``"logits_sigmoid"``      identity, then ``sigmoid``          probabilities of binary events
 ========================  ==================================  ==========================================
-
-The last three return the logit of the probability, just like ``"logits_sigmoid"``, so
-:class:`~kleros.layers.IndependentBernoulli` reads ``logits`` the same way whatever its
-``link`` is, and rare events keep relative accuracy in ONNX.
 
 Softplus or exp
 ---------------

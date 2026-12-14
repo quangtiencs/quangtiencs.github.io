@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0c3dd48d"></script>
+    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.17.0" />
+  <meta name="docsearch:version" content="0.18.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -464,26 +464,11 @@ In GLM terms the constraint is the inverse link function. The head applies it in
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code></p></td>
 <td><p>identity, then <code class="docutils literal notranslate"><span class="pre">sigmoid</span></code></p></td>
-<td><p>probabilities of binary events (logit link)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;probit_logits&quot;</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logit(Phi(x))</span></code></p></td>
-<td><p>binary events (probit link)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cloglog_logits&quot;</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logit(1</span> <span class="pre">-</span> <span class="pre">exp(-e^x))</span></code></p></td>
-<td><p>binary events (complementary log-log link)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cauchit_logits&quot;</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">logit(1/2</span> <span class="pre">+</span> <span class="pre">atan(x)</span> <span class="pre">/</span> <span class="pre">pi)</span></code></p></td>
-<td><p>binary events (cauchit link)</p></td>
+<td><p>probabilities of binary events</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The last three return the logit of the probability, just like <code class="docutils literal notranslate"><span class="pre">&quot;logits_sigmoid&quot;</span></code>, so
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> reads <code class="docutils literal notranslate"><span class="pre">logits</span></code> the same way whatever its
-<code class="docutils literal notranslate"><span class="pre">link</span></code> is, and rare events keep relative accuracy in ONNX.</p>
 <section id="softplus-or-exp">
 <h2>Softplus or exp<a class="headerlink" href="#softplus-or-exp" title="Link to this heading">#</a></h2>
 <p>Standardisation keeps scales near 1, where softplus is close to linear and its gradient is
