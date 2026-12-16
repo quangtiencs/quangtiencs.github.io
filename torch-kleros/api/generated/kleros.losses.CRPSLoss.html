@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -454,6 +454,16 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.serving.find_head.html">kleros.serving.find_head</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../metrics.html"><code class="docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.pit.html">kleros.metrics.pit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.coverage.html">kleros.metrics.coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.reliability.html">kleros.metrics.reliability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.interval_score.html">kleros.metrics.interval_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.quantile_score.html">kleros.metrics.quantile_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.energy_score.html">kleros.metrics.energy_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.variogram_score.html">kleros.metrics.variogram_score</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../constraints.html"><code class="docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.Constraint.html">kleros.constraints.Constraint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.get.html">kleros.constraints.get</a></li>
@@ -541,6 +551,11 @@ closed-form score: one distant target moves the fit less.</p>
 <p><span class="versionmodified changed">Changed in version 0.9.0: </span>Trains eleven more heads; before, <a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a>
 only.</p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.19.0: </span>Trains eighteen more heads: counts and ordered classes with the ranked probability
+score, bounded, skewed and zero-mass heads, two more mixtures, and
+<a class="reference internal" href="kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a> with the circular score.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -566,11 +581,15 @@ standardised units. Both checks sync the device. Pass <code class="docutils lite
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">head</span></code> is not a <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a>.</p>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">head</span></code> is not a <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a>, or is an
+<a class="reference internal" href="kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a>, whose members train on their
+own loss.</p>
 </dd>
 <dt>NotImplementedError</dt><dd><p>If the head has no closed-form score (<code class="docutils literal notranslate"><span class="pre">head.has_crps</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
 </dd>
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">reduction</span></code> is unknown.</p>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">reduction</span></code> is unknown; at the first call, if the head’s score does not exist
+for its fixed <code class="docutils literal notranslate"><span class="pre">df</span></code> (<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1/2</span></code>, <a class="reference internal" href="kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>).</p>
 </dd>
 </dl>
 </dd>
@@ -596,8 +615,10 @@ gives</p>
 <p>The loss sees the head’s buffers only, never <a class="reference internal" href="../../glossary.html#term-per-row-statistics"><span class="xref std std-term">per-row statistics</span></a> passed to the
 head’s <code class="docutils literal notranslate"><span class="pre">forward</span></code>: with those, pass <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">target_scale</span></code> of each row. For
 the score in original units call <code class="docutils literal notranslate"><span class="pre">head.crps</span></code>. The statistics of
-<a class="reference internal" href="kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a> describe <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>, so its unit of <code class="docutils literal notranslate"><span class="pre">y</span></code>
-is <code class="docutils literal notranslate"><span class="pre">exp(target_loc)</span> <span class="pre">*</span> <span class="pre">target_scale</span></code>.</p>
+<a class="reference internal" href="kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a>,
+<a class="reference internal" href="kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a> and
+<a class="reference internal" href="kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a> describe <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>, so their unit
+of <code class="docutils literal notranslate"><span class="pre">y</span></code> is <code class="docutils literal notranslate"><span class="pre">exp(target_loc)</span> <span class="pre">*</span> <span class="pre">target_scale</span></code>.</p>
 <p>The score is a proper scoring rule <a class="reference internal" href="#raf1bfa57a785-1" id="id1">[1]</a>, as the likelihood is: the expectation of
 either is smallest at the true distribution, so both recover it when the head’s
 family contains it. They differ when it does not, and in what one target can do. The

@@ -21,4 +21,5 @@ User guide
    tabm
    matryoshka
    serving
+   metrics
    evaluation

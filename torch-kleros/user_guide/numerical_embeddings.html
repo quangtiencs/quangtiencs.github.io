@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -519,8 +520,10 @@ MLP directly. It may suit small data sets, with few bins.</p></li>
 <code class="docutils literal notranslate"><span class="pre">[B...,</span> <span class="pre">num_features,</span> <span class="pre">embedding_dim]</span></code> (the encoding returns
 <code class="docutils literal notranslate"><span class="pre">[B...,</span> <span class="pre">num_features</span> <span class="pre">*</span> <span class="pre">num_bins]</span></code>); the attribute <code class="docutils literal notranslate"><span class="pre">output_shape</span></code> sizes the next
 layer. The parameter names are those of
-<code class="docutils literal notranslate"><span class="pre">rtdl_num_embeddings</span></code>, so weights trained with that package load with
-<code class="docutils literal notranslate"><span class="pre">load_state_dict</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">rtdl_num_embeddings</span></code>, so weights of its linear and periodic embeddings load with
+<code class="docutils literal notranslate"><span class="pre">load_state_dict</span></code>. The piecewise-linear embeddings do not: their bin edges are
+buffers here and arguments there, and their weight has <code class="docutils literal notranslate"><span class="pre">num_bins</span></code> rows per feature,
+with padding rows that <code class="docutils literal notranslate"><span class="pre">rtdl_num_embeddings</span></code> drops.</p>
 </section>
 <section id="the-math">
 <h2>The math<a class="headerlink" href="#the-math" title="Link to this heading">#</a></h2>

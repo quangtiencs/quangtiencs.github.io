@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -453,6 +453,16 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.serving.find_head.html">kleros.serving.find_head</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../metrics.html"><code class="docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.pit.html">kleros.metrics.pit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.coverage.html">kleros.metrics.coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.reliability.html">kleros.metrics.reliability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.interval_score.html">kleros.metrics.interval_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.quantile_score.html">kleros.metrics.quantile_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.energy_score.html">kleros.metrics.energy_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.variogram_score.html">kleros.metrics.variogram_score</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../constraints.html"><code class="docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.Constraint.html">kleros.constraints.Constraint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.get.html">kleros.constraints.get</a></li>
@@ -586,10 +596,12 @@ or <code class="docutils literal notranslate"><span class="pre">init_scale</span
 </div>
 <p class="rubric">Notes</p>
 <p>The posterior, the prior, the scale floor and the centred KL divergence are those of
-<a class="reference internal" href="kleros.layers.BayesianLinear.html#kleros.layers.BayesianLinear" title="kleros.layers.BayesianLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianLinear</span></code></a>. Neighbouring outputs share weights, so the
-local reparameterisation draws them independently although sampled weights would
-correlate them; each output still has the exact marginal distribution, and the ELBO
-gradient stays unbiased.</p>
+<a class="reference internal" href="kleros.layers.BayesianLinear.html#kleros.layers.BayesianLinear" title="kleros.layers.BayesianLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianLinear</span></code></a>. Neighbouring outputs of one sample share
+weights, which would correlate them, but the local reparameterisation draws them
+independently. Each output keeps its exact marginal distribution, their joint
+distribution does not, so the loss is not an unbiased estimate of the ELBO of the
+weight posterior, as sampled weights would give; it trades that bias for gradients
+of lower variance. Outputs of different samples are independent either way.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>

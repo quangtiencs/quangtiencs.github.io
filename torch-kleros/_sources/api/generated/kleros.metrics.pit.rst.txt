@@ -1,0 +1,6 @@
+﻿kleros.metrics.pit
+==================
+
+.. currentmodule:: kleros.metrics
+
+.. autofunction:: pit

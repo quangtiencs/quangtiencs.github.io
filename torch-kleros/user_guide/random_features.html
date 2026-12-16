@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -617,8 +618,9 @@ the float32 error of an output ten times smaller. The layer is deterministic and
 exports with <code class="docutils literal notranslate"><span class="pre">Sub</span></code>, <code class="docutils literal notranslate"><span class="pre">MatMul</span></code>, <code class="docutils literal notranslate"><span class="pre">Cos</span></code>, <code class="docutils literal notranslate"><span class="pre">Sin</span></code> and <code class="docutils literal notranslate"><span class="pre">Concat</span></code>; the frequencies are
 constants of the graph (<a class="reference internal" href="serving.html#serving"><span class="std std-ref">Serving</span></a>).</p></li>
 <li><p><strong>The Matérn kernels need more outputs.</strong> Their heavy-tailed frequencies give the
-estimate about twice the mean squared error of the RBF’s: they need 1024 outputs for
-the error of 512 with the RBF. In design 0014 they fitted better only on raw inputs
+estimate about twice the mean squared error of the RBF’s at <code class="docutils literal notranslate"><span class="pre">in_features</span> <span class="pre">=</span> <span class="pre">8</span></code>: they
+need 1024 outputs for the error of 512 with the RBF. In higher dims the gap grows,
+because the orthogonal directions lower the RBF’s error more. In design 0014 they fitted better only on raw inputs
 in one dim, and the RBF was best behind a backbone; keep <code class="docutils literal notranslate"><span class="pre">kernel=&quot;rbf&quot;</span></code> unless the
 function is rough and the inputs are few.</p></li>
 </ul>

@@ -11,4 +11,5 @@ only these namespaces and ``__version__``.
    losses
    infer
    serving
+   metrics
    constraints

@@ -1,0 +1,6 @@
+﻿kleros.metrics.coverage
+=======================
+
+.. currentmodule:: kleros.metrics
+
+.. autofunction:: coverage

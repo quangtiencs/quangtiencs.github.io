@@ -70,17 +70,66 @@ weights, reductions and checks:
     loss = loss_fn(model(x), y)
 
 **Which heads.** The loss needs a head with a closed-form score, ``head.has_crps``:
-:class:`~kleros.layers.IndependentNormal`, :class:`~kleros.layers.IndependentLaplace`,
-:class:`~kleros.layers.IndependentLogistic`, :class:`~kleros.layers.IndependentCauchy`,
-:class:`~kleros.layers.IndependentGumbel`, :class:`~kleros.layers.IndependentStudentT`
-(for ``df > 1/2``), :class:`~kleros.layers.IndependentAsymmetricLaplace`,
-:class:`~kleros.layers.IndependentLogNormal`, :class:`~kleros.layers.IndependentGamma`,
-:class:`~kleros.layers.IndependentCensoredNormal`,
-:class:`~kleros.layers.IndependentMixtureNormal`,
-:class:`~kleros.layers.IndependentSplineQuantile` and
-:class:`~kleros.layers.IndependentBernoulli` (the Brier score). For any other head the
-loss raises ``NotImplementedError`` and names the loss that trains it. The score is
-that of one real variable, so joint, directional and nominal heads have none.
+every ``Independent*`` head of a real, positive, bounded, count or ordinal target except
+:class:`~kleros.layers.IndependentJohnsonSU`,
+:class:`~kleros.layers.IndependentStudentTLearnedDf`, the mixtures of logistic or
+Student's t components and the right-censored heads, whose score would need the
+censoring distribution. :class:`~kleros.layers.IndependentStudentT` needs
+``df > 1/2`` and :class:`~kleros.layers.IndependentSkewStudentT` ``df > 1``; for
+:class:`~kleros.layers.IndependentBernoulli` the score is the Brier score. For any other
+head the loss raises ``NotImplementedError`` and names the loss that trains it. The score
+is that of one real variable, so joint and nominal heads have none; of the directional
+heads, :class:`~kleros.layers.IndependentVonMises` has the circular score below.
+
+**Counts, ordered classes and angles.** On the integers the integral is the ranked
+probability score [2]_, :math:`\sum_k (F(k) - \mathbf{1}\{y \le k\})^2`, which credits
+probability placed on the classes or counts next to the observed one, where the
+likelihood sees only the probability of the observed one. On the circle the integral has
+no meaning; :class:`~kleros.layers.IndependentVonMises` uses the circular score [3]_,
+:math:`\mathbb{E}\,d(X, y) - \tfrac12 \mathbb{E}\,d(X, X')` with :math:`d` the arc
+distance, whose derivative in :math:`y` is also between -1 and 1. It is proper, and
+strictly proper among von Mises distributions; it does not see the even harmonics of a
+general distribution on the circle (for example two modes half a turn apart).
+
+For :class:`~kleros.layers.IndependentOrdinalLogistic` on 6497 samples of 11 features
+graded in 7 ordered classes (the data of the gallery example on ordered classes, the
+same network, 1500 Adam steps, a fixed test set of 1625 samples, mean of three draws of
+each training set), the score helps when labels are few and costs a little when they
+are many:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 19 19 19 19
+
+   * - Training labels
+     - test NLL, ``NLLLoss``
+     - test NLL, ``CRPSLoss``
+     - test RPS, ``NLLLoss``
+     - test RPS, ``CRPSLoss``
+   * - 250
+     - 1.665
+     - 1.582
+     - 0.553
+     - 0.539
+   * - 500
+     - 1.355
+     - 1.327
+     - 0.456
+     - 0.455
+   * - 1000
+     - 1.161
+     - 1.156
+     - 0.392
+     - 0.393
+   * - 4872
+     - 1.055
+     - 1.059
+     - 0.351
+     - 0.352
+
+Without early stopping the likelihood overfits a few hundred labels, and the score,
+whose gradient is bounded, overfits less: it wins even by the likelihood's own measure.
+From about 1000 labels the two are equal within the spread of the draws.
 
 **When to use it.** It is the only loss of
 :class:`~kleros.layers.IndependentSplineQuantile`, whose step density maximum likelihood
@@ -137,8 +186,10 @@ divides the score of each element by the head's ``target_scale``;
 :meth:`~kleros.layers.DistributionHead.crps` itself returns original units, for
 reporting. With :term:`per-row statistics` the loss does not see the scale of a row:
 pass ``weight=1 / target_scale`` of each row. The statistics of
-:class:`~kleros.layers.IndependentLogNormal` describe ``log y``; its unit of ``y`` is
-``exp(target_loc) * target_scale``. The values of the two losses are not comparable:
+:class:`~kleros.layers.IndependentLogNormal`,
+:class:`~kleros.layers.IndependentMixtureLogNormal` and
+:class:`~kleros.layers.IndependentHurdleLogNormal` describe ``log y``; their unit of
+``y`` is ``exp(target_loc) * target_scale``. The values of the two losses are not comparable:
 compare models by one score on held-out data.
 
 **Accuracy and cost.** The published formulas of the score subtract terms of the size of
@@ -153,13 +204,21 @@ mean does. And the cost differs by head: per 4000 elements on one thread, the lo
 its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy, asymmetric Laplace
 and Bernoulli heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture,
 censored normal and log-normal heads; 7 ms for the gamma head and 10 ms for the
-Student's t head, which need an incomplete gamma or beta function per element.
+Student's t head, which need an incomplete gamma or beta function per element. Against
+their own likelihood, the other heads cost less (ordinal), 3 to 4 times (discrete
+Laplace, beta-binomial, Poisson, skew Student's t; the binomial 2.6 times and the
+truncated normal 2.7 times with two bounds), 7 to 11 times (zero-inflated Poisson,
+truncated normal with one bound, Laplace mixture), 20 to 40 times (negative
+binomial, beta, zero-one inflated beta, hurdle, zero-inflated negative binomial,
+von Mises), 75 times (log-normal mixture) and 100 times (Weibull). Each head's Notes
+give its float32 accuracy and limits; the scores built on the incomplete beta function
+(negative binomial, beta) share its float32 floor, about 1e-5 absolute.
 
 **Without a closed form.** For a head without ``has_crps``, the score can be estimated
 from two sets of draws — :meth:`~kleros.layers.DistributionHead.sample` for evaluation,
 or ``rsample`` to train with gradients — as
 :math:`\mathbb{E}|X - y| - \tfrac12 \mathbb{E}|X - X'|`. With 16 draws per set its
-quantiles are 8 % further off than those of the closed form, at 7 to 18 times its cost
+quantiles are 8 % further off than those of the closed form, at 8 to 19 times its cost
 for the normal, Laplace, logistic, Cauchy and asymmetric Laplace heads, and it does not
 converge for a distribution without a mean.
 
@@ -233,3 +292,9 @@ References
 .. [1] Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules, prediction,
    and estimation. Journal of the American Statistical Association 102(477), 359-378.
    :doi:`10.1198/016214506000001437`
+.. [2] Epstein, E. S. (1969). A scoring system for probability forecasts of ranked
+   categories. Journal of Applied Meteorology 8(6), 985-987.
+.. [3] Grimit, E. P., Gneiting, T., Berrocal, V. J. and Johnson, N. A. (2006). The
+   continuous ranked probability score for circular variables and its application to
+   mesoscale forecast ensemble verification. Quarterly Journal of the Royal
+   Meteorological Society 132(621C), 2925-2942. :doi:`10.1256/qj.05.235`

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Evaluating predictive distributions &#8212; torch-kleros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/metrics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Evaluation of the heads" href="evaluation.html" />
+    <link rel="prev" title="Serving" href="serving.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.19.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/torch_kleros_mark.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">torch-kleros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../glossary.html">
+    Glossary
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/quangtiencs/torch-kleros" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="heads.html">Distribution heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="links.html">Constraints and links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="standardisation.html">Standardisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="last_layer.html">Variational last layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sparse_gp.html">Sparse GP last layers and OOD scores</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral layers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="random_features.html">Random Fourier features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_embeddings.html">Numerical embeddings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Evaluating predictive distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Evaluating predictive distributions</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="evaluating-predictive-distributions">
+<span id="metrics"></span><h1>Evaluating predictive distributions<a class="headerlink" href="#evaluating-predictive-distributions" title="Link to this heading">#</a></h1>
+<p>A head trained with the NLL or the CRPS reaches a low loss, but the loss does not say
+<em>how</em> its predictive distributions are wrong: too narrow, too wide, biased, with the
+wrong tails, or with the wrong dependence between targets. <a class="reference internal" href="../api/metrics.html#module-kleros.metrics" title="kleros.metrics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a> answers
+these questions on held-out targets.</p>
+<p>The accepted standard is to <em>maximise sharpness subject to calibration</em> <a class="footnote-reference brackets" href="#id9" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. A model is
+<a class="reference internal" href="../glossary.html#term-calibration"><span class="xref std std-term">calibrated</span></a> when its probabilities match what happens: targets fall below the
+predicted 0.9 quantile 90 % of the time, and events given probability 0.8 happen 80 % of
+the time. <a class="reference internal" href="../glossary.html#term-sharpness"><span class="xref std std-term">Sharpness</span></a> is how concentrated its predictions are. A model that always
+predicts the marginal distribution of <code class="docutils literal notranslate"><span class="pre">y</span></code> is calibrated and useless; among calibrated
+models, the sharper one knows more. Models are compared with <a class="reference internal" href="../glossary.html#term-proper-scoring-rule"><span class="xref std std-term">proper scoring
+rules</span></a>, whose expectation is best for the true distribution, so
+that no model can gain by misreporting <a class="footnote-reference brackets" href="#id10" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+<section id="when-to-use-which">
+<h2>When to use which<a class="headerlink" href="#when-to-use-which" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Is the whole distribution calibrated?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pit()</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Do the intervals hold their level?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.coverage.html#kleros.metrics.coverage" title="kleros.metrics.coverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage()</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>How good are the intervals, width included?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.interval_score.html#kleros.metrics.interval_score" title="kleros.metrics.interval_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">interval_score()</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How good is each quantile, in the tails too?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.quantile_score.html#kleros.metrics.quantile_score" title="kleros.metrics.quantile_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantile_score()</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>How good is the distribution of a vector?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.energy_score.html#kleros.metrics.energy_score" title="kleros.metrics.energy_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">energy_score()</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Is the correlation between elements right?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.variogram_score.html#kleros.metrics.variogram_score" title="kleros.metrics.variogram_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">variogram_score()</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Are a classifier’s probabilities calibrated?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">reliability()</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How good is the distribution overall?</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.nll" title="kleros.layers.DistributionHead.nll"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nll()</span></code></a>,
+<a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.crps" title="kleros.layers.DistributionHead.crps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crps()</span></code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every function takes the head, its distribution parameters and the targets, in this
+order, and returns a value per element or per row in the units of <code class="docutils literal notranslate"><span class="pre">y</span></code>. Nothing is
+averaged, so a mask or a weight is a mean over the entries you keep:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+
+<span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNegativeBinomial</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">pit</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>             <span class="c1"># a flat histogram is good</span>
+<span class="n">hit</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">coverage</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">hit</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>                               <span class="c1"># close to 0.5 and 0.9</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">crps</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>                  <span class="c1"># lower is better</span>
+</pre></div>
+</div>
+</section>
+<section id="calibration-of-the-whole-distribution-the-pit">
+<h2>Calibration of the whole distribution: the PIT<a class="headerlink" href="#calibration-of-the-whole-distribution-the-pit" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="../glossary.html#term-PIT"><span class="xref std std-term">PIT</span></a> of a target is its predictive cdf, <span class="math notranslate nohighlight">\(u = F(y)\)</span>. If <code class="docutils literal notranslate"><span class="pre">y</span></code> is drawn
+from <span class="math notranslate nohighlight">\(F\)</span>, then <span class="math notranslate nohighlight">\(u\)</span> is uniform on <span class="math notranslate nohighlight">\([0, 1]\)</span>, so a histogram of the PIT
+values over held-out targets is a picture of calibration: flat when calibrated, U-shaped
+when the predictions are too narrow (targets land in the tails too often), hump-shaped
+when they are too wide, sloped when they are biased.</p>
+<p>For counts, labels and other distributions with atoms, <span class="math notranslate nohighlight">\(F(y)\)</span> alone is not uniform
+even for the true model: with a Poisson rate of 0.3 most targets are 0 and all of them
+get <span class="math notranslate nohighlight">\(F(0) = 0.74\)</span>. <a class="reference internal" href="../api/generated/kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pit()</span></code></a> then draws <span class="math notranslate nohighlight">\(u\)</span> uniformly
+between <span class="math notranslate nohighlight">\(P(Y &lt; y)\)</span> and <span class="math notranslate nohighlight">\(F(y)\)</span> <a class="footnote-reference brackets" href="#id11" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, using
+<a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.cdf_below" title="kleros.layers.DistributionHead.cdf_below"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cdf_below()</span></code></a>. On 20,000 targets of a correct
+Poisson model the Kolmogorov–Smirnov distance to the uniform is 0.74 at rate 0.3 and
+0.07 at rate 30 without this step, and 0.005 with it (design 0025). The same holds for
+the bounds of <a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a>, the zero of the hurdle
+and zero-inflated heads, and 0 and 1 of
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a>.</p>
+<figure class="align-center" id="id16">
+<a class="reference external image-reference" href="../auto_examples/plot_overdispersed_counts.html"><img alt="../_images/sphx_glr_plot_overdispersed_counts_001.png" src="../_images/sphx_glr_plot_overdispersed_counts_001.png" />
+</a>
+<figcaption>
+<p><span class="caption-text">PIT histograms of held-out hourly counts: U-shaped for a Poisson head, whose
+intervals are too narrow, and flat for a negative binomial head
+(<a class="reference internal" href="../auto_examples/plot_overdispersed_counts.html#sphx-glr-auto-examples-plot-overdispersed-counts-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a>).</span><a class="headerlink" href="#id16" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A head written by a user whose distribution has atoms must implement <code class="docutils literal notranslate"><span class="pre">_cdf_below</span></code>;
+otherwise <a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.cdf_below" title="kleros.layers.DistributionHead.cdf_below"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cdf_below()</span></code></a> returns the cdf and the PIT
+histogram of a correct model is not flat.</p>
+</section>
+<section id="intervals-and-quantiles">
+<h2>Intervals and quantiles<a class="headerlink" href="#intervals-and-quantiles" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/kleros.metrics.coverage.html#kleros.metrics.coverage" title="kleros.metrics.coverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage()</span></code></a> checks whether each target lies in the closed central
+interval between the quantiles at <span class="math notranslate nohighlight">\((1 - \text{level})/2\)</span> and
+<span class="math notranslate nohighlight">\((1 + \text{level})/2\)</span>. Its mean should be close to the level, within about
+<span class="math notranslate nohighlight">\(2\sqrt{\text{level}(1 - \text{level})/N}\)</span> for <span class="math notranslate nohighlight">\(N\)</span> targets. For a discrete
+target the interval holds at least its level, so its coverage may exceed it. For
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a> the interval is an arc centred on the mean
+direction, and a target is compared with it on the same branch of the circle, so arcs
+that cross the cut at <span class="math notranslate nohighlight">\(\pm\pi\)</span> count correctly.</p>
+<p>Coverage alone rewards wide intervals. <a class="reference internal" href="../api/generated/kleros.metrics.interval_score.html#kleros.metrics.interval_score" title="kleros.metrics.interval_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">interval_score()</span></code></a> scores
+the width and the misses together <a class="footnote-reference brackets" href="#id10" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[S(l, u; y) = (u - l) + \frac{2}{\alpha}(l - y)\,\mathbb{1}\{y &lt; l\}
+             + \frac{2}{\alpha}(y - u)\,\mathbb{1}\{y &gt; u\},
+\qquad \alpha = 1 - \text{level}.\]</div>
+<p><a class="reference internal" href="../api/generated/kleros.metrics.quantile_score.html#kleros.metrics.quantile_score" title="kleros.metrics.quantile_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantile_score()</span></code></a> gives the pinball loss of each quantile; its
+integral over the levels is half the CRPS, so scoring several levels shows where, body
+or tails, a model gains or loses.</p>
+</section>
+<section id="vectors-energy-and-variogram-scores">
+<h2>Vectors: energy and variogram scores<a class="headerlink" href="#vectors-energy-and-variogram-scores" title="Link to this heading">#</a></h2>
+<p>The CRPS scores each element on its own, so it cannot tell a model with the right
+correlation between elements from one without. The energy score <a class="footnote-reference brackets" href="#id12" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> scores the joint
+distribution,</p>
+<div class="math notranslate nohighlight">
+\[\text{ES}(F, y) = \mathbb{E}\|X - y\| - \tfrac{1}{2}\,\mathbb{E}\|X - X'\|,\]</div>
+<p>and equals the CRPS for a scalar. <a class="reference internal" href="../api/generated/kleros.metrics.energy_score.html#kleros.metrics.energy_score" title="kleros.metrics.energy_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">energy_score()</span></code></a> estimates it
+from <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> draws per row, with the unbiased estimator: the sum over pairs is
+divided by <span class="math notranslate nohighlight">\(m(m - 1)\)</span>. Dividing by <span class="math notranslate nohighlight">\(m^2\)</span> instead overstates it by 6 % at
+<span class="math notranslate nohighlight">\(m = 10\)</span> and 1.5 % at <span class="math notranslate nohighlight">\(m = 50\)</span>. The estimate of one row is noisy, a relative
+standard deviation of about 0.14 at <span class="math notranslate nohighlight">\(m = 50\)</span> and 0.07 at <span class="math notranslate nohighlight">\(m = 200\)</span>, but
+the mean over many rows is accurate.</p>
+<p>The energy score is known to discriminate poorly between correlations; the variogram
+score was proposed for that reason <a class="footnote-reference brackets" href="#id13" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. It compares the differences
+<span class="math notranslate nohighlight">\(|y_i - y_j|^p\)</span> between elements with those the model predicts. It does not see a
+shift common to all elements, so use it next to the energy score, not in place of it.</p>
+</section>
+<section id="classifiers-reliability-and-the-ece">
+<h2>Classifiers: reliability and the ECE<a class="headerlink" href="#classifiers-reliability-and-the-ece" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">reliability()</span></code></a> groups the predictions into bins by their predicted
+probability (<span class="math notranslate nohighlight">\(P(y = 1)\)</span> for <a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a>, the
+largest class probability otherwise) and returns, per bin, the mean probability and the
+observed frequency: the two axes of a reliability diagram <a class="footnote-reference brackets" href="#id14" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. The expected calibration
+error (ECE) is their mean absolute difference, weighted by the bin counts.</p>
+<p>The binned ECE is biased upwards. With the default 15 equal-width bins, a perfectly
+calibrated classifier gets about 0.02 on 2,000 predictions and 0.01 on 10,000 (design
+0025), the size of the differences that are often reported as miscalibration. <a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">reliability()</span></code></a> therefore
+returns <code class="docutils literal notranslate"><span class="pre">ece_reference</span></code> with every <code class="docutils literal notranslate"><span class="pre">ece</span></code>: the error of a perfectly calibrated
+classifier with the same predictions, estimated by drawing labels from the predicted
+probabilities <a class="footnote-reference brackets" href="#id15" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>. An <code class="docutils literal notranslate"><span class="pre">ece</span></code> close to <code class="docutils literal notranslate"><span class="pre">ece_reference</span></code> is as calibrated as this sample
+can tell.</p>
+</section>
+<section id="costs-and-limits">
+<h2>Costs and limits<a class="headerlink" href="#costs-and-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>All metrics run eagerly and are not exported; they use the head’s own <code class="docutils literal notranslate"><span class="pre">cdf</span></code>,
+<code class="docutils literal notranslate"><span class="pre">quantiles</span></code> and <code class="docutils literal notranslate"><span class="pre">sample</span></code>, with the accuracy the head’s Notes state.</p></li>
+<li><p>The energy score costs <span class="math notranslate nohighlight">\(O(m^2 d)\)</span> per row, the variogram score
+<span class="math notranslate nohighlight">\(O(m d^2)\)</span>, both in float64 and in chunks of rows or samples.</p></li>
+<li><p>Right-censored targets have no PIT: <a class="reference internal" href="../api/generated/kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pit()</span></code></a> raises for them and
+asks for the uncensored rows.</p></li>
+<li><p>The energy and variogram scores measure differences on the real line, so they raise
+for <a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a>, whose angles wrap around; score
+angles with the NLL, the PIT, coverage and the interval score.</p></li>
+<li><p>Calibration is marginal: a model can be calibrated on average and miscalibrated for a
+subgroup. Compute the metrics on subsets of the inputs to see it.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Gneiting, T., Balabdaoui, F. and Raftery, A. E. (2007). Probabilistic
+forecasts, calibration and sharpness. <em>Journal of the Royal Statistical Society B</em>,
+69(2), 243–268. <a class="extlink-doi reference external" href="https://doi.org/10.1111/j.1467-9868.2007.00587.x">doi:10.1111/j.1467-9868.2007.00587.x</a></p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules,
+prediction, and estimation. <em>Journal of the American Statistical Association</em>,
+102(477), 359–378. <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>
+</aside>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Czado, C., Gneiting, T. and Held, L. (2009). Predictive model assessment for
+count data. <em>Biometrics</em>, 65(4), 1254–1261.
+<a class="extlink-doi reference external" href="https://doi.org/10.1111/j.1541-0420.2009.01191.x">doi:10.1111/j.1541-0420.2009.01191.x</a></p>
+</aside>
+<aside class="footnote brackets" id="id12" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
+<p>Gneiting, T., Stanberry, L. I., Grimit, E. P., Held, L. and Johnson, N. A.
+(2008). Assessing probabilistic forecasts of multivariate quantities. <em>TEST</em>, 17(2),
+211–235. <a class="extlink-doi reference external" href="https://doi.org/10.1007/s11749-008-0114-x">doi:10.1007/s11749-008-0114-x</a></p>
+</aside>
+<aside class="footnote brackets" id="id13" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">5</a><span class="fn-bracket">]</span></span>
+<p>Scheuerer, M. and Hamill, T. M. (2015). Variogram-based proper scoring rules for
+probabilistic forecasts of multivariate quantities. <em>Monthly Weather Review</em>,
+143(4), 1321–1334. <a class="extlink-doi reference external" href="https://doi.org/10.1175/MWR-D-14-00269.1">doi:10.1175/MWR-D-14-00269.1</a></p>
+</aside>
+<aside class="footnote brackets" id="id14" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">6</a><span class="fn-bracket">]</span></span>
+<p>Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On calibration of
+modern neural networks. <em>Proceedings of the 34th International Conference on
+Machine Learning</em>, 1321–1330. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1706.04599">arXiv:1706.04599</a></p>
+</aside>
+<aside class="footnote brackets" id="id15" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">7</a><span class="fn-bracket">]</span></span>
+<p>Bröcker, J. and Smith, L. A. (2007). Increasing the reliability of reliability
+diagrams. <em>Weather and Forecasting</em>, 22(3), 651–661. <a class="extlink-doi reference external" href="https://doi.org/10.1175/WAF993.1">doi:10.1175/WAF993.1</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="serving.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Serving</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="evaluation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Evaluation of the heads</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-which">When to use which</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibration-of-the-whole-distribution-the-pit">Calibration of the whole distribution: the PIT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intervals-and-quantiles">Intervals and quantiles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors-energy-and-variogram-scores">Vectors: energy and variogram scores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifiers-reliability-and-the-ece">Classifiers: reliability and the ECE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#costs-and-limits">Costs and limits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/metrics.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, torch-kleros developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

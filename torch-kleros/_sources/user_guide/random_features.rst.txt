@@ -193,8 +193,9 @@ Costs and limits
   exports with ``Sub``, ``MatMul``, ``Cos``, ``Sin`` and ``Concat``; the frequencies are
   constants of the graph (:ref:`serving`).
 - **The Matérn kernels need more outputs.** Their heavy-tailed frequencies give the
-  estimate about twice the mean squared error of the RBF's: they need 1024 outputs for
-  the error of 512 with the RBF. In design 0014 they fitted better only on raw inputs
+  estimate about twice the mean squared error of the RBF's at ``in_features = 8``: they
+  need 1024 outputs for the error of 512 with the RBF. In higher dims the gap grows,
+  because the orthogonal directions lower the RBF's error more. In design 0014 they fitted better only on raw inputs
   in one dim, and the RBF was best behind a backbone; keep ``kernel="rbf"`` unless the
   function is rough and the inputs are few.
 

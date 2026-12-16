@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -454,6 +454,16 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.serving.find_head.html">kleros.serving.find_head</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../metrics.html"><code class="docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.pit.html">kleros.metrics.pit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.coverage.html">kleros.metrics.coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.reliability.html">kleros.metrics.reliability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.interval_score.html">kleros.metrics.interval_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.quantile_score.html">kleros.metrics.quantile_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.energy_score.html">kleros.metrics.energy_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.variogram_score.html">kleros.metrics.variogram_score</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../constraints.html"><code class="docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.Constraint.html">kleros.constraints.Constraint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.get.html">kleros.constraints.get</a></li>
@@ -750,19 +760,85 @@ has no <code class="docutils literal notranslate"><span class="pre">erfc</span><
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentAsymmetricLaplace.cdf_below">
+<span class="sig-name descname"><span class="pre">cdf_below</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentAsymmetricLaplace.cdf_below" title="Link to this definition">#</a></dt>
+<dd><p>Compute <code class="docutils literal notranslate"><span class="pre">P(Y</span> <span class="pre">&lt;</span> <span class="pre">y)</span></code>, the cdf without the mass at <code class="docutils literal notranslate"><span class="pre">y</span></code>, per element.</p>
+<p>Equal to <a class="reference internal" href="#kleros.layers.IndependentAsymmetricLaplace.cdf" title="kleros.layers.IndependentAsymmetricLaplace.cdf"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cdf()</span></code></a> where the distribution has no atom at <code class="docutils literal notranslate"><span class="pre">y</span></code>. It differs at
+the atoms: the integers of count, label and ordinal heads, the bounds of
+<a class="reference internal" href="kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a>, the zero of the hurdle and
+zero-inflated heads, and 0 and 1 of
+<a class="reference internal" href="kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a>. There
+<code class="docutils literal notranslate"><span class="pre">cdf(p,</span> <span class="pre">y)</span> <span class="pre">-</span> <span class="pre">cdf_below(p,</span> <span class="pre">y)</span></code> is the probability of <code class="docutils literal notranslate"><span class="pre">y</span></code> itself.
+<a class="reference internal" href="kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.metrics.pit()</span></code></a> needs both to draw the randomised PIT.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>Points in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">P(Y</span> <span class="pre">&lt;</span> <span class="pre">y)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order, and for
+directional and matrix heads.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentAsymmetricLaplace.cdf" title="kleros.layers.IndependentAsymmetricLaplace.cdf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cdf</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">P(Y</span> <span class="pre">&lt;=</span> <span class="pre">y)</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.metrics.pit</span></code></a></dt><dd><p>The probability integral transform, randomised at atoms.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>A subclass with atoms implements the hook <code class="docutils literal notranslate"><span class="pre">_cdf_below</span></code>; without it the
+method returns <a class="reference internal" href="#kleros.layers.IndependentAsymmetricLaplace.cdf" title="kleros.layers.IndependentAsymmetricLaplace.cdf"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cdf()</span></code></a>, which is right only for a distribution without
+atoms. For integer support <code class="docutils literal notranslate"><span class="pre">P(Y</span> <span class="pre">&lt;</span> <span class="pre">y)</span> <span class="pre">=</span> <span class="pre">P(Y</span> <span class="pre">&lt;=</span> <span class="pre">ceil(y)</span> <span class="pre">-</span> <span class="pre">1)</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentPoisson</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rate"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">2.0</span><span class="p">])}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">y</span><span class="p">)),</span> <span class="n">head</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="n">head</span><span class="o">.</span><span class="n">cdf_below</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="go">(tensor([0.2707]), tensor([0.2707]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.IndependentAsymmetricLaplace.crps">
 <span class="sig-name descname"><span class="pre">crps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentAsymmetricLaplace.crps" title="Link to this definition">#</a></dt>
 <dd><p>Compute the continuous ranked probability score of <code class="docutils literal notranslate"><span class="pre">y</span></code> per element.</p>
 <p>The CRPS compares the whole predicted cdf with the target. It is a proper scoring
 rule in the units of <code class="docutils literal notranslate"><span class="pre">y</span></code>, lower is better, and for a point prediction it is the
-absolute error. Heads with <code class="docutils literal notranslate"><span class="pre">has_crps</span></code> compute it in closed form: the location
-and scale families, the log-normal, gamma and censored normal heads, the normal
-mixture and the spline quantile head. <a class="reference internal" href="kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CRPSLoss</span></code></a> trains a
-head with it; the <a class="reference internal" href="../../user_guide/training.html#training-crps"><span class="std std-ref">User Guide</span></a> says when to prefer it to
-the likelihood.</p>
+absolute error. Heads with <code class="docutils literal notranslate"><span class="pre">has_crps</span></code> compute it in closed form: every
+<code class="docutils literal notranslate"><span class="pre">Independent*</span></code> head of a real, positive, bounded, count or ordinal target
+except <a class="reference internal" href="kleros.layers.IndependentJohnsonSU.html#kleros.layers.IndependentJohnsonSU" title="kleros.layers.IndependentJohnsonSU"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentJohnsonSU</span></code></a>,
+<a class="reference internal" href="kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a>, the mixtures of logistic
+or Student’s t components and the right-censored heads, and the von Mises head,
+with the circular score. <a class="reference internal" href="kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CRPSLoss</span></code></a> trains a head with it;
+the <a class="reference internal" href="../../user_guide/training.html#training-crps"><span class="std std-ref">User Guide</span></a> says when to prefer it to the likelihood.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 0.9.0: </span>Closed forms for eleven more heads; before, for
 <a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a> only.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 0.19.0: </span>Closed forms for eighteen more heads: the count, ordinal, bounded,
+zero-mass and skewed heads, the Weibull, the mixtures of Laplace and
+log-normal components, and the circular score of the von Mises head.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -784,7 +860,9 @@ the likelihood.</p>
 <dt>NotImplementedError</dt><dd><p>If the head has no closed-form score (<code class="docutils literal notranslate"><span class="pre">has_crps</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
 </dd>
 <dt>ValueError</dt><dd><p>If the shape of <code class="docutils literal notranslate"><span class="pre">y</span></code> does not match, or the score is infinite for every
-target (<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1/2</span></code>).</p>
+target (<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1/2</span></code>), or
+has no closed form for the head’s fixed <code class="docutils literal notranslate"><span class="pre">df</span></code>
+(<a class="reference internal" href="kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>).</p>
 </dd>
 </dl>
 </dd>
@@ -799,21 +877,31 @@ target (<a class="reference internal" href="kleros.layers.IndependentStudentT.ht
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>With <span class="math notranslate nohighlight">\(F\)</span> the predicted cdf,</p>
+<p>With <span class="math notranslate nohighlight">\(F\)</span> the predicted cdf, the score is <a class="reference internal" href="#rc74cf1e8918f-1" id="id3">[1]</a></p>
 <div class="math notranslate nohighlight">
 \[\mathrm{CRPS}(F, y) = \int_{-\infty}^{\infty}
-    \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx
-    = \mathbb{E}|X - y| - \tfrac{1}{2} \mathbb{E}|X - X'|\]</div>
-<p>with <span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span> <a class="reference internal" href="#rc74cf1e8918f-1" id="id3">[1]</a>. The second form gives
-the Monte Carlo estimate that the error message of a head without a closed form
-names. The score is finite whenever <span class="math notranslate nohighlight">\(\mathbb{E}|X|\)</span> is, and for some
-distributions without a mean (the Cauchy); its derivative in <span class="math notranslate nohighlight">\(y\)</span> is
+    \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx\]</div>
+<p>When <span class="math notranslate nohighlight">\(\mathbb{E}|X|\)</span> is finite it equals
+<span class="math notranslate nohighlight">\(\mathbb{E}|X - y| - \tfrac{1}{2} \mathbb{E}|X - X'|\)</span>, with
+<span class="math notranslate nohighlight">\(X, X'\)</span> independent draws from <span class="math notranslate nohighlight">\(F\)</span>, which gives the Monte Carlo
+estimate that the error message of a head without a closed form names. The
+score is finite whenever <span class="math notranslate nohighlight">\(\mathbb{E}|X|\)</span> is, and for some distributions
+without a mean (the Cauchy, the Student’s t for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1/2</span></code>); there both
+expectations are infinite, only the integral defines the score, and the
+estimate from samples does not converge. Its derivative in <span class="math notranslate nohighlight">\(y\)</span> is
 <span class="math notranslate nohighlight">\(2 F(y) - 1\)</span>, between -1 and 1.</p>
 <p>Each head’s Notes give its formula. The library’s forms are centred: every term
 is of the size of the spread, so the score keeps its relative accuracy in
 float32 when the distribution is narrow or far from 0, where the published
 formulas subtract terms of the size of <code class="docutils literal notranslate"><span class="pre">y</span></code>. A target outside the support gets
 the score at the bound plus its distance to the bound.</p>
+<p>On the integers the integral is the ranked probability score
+<span class="math notranslate nohighlight">\(\sum_k (F(k) - \mathbf{1}\{y \le k\})^2\)</span> at an integer <code class="docutils literal notranslate"><span class="pre">y</span></code>, linear
+between integers. On the circle (<a class="reference internal" href="kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a>) the
+integral has no meaning; the score there is
+<span class="math notranslate nohighlight">\(\mathbb{E}\,d(X, y) - \tfrac{1}{2} \mathbb{E}\,d(X, X')\)</span> with <span class="math notranslate nohighlight">\(d\)</span>
+the arc distance, and its derivative in <span class="math notranslate nohighlight">\(y\)</span> is
+<span class="math notranslate nohighlight">\(2 P(X \in (y - \pi, y)) - 1\)</span>.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="rc74cf1e8918f-1" role="doc-biblioentry">
@@ -1139,9 +1227,10 @@ encoder’s posterior and the prior; the <a class="reference internal" href="../
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The divergence per element, or per vector for joint heads (shape
-<code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*event_shape[:-1])</span></code>). Sum over event dims for the divergence
-of the whole target.</p>
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The divergence per element, or per vector for joint heads, of shape
+<code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*event_shape[:-1])</span></code>; per matrix for
+<a class="reference internal" href="kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a>, <code class="docutils literal notranslate"><span class="pre">event_shape[:-2]</span></code>. Sum over event dims for
+the divergence of the whole target.</p>
 </dd>
 </dl>
 </dd>
@@ -1189,7 +1278,10 @@ of the whole target.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Log density in original units.</p>
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Log density in original units.
+For a joint head, one value per vector, of shape
+<code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*event_shape[:-1])</span></code>; one per matrix for
+<a class="reference internal" href="kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a>, <code class="docutils literal notranslate"><span class="pre">event_shape[:-2]</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -1386,7 +1478,10 @@ hyper-parameters.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Density in original units.</p>
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Density in original units.
+For a joint head, one value per vector, of shape
+<code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*event_shape[:-1])</span></code>; one per matrix for
+<a class="reference internal" href="kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a>, <code class="docutils literal notranslate"><span class="pre">event_shape[:-2]</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -1764,7 +1859,10 @@ a different objective than its predictive NLL.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Loss per element.</p>
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>Loss per element.
+For a joint head, one value per vector, of shape
+<code class="docutils literal notranslate"><span class="pre">(*batch_shape,</span> <span class="pre">*event_shape[:-1])</span></code>; one per matrix for
+<a class="reference internal" href="kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a>, <code class="docutils literal notranslate"><span class="pre">event_shape[:-2]</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -1888,6 +1986,7 @@ a different objective than its predictive NLL.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.base_noise"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.base_noise()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.bind"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.bind()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.cdf"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.cdf()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.cdf_below"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.cdf_below()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.crps"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.crps()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.default_quantiles"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.default_quantiles()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentAsymmetricLaplace.default_summaries"><code class="docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace.default_summaries()</span></code></a></li>

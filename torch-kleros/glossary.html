@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="_static/documentation_options.js?v=cbfb3150"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -492,6 +492,26 @@ one more batch dim. See <a class="reference internal" href="user_guide/matryoshk
 <dt id="term-bin-edges">bin edges<a class="headerlink" href="#term-bin-edges" title="Link to this term">#</a></dt><dd><p>The quantiles of each training feature that split its range into the bins of a
 piecewise-linear embedding: set by <code class="docutils literal notranslate"><span class="pre">estimate_bins_</span></code> and saved in the
 <code class="docutils literal notranslate"><span class="pre">state_dict</span></code>.</p>
+</dd>
+<dt id="term-calibration">calibration<a class="headerlink" href="#term-calibration" title="Link to this term">#</a></dt><dd><p>Agreement between predicted probabilities and observed frequencies: events given
+probability 0.8 happen 80 % of the time, and targets fall below the predicted 0.9
+quantile 90 % of the time. Checked on held-out targets with
+<a class="reference internal" href="api/generated/kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.metrics.pit()</span></code></a>, <a class="reference internal" href="api/generated/kleros.metrics.coverage.html#kleros.metrics.coverage" title="kleros.metrics.coverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage()</span></code></a> and
+<a class="reference internal" href="api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">reliability()</span></code></a>. See <a class="reference internal" href="user_guide/metrics.html#metrics"><span class="std std-ref">Evaluating predictive distributions</span></a>.</p>
+</dd>
+<dt id="term-sharpness">sharpness<a class="headerlink" href="#term-sharpness" title="Link to this term">#</a></dt><dd><p>How concentrated the predictive distributions are: a property of the predictions
+alone, such as the mean width of their 90 % intervals. Among calibrated models,
+prefer the sharpest.</p>
+</dd>
+<dt id="term-proper-scoring-rule">proper scoring rule<a class="headerlink" href="#term-proper-scoring-rule" title="Link to this term">#</a></dt><dd><p>A score of a predictive distribution and an observed target whose expectation is
+best when the prediction is the true distribution, so a model cannot improve it
+by reporting something else: the NLL (log score), the CRPS, and the scores of
+<a class="reference internal" href="api/metrics.html#module-kleros.metrics" title="kleros.metrics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a>.</p>
+</dd>
+<dt id="term-PIT">PIT<a class="headerlink" href="#term-PIT" title="Link to this term">#</a></dt><dd><p>The probability integral transform: the predictive cdf at the observed target,
+<code class="docutils literal notranslate"><span class="pre">F(y)</span></code>, drawn uniformly between <code class="docutils literal notranslate"><span class="pre">P(Y</span> <span class="pre">&lt;</span> <span class="pre">y)</span></code> and <code class="docutils literal notranslate"><span class="pre">F(y)</span></code> where the
+distribution has an atom. Uniform on <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> for a calibrated model. See
+<a class="reference internal" href="api/generated/kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.metrics.pit()</span></code></a>.</p>
 </dd>
 </dl>
 </section>

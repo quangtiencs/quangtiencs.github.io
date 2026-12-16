@@ -81,8 +81,10 @@ Each layer takes ``[B..., num_features]`` and returns
 ``[B..., num_features, embedding_dim]`` (the encoding returns
 ``[B..., num_features * num_bins]``); the attribute ``output_shape`` sizes the next
 layer. The parameter names are those of
-``rtdl_num_embeddings``, so weights trained with that package load with
-``load_state_dict``.
+``rtdl_num_embeddings``, so weights of its linear and periodic embeddings load with
+``load_state_dict``. The piecewise-linear embeddings do not: their bin edges are
+buffers here and arguments there, and their weight has ``num_bins`` rows per feature,
+with padding rows that ``rtdl_num_embeddings`` drops.
 
 The math
 --------

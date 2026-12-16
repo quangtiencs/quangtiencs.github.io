@@ -59,16 +59,20 @@ models = {name: fit(head) for name, head in heads.items()}
 # %%
 # Compare on clean test data
 # --------------------------
-# The coverage of the central 80 % interval should be close to 0.8 on the clean data.
-print(f"{'head':20} {'median error':>12} {'80% coverage':>13} {'interval width':>15}")
+# The coverage of the central 80 % interval should be close to 0.8 on the clean data
+# (:func:`kleros.metrics.coverage`); the interval score charges its width and its misses
+# together (:func:`kleros.metrics.interval_score`, lower is better).
+print(f"{'head':20} {'median error':>12} {'80% coverage':>13} {'width':>7} {'score':>7}")
 with torch.no_grad():
     for name, model in models.items():
         head = heads[name]
-        q = head.quantiles(model(x_test), (0.1, 0.5, 0.9))
+        params = model(x_test)
+        q = head.quantiles(params, (0.1, 0.5, 0.9))
         error = (q[..., 1] - torch.sin(x_test)).abs().mean()
-        covered = ((y_test >= q[..., 0]) & (y_test <= q[..., 2])).float().mean()
+        covered = kleros.metrics.coverage(head, params, y_test, levels=(0.8,)).float().mean()
         width = (q[..., 2] - q[..., 0]).mean()
-        print(f"{name:20} {error:12.3f} {covered:13.3f} {width:15.3f}")
+        score = kleros.metrics.interval_score(head, params, y_test, level=0.8).mean()
+        print(f"{name:20} {error:12.3f} {covered:13.3f} {width:7.3f} {score:7.3f}")
 
 # %%
 # Plot the median and the 80 % interval of each head

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -475,6 +476,18 @@ member. Behind
 encoded categorical columns, whenever a plain MLP would do: it is usually more accurate,
 and it gives an epistemic uncertainty for free. It is not for images or sequences, whose
 backbones are not MLPs.</p>
+<figure class="align-center">
+<a class="reference external image-reference" href="../auto_examples/plot_classifier_comparison.html"><img alt="../_images/sphx_glr_plot_classifier_comparison_002.png" src="../_images/sphx_glr_plot_classifier_comparison_002.png" />
+</a>
+</figure>
+<p>In <a class="reference internal" href="../auto_examples/plot_classifier_comparison.html#sphx-glr-auto-examples-plot-classifier-comparison-py"><span class="std std-ref">Classifier comparison</span></a>, TabM with piecewise
+linear embeddings and an <a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> member is
+compared with seven other classifiers on four 2-D tasks of 400 training points. On the
+checkerboard, whose cells have axis-aligned edges, it reaches a test NLL of 0.28, where
+an MLP reaches 0.34. On points in a ring outside the data, the spread of its member
+logits tells them from the test points with an AUROC of 0.97, averaged over the four
+tasks; the probability of the MLP gives 0.19. Its own probabilities, like those of the
+MLP, stay confident there: read the spread, not the probability.</p>
 </section>
 <section id="train-the-members-not-the-ensemble">
 <h2>Train the members, not the ensemble<a class="headerlink" href="#train-the-members-not-the-ensemble" title="Link to this heading">#</a></h2>

@@ -20,6 +20,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="An angle has no ends: 179 degrees is next to -179 degrees. The data are hourly readings of a weather station from 2009 to 2016, 70,000 hours (Max Planck Institute for Biogeochemistry, Jena; CC BY 4.0). The task is the wind direction one hour ahead, from the direction, speed, pressure, temperature and humidity now and the time of day and year. Written as an angle in (-\pi, \pi], the most frequent directions, from the south-west, lie right at the cut.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_angles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_angles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Angles across the cut: normal against von Mises</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A distribution head learns the noise of the data, the aleatoric uncertainty. It does not know where it has seen no data: away from the training inputs its scale extrapolates arbitrarily, narrow or wide. A Bayesian layer learns a posterior over its weights, and the spread of the predictions across weight samples, the epistemic uncertainty, grows where the data does not constrain the weights.">
 
 .. only:: html
@@ -117,23 +134,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Compositions: Dirichlet against independent beta heads</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Daily demand varies more than a Poisson model allows: its variance is several times its mean. A Poisson head fits the mean but its intervals are far too narrow. A negative binomial head learns the extra variance through its concentration. Both heads are scale-only on rate: estimate_target_stats_ divides by the mean count, while y stays an integer.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_count_regression_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_count_regression`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial</div>
     </div>
 
 
@@ -292,40 +292,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="For each input the target lies on one of two branches. A normal head can only put its mass between them, where no data lies. A mixture head with two components puts one component on each branch.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_mixture_normal_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_mixture_normal`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Two modes: normal against a mixture of normals</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="A categorical head turns a network into a classifier whose probabilities can be trusted: it is trained with the cross-entropy, serves probs and mode from ONNX, and its predicted confidence matches its accuracy. Class labels have no order, so the head has no cdf and no quantiles.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_multiclass_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_multiclass`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Multiclass classification with calibrated probabilities</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Two neighbouring sensors read the same quantity with noise that is correlated, and the correlation changes with the operating point. An independent normal head fits each reading well but ignores the correlation, so any quantity that combines the two readings, such as their difference, gets the wrong uncertainty. The multivariate normal head kleros.layers.MultivariateNormalTriL learns the full covariance through its Cholesky factor. For long vectors, such as a daily load profile, kleros.layers.MultivariateNormalLowRank captures the main correlations with far fewer raw features.">
 
 .. only:: html
@@ -389,6 +355,40 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Export a head to ONNX and serve it with onnxruntime</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are 6,497 wines, each with eleven measurements from a laboratory (acidity, sugar, sulphates, alcohol, ...) and a sensory quality grade from 3 to 9, the median of at least three assessors (Cortez et al., 2009; UCI Machine Learning Repository, CC BY 4.0). The grades are ordered and very unequal: grades 5 and 6 hold three wines out of four, grade 9 only five.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_ordered_classes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_ordered_classes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Ordered classes from few labels: ordinal against categorical and normal heads</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are the hourly rentals of a bike-sharing system over two years, 17,379 hours, with the hour, the day, the season and the weather (Fanaee-T and Gama, 2013; UCI Machine Learning Repository, CC BY 4.0). Counts vary far more than a Poisson model allows: the variance is 174 times the mean, and the hour and the weather explain only part of it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_overdispersed_counts_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_overdispersed_counts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial, checked with the PIT</div>
     </div>
 
 
@@ -530,6 +530,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_survival_times_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_survival_times`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Right-censored times: the censored likelihood against two naive fits</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) has two distributions: the encoder&#x27;s posterior of a latent code z, and the decoder&#x27;s likelihood of the data x given z. Both are Kleros heads. The encoder ends in kleros.layers.IndependentNormal, whose kl_divergence against the prior N(0, I) is closed form, and its rsample gives reparameterised codes. The decoder ends in a head for the data. Here the noise of the data depends on where it lies, so a decoder with a learned scale is compared with the usual squared-error decoder, a normal of fixed scale.">
 
 .. only:: html
@@ -581,23 +598,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Wind direction is an angle: a direction of 179 degrees is close to one of -179 degrees. A normal head on the raw angle treats them as far apart, so where the wind blows from around the cut at 180 degrees it predicts a mean in the opposite direction and an interval that covers almost the whole circle. kleros.layers.IndependentVonMises is the circular analogue of the normal: it wraps around, and its intervals are centred on the mean direction.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_wind_direction_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_wind_direction`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Wind direction: normal against von Mises</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="A product sells on few days: most days have no sale at all, and the other days have overdispersed counts. A negative binomial head can only make zeros likely by lowering its mean, which squeezes the busy days too. The zero-inflated head adds a gate for structural zeros (``P(0) = pi + (1 - pi) P_nb(0)``) and keeps the busy days intact.">
 
 .. only:: html
@@ -623,13 +623,13 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. toctree::
    :hidden:
 
+   /auto_examples/plot_angles
    /auto_examples/plot_bayesian_regression
    /auto_examples/plot_beta_regression
    /auto_examples/plot_binary_calibration
    /auto_examples/plot_censored_targets
    /auto_examples/plot_classifier_comparison
    /auto_examples/plot_compositions
-   /auto_examples/plot_count_regression
    /auto_examples/plot_directions
    /auto_examples/plot_embedding_retrieval
    /auto_examples/plot_exposure
@@ -639,12 +639,12 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_information_bottleneck
    /auto_examples/plot_matryoshka_vae
    /auto_examples/plot_mixture_density_network
-   /auto_examples/plot_mixture_normal
-   /auto_examples/plot_multiclass
    /auto_examples/plot_multivariate
    /auto_examples/plot_numerical_accuracy
    /auto_examples/plot_numerical_embeddings
    /auto_examples/plot_onnx_export
+   /auto_examples/plot_ordered_classes
+   /auto_examples/plot_overdispersed_counts
    /auto_examples/plot_positive_targets
    /auto_examples/plot_random_fourier_features
    /auto_examples/plot_serving_formats
@@ -653,10 +653,10 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_sparse_gp_regression
    /auto_examples/plot_spectral_features
    /auto_examples/plot_spline_quantile
+   /auto_examples/plot_survival_times
    /auto_examples/plot_vae
    /auto_examples/plot_variational_classification
    /auto_examples/plot_variational_last_layer
-   /auto_examples/plot_wind_direction
    /auto_examples/plot_zero_inflated
 
 

@@ -1,0 +1,6 @@
+﻿kleros.metrics.interval\_score
+==============================
+
+.. currentmodule:: kleros.metrics
+
+.. autofunction:: interval_score

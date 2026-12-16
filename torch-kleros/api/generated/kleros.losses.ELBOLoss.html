@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -454,6 +454,16 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.serving.find_head.html">kleros.serving.find_head</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../metrics.html"><code class="docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.pit.html">kleros.metrics.pit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.coverage.html">kleros.metrics.coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.reliability.html">kleros.metrics.reliability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.interval_score.html">kleros.metrics.interval_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.quantile_score.html">kleros.metrics.quantile_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.energy_score.html">kleros.metrics.energy_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.metrics.variogram_score.html">kleros.metrics.variogram_score</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../constraints.html"><code class="docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.Constraint.html">kleros.constraints.Constraint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.constraints.get.html">kleros.constraints.get</a></li>
@@ -565,10 +575,12 @@ warm-up) let the network fit the data before the prior pulls the posterior in.</
 <dd class="field-odd"><dl class="simple">
 <dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">head</span></code> is not a <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a>, is a head that
 maximum likelihood does not train
-(<a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a>), or <code class="docutils literal notranslate"><span class="pre">model</span></code> is not an
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a>.</p>
+(<a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a>), is an
+<a class="reference internal" href="kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a>, whose members train on their
+own loss, or <code class="docutils literal notranslate"><span class="pre">model</span></code> is not an <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a>.</p>
 </dd>
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">num_train</span></code> is not a positive int, <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code> is negative or not finite,
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">num_train</span></code> is not a positive int, <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code> is not a finite number
+<code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code> (a bool is not one),
 <code class="docutils literal notranslate"><span class="pre">model</span></code> has no Bayesian module, or <code class="docutils literal notranslate"><span class="pre">head</span></code> was built for another <code class="docutils literal notranslate"><span class="pre">num_train</span></code> or
 <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code> (<a class="reference internal" href="kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a>).</p>
 </dd>

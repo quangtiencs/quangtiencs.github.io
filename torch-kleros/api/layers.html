@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -453,6 +453,16 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.serving.find_head.html">kleros.serving.find_head</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="metrics.html"><code class="docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.pit.html">kleros.metrics.pit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.coverage.html">kleros.metrics.coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.reliability.html">kleros.metrics.reliability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.interval_score.html">kleros.metrics.interval_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.quantile_score.html">kleros.metrics.quantile_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.energy_score.html">kleros.metrics.energy_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.metrics.variogram_score.html">kleros.metrics.variogram_score</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="constraints.html"><code class="docutils literal notranslate"><span class="pre">kleros.constraints</span></code></a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.constraints.Constraint.html">kleros.constraints.Constraint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.constraints.get.html">kleros.constraints.get</a></li>
@@ -713,19 +723,19 @@ so files can be split without changing import paths.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralLinear.html#kleros.layers.SpectralLinear" title="kleros.layers.SpectralLinear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralLinear</span></code></a></p></td>
-<td><p>Linear layer whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></td>
+<td><p>Linear layer with a soft bound <code class="docutils literal notranslate"><span class="pre">coeff</span></code> on its Lipschitz constant.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralConv1d.html#kleros.layers.SpectralConv1d" title="kleros.layers.SpectralConv1d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralConv1d</span></code></a></p></td>
-<td><p>1-D convolution whose operator norm is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code> on its input size.</p></td>
+<td><p>1-D convolution with a soft bound <code class="docutils literal notranslate"><span class="pre">coeff</span></code> on its operator norm.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralConv2d.html#kleros.layers.SpectralConv2d" title="kleros.layers.SpectralConv2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralConv2d</span></code></a></p></td>
-<td><p>2-D convolution whose operator norm is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code> on its input size.</p></td>
+<td><p>2-D convolution with a soft bound <code class="docutils literal notranslate"><span class="pre">coeff</span></code> on its operator norm.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralBatchNorm1d.html#kleros.layers.SpectralBatchNorm1d" title="kleros.layers.SpectralBatchNorm1d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralBatchNorm1d</span></code></a></p></td>
-<td><p>Batch normalisation of vectors whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></td>
+<td><p>Batch normalisation of vectors whose <code class="docutils literal notranslate"><span class="pre">eval</span></code>-mode slope is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralBatchNorm2d.html#kleros.layers.SpectralBatchNorm2d" title="kleros.layers.SpectralBatchNorm2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralBatchNorm2d</span></code></a></p></td>
-<td><p>Batch normalisation of images whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></td>
+<td><p>Batch normalisation of images whose <code class="docutils literal notranslate"><span class="pre">eval</span></code>-mode slope is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></td>
 </tr>
 </tbody>
 </table>

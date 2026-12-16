@@ -61,13 +61,13 @@ print(f"test accuracy {accuracy:.3f}, outputs {probs.shape} and {mode.shape} ({m
 # Predicted classes and a reliability diagram
 # -------------------------------------------
 # Binned by the confidence ``max(probs)``, the accuracy of each bin should match its mean
-# confidence.
-confidence = torch.from_numpy(probs).max(-1).values
-correct = (torch.from_numpy(mode) == y_test.long()).float()
-edges = torch.linspace(1 / 3, 1, 8)
-bins = [
-    (confidence >= lo) & (confidence < hi) for lo, hi in zip(edges[:-1], edges[1:], strict=True)
-]
+# confidence. :func:`kleros.metrics.reliability` computes the bins and the calibration
+# error, next to the error of a perfectly calibrated head on the same predictions.
+with torch.no_grad():
+    r = kleros.metrics.reliability(
+        head, model(x_test), y_test, n_bins=10, generator=torch.Generator().manual_seed(0)
+    )
+print(f"ECE {r['ece']:.4f}, perfectly calibrated on this sample {r['ece_reference']:.4f}")
 fig, (ax_map, ax_rel) = plt.subplots(1, 2, figsize=(10, 4))
 grid = torch.stack(
     torch.meshgrid(torch.linspace(-3.5, 3.5, 200), torch.linspace(-3.5, 3, 200), indexing="xy"), -1
@@ -78,12 +78,7 @@ ax_map.contourf(grid[..., 0], grid[..., 1], grid_mode, levels=[-0.5, 0.5, 1.5, 2
 ax_map.scatter(x_test[:600, 0], x_test[:600, 1], c=y_test[:600], s=4)
 ax_map.set_title("predicted class (mode)")
 ax_rel.plot([1 / 3, 1], [1 / 3, 1], color="0.6", linestyle="--", label="perfect calibration")
-ax_rel.plot(
-    [confidence[b].mean() for b in bins if b.any()],
-    [correct[b].mean() for b in bins if b.any()],
-    marker="o",
-    label="categorical head",
-)
+ax_rel.plot(r["confidence"], r["frequency"], marker="o", label="categorical head")
 ax_rel.set_xlabel("confidence max(probs)")
 ax_rel.set_ylabel("accuracy")
 ax_rel.legend(fontsize=8)

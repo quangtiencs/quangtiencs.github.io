@@ -35,7 +35,9 @@ print(f"base rate {base_rate:.3f}")
 # %%
 # Train with and without the base-rate start
 # ------------------------------------------
-def fit(start_at_base_rate: bool) -> tuple[nn.Module, list[float]]:
+def fit(
+    start_at_base_rate: bool,
+) -> tuple[nn.Module, kleros.layers.IndependentBernoulli, list[float]]:
     torch.manual_seed(1)
     head = kleros.layers.IndependentBernoulli(event_shape=1)
     proj = nn.Linear(32, head.input_size)
@@ -51,37 +53,38 @@ def fit(start_at_base_rate: bool) -> tuple[nn.Module, list[float]]:
         loss.backward()
         optimizer.step()
         losses.append(loss.item())
-    return model.eval(), losses
+    return model.eval(), head, losses
 
 
 runs = {"default start": fit(False), "init_bias_(probs=base rate)": fit(True)}
 with torch.no_grad():
-    for name, (model, losses) in runs.items():
-        nll = kleros.losses.NLLLoss(model[-1])(model(x_test), y_test)
+    for name, (model, head, losses) in runs.items():
+        nll = kleros.losses.NLLLoss(head)(model(x_test), y_test)
         print(f"{name:28} loss after 20 steps {losses[19]:.3f}, test NLL {nll:.4f}")
 
 # %%
 # Training curves and a reliability diagram
 # -----------------------------------------
 fig, (ax_loss, ax_rel) = plt.subplots(1, 2, figsize=(10, 3.8))
-for name, (_, losses) in runs.items():
+for name, (_, _, losses) in runs.items():
     ax_loss.plot(losses, label=name)
 ax_loss.set_xlabel("step")
 ax_loss.set_ylabel("training NLL")
 ax_loss.set_yscale("log")
 ax_loss.legend(fontsize=8)
 
-model = runs["init_bias_(probs=base rate)"][0]
+# :func:`kleros.metrics.reliability` bins the predictions by ``P(y = 1)``, here into
+# deciles, and returns the calibration error with ``ece_reference``, the error that a
+# perfectly calibrated head would show on these 20,000 predictions.
+model, head, _ = runs["init_bias_(probs=base rate)"]
 with torch.no_grad():
-    prob = model[-1].mean(model(x_test))[:, 0]
-edges = torch.quantile(prob, torch.linspace(0, 1, 11))
-centres, observed = [], []
-for lo, hi in zip(edges[:-1], edges[1:], strict=True):
-    in_bin = (prob >= lo) & (prob <= hi)
-    centres.append(prob[in_bin].mean())
-    observed.append(y_test[in_bin, 0].mean())
+    params = model(x_test)
+r = kleros.metrics.reliability(
+    head, params, y_test, n_bins=10, binning="quantile", generator=torch.Generator().manual_seed(0)
+)
+print(f"ECE {r['ece']:.4f}, perfectly calibrated on this sample {r['ece_reference']:.4f}")
 ax_rel.plot([0, 0.4], [0, 0.4], color="0.6", linestyle="--", label="perfect calibration")
-ax_rel.plot(centres, observed, marker="o", label="Bernoulli head")
+ax_rel.plot(r["confidence"], r["frequency"], marker="o", label="Bernoulli head")
 ax_rel.set_xlabel("predicted P(y = 1), deciles")
 ax_rel.set_ylabel("observed frequency")
 ax_rel.legend(fontsize=8)

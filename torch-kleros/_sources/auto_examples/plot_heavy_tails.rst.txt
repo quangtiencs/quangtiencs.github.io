@@ -100,25 +100,29 @@ Fit three heads with the same network and the same loss
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-63
+.. GENERATED FROM PYTHON SOURCE LINES 60-65
 
 Compare on clean test data
 --------------------------
-The coverage of the central 80 % interval should be close to 0.8 on the clean data.
+The coverage of the central 80 % interval should be close to 0.8 on the clean data
+(:func:`kleros.metrics.coverage`); the interval score charges its width and its misses
+together (:func:`kleros.metrics.interval_score`, lower is better).
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-73
+.. GENERATED FROM PYTHON SOURCE LINES 65-77
 
 .. code-block:: Python
 
-    print(f"{'head':20} {'median error':>12} {'80% coverage':>13} {'interval width':>15}")
+    print(f"{'head':20} {'median error':>12} {'80% coverage':>13} {'width':>7} {'score':>7}")
     with torch.no_grad():
         for name, model in models.items():
             head = heads[name]
-            q = head.quantiles(model(x_test), (0.1, 0.5, 0.9))
+            params = model(x_test)
+            q = head.quantiles(params, (0.1, 0.5, 0.9))
             error = (q[..., 1] - torch.sin(x_test)).abs().mean()
-            covered = ((y_test >= q[..., 0]) & (y_test <= q[..., 2])).float().mean()
+            covered = kleros.metrics.coverage(head, params, y_test, levels=(0.8,)).float().mean()
             width = (q[..., 2] - q[..., 0]).mean()
-            print(f"{name:20} {error:12.3f} {covered:13.3f} {width:15.3f}")
+            score = kleros.metrics.interval_score(head, params, y_test, level=0.8).mean()
+            print(f"{name:20} {error:12.3f} {covered:13.3f} {width:7.3f} {score:7.3f}")
 
 
 
@@ -128,20 +132,20 @@ The coverage of the central 80 % interval should be close to 0.8 on the clean da
 
  .. code-block:: none
 
-    head                 median error  80% coverage  interval width
-    Normal                      0.066         0.990           2.982
-    Student's t (df=3)          0.008         0.853           0.581
-    Laplace                     0.023         0.996           1.230
+    head                 median error  80% coverage   width   score
+    Normal                      0.066         0.990   2.982   2.989
+    Student's t (df=3)          0.008         0.853   0.581   0.710
+    Laplace                     0.023         0.996   1.230   1.232
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-76
+.. GENERATED FROM PYTHON SOURCE LINES 78-80
 
 Plot the median and the 80 % interval of each head
 --------------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-91
+.. GENERATED FROM PYTHON SOURCE LINES 80-95
 
 .. code-block:: Python
 
@@ -175,7 +179,7 @@ Plot the median and the 80 % interval of each head
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.160 seconds)
+   **Total running time of the script:** (0 minutes 2.265 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_heavy_tails.py:

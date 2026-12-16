@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -507,10 +508,12 @@ float32 near the prior, and the epistemic variance of an output is the sum of sq
 - \tfrac12 e^2 / \sigma^2,\]</div>
 <p>so <code class="docutils literal notranslate"><span class="pre">train_nll</span></code> is a deterministic bound, and the predictive distribution is
 <span class="math notranslate nohighlight">\(N(\mu, \sqrt{\sigma^2 + e^2})\)</span>. With several outputs, <code class="docutils literal notranslate"><span class="pre">shared_covariance=True</span></code>
-shares <span class="math notranslate nohighlight">\(\tilde L\)</span> and learns one scale per output; it is as accurate as one
-covariance per output and costs <span class="math notranslate nohighlight">\(E\)</span> times less. At the optimum of the bound, the
-posterior is the exact Bayesian linear regression posterior of the features, which the
-tests check.</p>
+shares <span class="math notranslate nohighlight">\(\tilde L\)</span> and learns one scale per output, at <span class="math notranslate nohighlight">\(E\)</span> times less cost.
+It is as accurate as one covariance per output when the outputs have equal noise levels;
+otherwise their exact posterior covariances differ by more than a scale, and the shared
+one approximates them. At the optimum of the bound, the posterior is the exact Bayesian
+linear regression posterior of the features (with a shared covariance, for equal noise
+levels), which the tests check.</p>
 <p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a> adds a Gamma posterior over the
 noise precision. Its shape has a closed-form optimum, <span class="math notranslate nohighlight">\(a_0 + n / (2 w)\)</span> for
 <code class="docutils literal notranslate"><span class="pre">num_train</span></code> <span class="math notranslate nohighlight">\(n\)</span> and <code class="docutils literal notranslate"><span class="pre">kl_weight</span></code> <span class="math notranslate nohighlight">\(w\)</span>, so the predictive is a Student-t

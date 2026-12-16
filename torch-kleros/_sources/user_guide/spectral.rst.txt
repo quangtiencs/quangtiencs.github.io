@@ -73,7 +73,9 @@ singular value. Each spectral layer uses the weight
 
     \tilde W = \frac{W}{\max(1, \hat\sigma / c)},
 
-so its Lipschitz constant is at most :math:`c` = ``coeff``. The division is **soft**:
+so its Lipschitz constant is at most :math:`c` = ``coeff`` up to the error of
+:math:`\hat\sigma`, which never exceeds :math:`\sigma` (see the limits below). The
+division is **soft**:
 weights whose norm is already below :math:`c` are left unchanged [1]_, as in DUE [2]_.
 :func:`torch.nn.utils.spectral_norm` instead always divides by :math:`\hat\sigma` and has no
 ``coeff``.
@@ -118,7 +120,8 @@ Costs and limits
   recomputed.
 - **The bound needs a converged estimate.** Power iteration approaches :math:`\sigma` from
   below. The layers run 15 steps when built and one per training step after, which tracks
-  the slowly changing weights; a layer loaded from a ``state_dict`` keeps its vectors.
+  the slowly changing weights but lags them: the norm can end a few percent above
+  :math:`c`. A layer loaded from a ``state_dict`` keeps its vectors.
 - **Batch normalisation** is bounded for the running statistics, that is for the
   ``eval``-mode map that is served. During training the batch statistics normalise the
   input, so the bound holds only approximately.

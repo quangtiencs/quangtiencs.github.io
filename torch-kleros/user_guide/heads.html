@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -649,8 +650,8 @@ head learns <code class="docutils literal notranslate"><span class="pre">k</span
 <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">sinh((z</span> <span class="pre">-</span> <span class="pre">skewness)</span> <span class="pre">/</span> <span class="pre">tailweight)</span></code>. It learns skewness and tail weight
 separately, so one head covers symmetric, skewed, light-tailed and heavy-tailed residuals,
 with closed-form quantiles and exact samples. Its moments grow quickly for small
-<code class="docutils literal notranslate"><span class="pre">tailweight</span></code> and overflow float32 below about 0.107; quantiles overflow only when the
-quantile itself leaves the float32 range.</p>
+<code class="docutils literal notranslate"><span class="pre">tailweight</span></code>: the standard deviation leaves the float32 range below about 0.106 at zero
+skewness. Moments and quantiles overflow only when they themselves leave the float range.</p>
 <figure class="align-center" id="id14">
 <a class="reference external image-reference" href="../auto_examples/plot_skewed_noise.html"><img alt="../_images/sphx_glr_plot_skewed_noise_001.png" src="../_images/sphx_glr_plot_skewed_noise_001.png" />
 </a>
@@ -732,11 +733,12 @@ as demand or clicks, where a Poisson head is overconfident. <code class="docutil
 standardised as for the Poisson head. Its cdf is the ONNX-safe incomplete beta function, and
 <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> uses the centred beta prefactor.</p>
 <figure class="align-center" id="id17">
-<a class="reference external image-reference" href="../auto_examples/plot_count_regression.html"><img alt="../_images/sphx_glr_plot_count_regression_001.png" src="../_images/sphx_glr_plot_count_regression_001.png" />
+<a class="reference external image-reference" href="../auto_examples/plot_overdispersed_counts.html"><img alt="../_images/sphx_glr_plot_overdispersed_counts_001.png" src="../_images/sphx_glr_plot_overdispersed_counts_001.png" />
 </a>
 <figcaption>
-<p><span class="caption-text">On overdispersed counts the Poisson intervals are far too narrow
-(<a class="reference internal" href="../auto_examples/plot_count_regression.html#sphx-glr-auto-examples-plot-count-regression-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial</span></a>).</span><a class="headerlink" href="#id17" title="Link to this image">#</a></p>
+<p><span class="caption-text">Hourly rentals of a bike-sharing system: the PIT of held-out hours is U-shaped under
+the Poisson head, whose 90 % intervals cover 58 % of them, and flat under the negative
+binomial head (<a class="reference internal" href="../auto_examples/plot_overdispersed_counts.html#sphx-glr-auto-examples-plot-overdispersed-counts-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a>).</span><a class="headerlink" href="#id17" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -777,14 +779,10 @@ instead:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_onnx</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"classifier.onnx"</span><span class="p">,</span> <span class="n">summaries</span><span class="o">=</span><span class="p">(</span><span class="s2">"probs"</span><span class="p">,</span> <span class="s2">"mode"</span><span class="p">))</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id19">
-<a class="reference external image-reference" href="../auto_examples/plot_multiclass.html"><img alt="../_images/sphx_glr_plot_multiclass_001.png" src="../_images/sphx_glr_plot_multiclass_001.png" />
-</a>
-<figcaption>
-<p><span class="caption-text">Class probabilities and the predicted class of a three-class problem
-(<a class="reference internal" href="../auto_examples/plot_multiclass.html#sphx-glr-auto-examples-plot-multiclass-py"><span class="std std-ref">Multiclass classification with calibrated probabilities</span></a>).</span><a class="headerlink" href="#id19" title="Link to this image">#</a></p>
-</figcaption>
-</figure>
+<p><a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.metrics.reliability()</span></code></a> checks that the predicted probabilities match the
+observed frequencies. When the classes have an order, the ordinal head below needs one
+output where this head needs one per class; on few labels the difference is large
+(<a class="reference internal" href="../auto_examples/plot_ordered_classes.html#sphx-glr-auto-examples-plot-ordered-classes-py"><span class="std std-ref">Ordered classes from few labels: ordinal against categorical and normal heads</span></a>).</p>
 </section>
 <section id="ordered-classes">
 <span id="heads-ordinal"></span><h2>Ordered classes<a class="headerlink" href="#ordered-classes" title="Link to this heading">#</a></h2>
@@ -803,7 +801,20 @@ has a cdf and quantiles: the median class is served as <code class="docutils lit
 </div>
 <p>The class probabilities are computed in log space, never as a difference of two sigmoids,
 which loses 5e-3 nats in float32 and reaches <code class="docutils literal notranslate"><span class="pre">-inf</span></code> in the tails (design 0003, P1). The
-head has no <code class="docutils literal notranslate"><span class="pre">mean</span></code> or <code class="docutils literal notranslate"><span class="pre">stddev</span></code>: ordered classes have no metric.</p>
+head has no <code class="docutils literal notranslate"><span class="pre">mean</span></code> or <code class="docutils literal notranslate"><span class="pre">stddev</span></code>: ordered classes have no metric. Its CRPS is the ranked
+probability score, which credits probability on the classes next to the observed one;
+with a few hundred labels, <a class="reference internal" href="../api/generated/kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CRPSLoss</span></code></a> overfits less than the
+likelihood (<a class="reference internal" href="training.html#training-crps"><span class="std std-ref">Training with the CRPS</span></a>).</p>
+<figure class="align-center" id="id19">
+<a class="reference external image-reference" href="../auto_examples/plot_ordered_classes.html"><img alt="../_images/sphx_glr_plot_ordered_classes_001.png" src="../_images/sphx_glr_plot_ordered_classes_001.png" />
+</a>
+<figcaption>
+<p><span class="caption-text">Wine quality grades: with all 4,872 labels the three heads are close; with 250, the
+ordinal head’s test NLL is 1.7 against 5.5 (categorical) and 3.8 (normal). Per grade,
+at 500 labels, the gap is largest on the rare grades
+(<a class="reference internal" href="../auto_examples/plot_ordered_classes.html#sphx-glr-auto-examples-plot-ordered-classes-py"><span class="std std-ref">Ordered classes from few labels: ordinal against categorical and normal heads</span></a>).</span><a class="headerlink" href="#id19" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 </section>
 <section id="successes-out-of-known-trials">
 <span id="heads-binomial"></span><h2>Successes out of known trials<a class="headerlink" href="#successes-out-of-known-trials" title="Link to this heading">#</a></h2>
@@ -875,14 +886,9 @@ element, not over the whole vector.</p>
 and the largest component quantile. Each of the <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code> (default 30) adds one
 cdf evaluation to an exported graph, so the graph grows linearly with it. <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does
 not exist, because the choice of component is discrete.</p>
-<figure class="align-center" id="id21">
-<a class="reference external image-reference" href="../auto_examples/plot_mixture_normal.html"><img alt="../_images/sphx_glr_plot_mixture_normal_001.png" src="../_images/sphx_glr_plot_mixture_normal_001.png" />
-</a>
-<figcaption>
-<p><span class="caption-text">A two-component mixture reproduces both branches of the data; a normal head fills the
-gap between them (<a class="reference internal" href="../auto_examples/plot_mixture_normal.html#sphx-glr-auto-examples-plot-mixture-normal-py"><span class="std std-ref">Two modes: normal against a mixture of normals</span></a>).</span><a class="headerlink" href="#id21" title="Link to this image">#</a></p>
-</figcaption>
-</figure>
+<p>The spline quantile example compares a three-component mixture with a normal head and
+the spline quantile head on data with two branches
+(<a class="reference internal" href="../auto_examples/plot_spline_quantile.html#sphx-glr-auto-examples-plot-spline-quantile-py"><span class="std std-ref">A shape outside every family: the spline quantile head</span></a>).</p>
 </section>
 <section id="mixtures-of-other-families">
 <span id="heads-mixtures"></span><h2>Mixtures of other families<a class="headerlink" href="#mixtures-of-other-families" title="Link to this heading">#</a></h2>
@@ -892,8 +898,12 @@ gap between them (<a class="reference internal" href="../auto_examples/plot_mixt
 (<a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a>) and Student’s t with a fixed <code class="docutils literal notranslate"><span class="pre">df</span></code>
 (<a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a>). They share the layout, the exact
 quantile bracket and the noise of the normal mixture. Heavy-tailed components keep one
-outlier from creating a component of its own. The Student’s t mixture bisects the incomplete
-beta function, so its quantiles meet the “special” tier and its graphs are larger.</p>
+outlier from creating a component of its own. The Student’s t mixture bisects a Chebyshev
+series of its component cdf, fitted once for <code class="docutils literal notranslate"><span class="pre">df</span></code>, so its quantiles meet the “erf” tier;
+where the series would need more than 41 terms (float64 above <code class="docutils literal notranslate"><span class="pre">df</span></code> of about 270) it
+bisects the incomplete beta function instead, and its graphs are larger. The Laplace and
+log-normal mixtures have a closed-form CRPS, a sum over pairs of components; the
+logistic and Student’s t mixtures have none.</p>
 </section>
 <section id="spline-quantile-function">
 <span id="heads-spline-quantile"></span><h2>Spline quantile function<a class="headerlink" href="#spline-quantile-function" title="Link to this heading">#</a></h2>
@@ -949,13 +959,13 @@ far out. Levels closer to 0 and 1 move the tails further out.</p></li>
 <li><p>In float32 every formula works on <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">-</span> <span class="pre">loc</span></code> and on sums of the gaps, so a large
 location or a gap at <code class="docutils literal notranslate"><span class="pre">min_positive</span></code> costs no accuracy.</p></li>
 </ul>
-<figure class="align-center" id="id22">
+<figure class="align-center" id="id21">
 <a class="reference external image-reference" href="../auto_examples/plot_spline_quantile.html"><img alt="../_images/sphx_glr_plot_spline_quantile_001.png" src="../_images/sphx_glr_plot_spline_quantile_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Two modes whose distance changes with the input: the normal and Johnson SU heads put
 their median between the modes; the spline quantile head follows the true quantiles as
-closely as a mixture (<a class="reference internal" href="../auto_examples/plot_spline_quantile.html#sphx-glr-auto-examples-plot-spline-quantile-py"><span class="std std-ref">A shape outside every family: the spline quantile head</span></a>).</span><a class="headerlink" href="#id22" title="Link to this image">#</a></p>
+closely as a mixture (<a class="reference internal" href="../auto_examples/plot_spline_quantile.html#sphx-glr-auto-examples-plot-spline-quantile-py"><span class="std std-ref">A shape outside every family: the spline quantile head</span></a>).</span><a class="headerlink" href="#id21" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1021,13 +1031,13 @@ target.</p>
 <p>The cdf is linear within each bin, so the quantiles, the mean, the standard deviation,
 the CRPS and the KL divergence between two predictions are closed form. Samples draw a bin
 and a uniform point in it; there is no <code class="docutils literal notranslate"><span class="pre">rsample</span></code>.</p>
-<figure class="align-center" id="id23">
+<figure class="align-center" id="id22">
 <a class="reference external image-reference" href="../auto_examples/plot_histogram.html"><img alt="../_images/sphx_glr_plot_histogram_001.png" src="../_images/sphx_glr_plot_histogram_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">On targets computed from the model’s own predictions, the histogram head learns the
 solution more accurately than a normal head; with heavy-tailed noise it needs bounds
-at quantiles of the targets (<a class="reference internal" href="../auto_examples/plot_histogram.html#sphx-glr-auto-examples-plot-histogram-py"><span class="std std-ref">Targets that move: a histogram head against a normal head</span></a>).</span><a class="headerlink" href="#id23" title="Link to this image">#</a></p>
+at quantiles of the targets (<a class="reference internal" href="../auto_examples/plot_histogram.html#sphx-glr-auto-examples-plot-histogram-py"><span class="std std-ref">Targets that move: a histogram head against a normal head</span></a>).</span><a class="headerlink" href="#id22" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Costs and limits.</strong></p>
@@ -1058,12 +1068,12 @@ a count family, whose own zeros remain: <code class="docutils literal notranslat
 <p>Quantiles are 0 up to <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>. <code class="docutils literal notranslate"><span class="pre">init_bias_(proj,</span> <span class="pre">gate_probs=...)</span></code> starts the gate at the
 share of zeros in the training data. The moments use the centred form
 <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">Var</span> <span class="pre">+</span> <span class="pre">pi</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">E**2</span></code>.</p>
-<figure class="align-center" id="id24">
+<figure class="align-center" id="id23">
 <a class="reference external image-reference" href="../auto_examples/plot_zero_inflated.html"><img alt="../_images/sphx_glr_plot_zero_inflated_001.png" src="../_images/sphx_glr_plot_zero_inflated_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Intermittent demand: the zero-inflated head predicts the share of zero days
-(<a class="reference internal" href="../auto_examples/plot_zero_inflated.html#sphx-glr-auto-examples-plot-zero-inflated-py"><span class="std std-ref">Intermittent demand: negative binomial against zero-inflated</span></a>).</span><a class="headerlink" href="#id24" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_zero_inflated.html#sphx-glr-auto-examples-plot-zero-inflated-py"><span class="std std-ref">Intermittent demand: negative binomial against zero-inflated</span></a>).</span><a class="headerlink" href="#id23" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1095,19 +1105,19 @@ of shape <code class="docutils literal notranslate"><span class="pre">(E,)</span
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id25">
+<figure class="align-center" id="id24">
 <a class="reference external image-reference" href="../auto_examples/plot_multivariate.html"><img alt="../_images/sphx_glr_plot_multivariate_001.png" src="../_images/sphx_glr_plot_multivariate_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Two correlated readings: only the multivariate head gets the interval of their
-difference right (<a class="reference internal" href="../auto_examples/plot_multivariate.html#sphx-glr-auto-examples-plot-multivariate-py"><span class="std std-ref">Correlated targets: independent against multivariate normal</span></a>).</span><a class="headerlink" href="#id25" title="Link to this image">#</a></p>
+difference right (<a class="reference internal" href="../auto_examples/plot_multivariate.html#sphx-glr-auto-examples-plot-multivariate-py"><span class="std std-ref">Correlated targets: independent against multivariate normal</span></a>).</span><a class="headerlink" href="#id24" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id26">
+<figure class="align-center" id="id25">
 <a class="reference external image-reference" href="../auto_examples/plot_multivariate.html"><img alt="../_images/sphx_glr_plot_multivariate_002.png" src="../_images/sphx_glr_plot_multivariate_002.png" />
 </a>
 <figcaption>
-<p><span class="caption-text">A rank-2 head recovers the correlation between the hours of a daily profile.</span><a class="headerlink" href="#id26" title="Link to this image">#</a></p>
+<p><span class="caption-text">A rank-2 head recovers the correlation between the hours of a daily profile.</span><a class="headerlink" href="#id25" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1160,9 +1170,9 @@ out to 30 standard deviations. Samples invert the scores with closed forms, and 
 Newton steps on the log tail for the gamma marginal (eight) and the Student’s t marginal
 (four on its Chebyshev form, eight without it), whose exported sampling graphs are
 therefore larger; <code class="docutils literal notranslate"><span class="pre">rsample</span></code> is not available.</p>
-<p>A Gaussian copula makes joint extremes rare: however strong the correlation, the chance
-that two elements are both beyond their 0.999 quantile vanishes relative to the chance
-that one is. When extremes come together, as when one shock moves every element,
+<p>A Gaussian copula makes joint extremes rare: for any correlation below 1, the chance
+that two elements are both beyond their <span class="math notranslate nohighlight">\(q\)</span> quantile, relative to the chance that
+one is, goes to 0 as <span class="math notranslate nohighlight">\(q\)</span> goes to 1 (it has no tail dependence). When extremes come together, as when one shock moves every element,
 <a class="reference internal" href="../api/generated/kleros.layers.StudentTCopulaLowRank.html#kleros.layers.StudentTCopulaLowRank" title="kleros.layers.StudentTCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentTCopulaLowRank</span></code></a> replaces the normal by a Student’s t with
 fixed <code class="docutils literal notranslate"><span class="pre">df</span></code> and the same low-rank correlation (Demarta and McNeil, 2005): the scores are
 <code class="docutils literal notranslate"><span class="pre">t_i</span> <span class="pre">=</span> <span class="pre">T_df^-1(F_i(y_i))</span></code>, and a shared scale draw links the tails of all elements.
@@ -1174,7 +1184,7 @@ Gaussian copula, their log densities differing by about <code class="docutils li
 </div>
 <p>It takes the same nine marginals. Its scores need the log tail of the Student’s t with
 relative accuracy for every <code class="docutils literal notranslate"><span class="pre">df</span></code>. It comes from the Chebyshev form of the Student’s t
-cdf fitted once for <code class="docutils literal notranslate"><span class="pre">df</span></code> (float32 up to <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">1000</span></code>, float64 up to about 200), which
+cdf fitted once for <code class="docutils literal notranslate"><span class="pre">df</span></code> (float32 up to <code class="docutils literal notranslate"><span class="pre">df</span></code> of about 1900, float64 up to about 270), which
 keeps that accuracy below the smallest float. Beyond, the incomplete beta series cancels
 once <code class="docutils literal notranslate"><span class="pre">df</span></code> is large, so from <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">10</span></code> on the tail inside <code class="docutils literal notranslate"><span class="pre">|t|</span> <span class="pre">&lt;</span> <span class="pre">sqrt(df)</span></code> comes
 from Hill’s transform to a normal score (Hill, 1970), accurate to about <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> in
@@ -1187,12 +1197,12 @@ Each sample draws one component for the whole vector, so its elements come from 
 solution. A per-element mixture such as <a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a>
 has the right marginals but pairs the elements of different solutions. Its marginal
 quantiles use bisection, with the costs of the per-element mixtures.</p>
-<figure class="align-center" id="id27">
+<figure class="align-center" id="id26">
 <a class="reference external image-reference" href="../auto_examples/plot_mixture_density_network.html"><img alt="../_images/sphx_glr_plot_mixture_density_network_001.png" src="../_images/sphx_glr_plot_mixture_density_network_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Inverse kinematics of a two-link arm: only the joint mixture samples both solutions
-with paired angles (<a class="reference internal" href="../auto_examples/plot_mixture_density_network.html#sphx-glr-auto-examples-plot-mixture-density-network-py"><span class="std std-ref">Mixture density network: inverse kinematics of a robot arm</span></a>).</span><a class="headerlink" href="#id27" title="Link to this image">#</a></p>
+with paired angles (<a class="reference internal" href="../auto_examples/plot_mixture_density_network.html#sphx-glr-auto-examples-plot-mixture-density-network-py"><span class="std std-ref">Mixture density network: inverse kinematics of a robot arm</span></a>).</span><a class="headerlink" href="#id26" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1220,12 +1230,12 @@ float format itself does.</p>
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id28">
+<figure class="align-center" id="id27">
 <a class="reference external image-reference" href="../auto_examples/plot_compositions.html"><img alt="../_images/sphx_glr_plot_compositions_001.png" src="../_images/sphx_glr_plot_compositions_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Land-use shares: independent beta heads put samples outside the simplex
-(<a class="reference internal" href="../auto_examples/plot_compositions.html#sphx-glr-auto-examples-plot-compositions-py"><span class="std std-ref">Compositions: Dirichlet against independent beta heads</span></a>).</span><a class="headerlink" href="#id28" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_compositions.html#sphx-glr-auto-examples-plot-compositions-py"><span class="std std-ref">Compositions: Dirichlet against independent beta heads</span></a>).</span><a class="headerlink" href="#id27" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1243,7 +1253,9 @@ such as <code class="docutils literal notranslate"><span class="pre">[-pi,</span
 direction in <code class="docutils literal notranslate"><span class="pre">[-pi,</span> <span class="pre">pi)</span></code> and <code class="docutils literal notranslate"><span class="pre">circular_stddev</span></code> replaces <code class="docutils literal notranslate"><span class="pre">stddev</span></code>, which does not
 exist for angles. The cdf, quantiles and samples cut the circle opposite the mean
 direction, as <code class="docutils literal notranslate"><span class="pre">scipy.stats.vonmises</span></code> does, so a central interval never wraps; its ends
-can lie beyond <code class="docutils literal notranslate"><span class="pre">pi</span></code> or below <code class="docutils literal notranslate"><span class="pre">-pi</span></code>.</p>
+can lie beyond <code class="docutils literal notranslate"><span class="pre">pi</span></code> or below <code class="docutils literal notranslate"><span class="pre">-pi</span></code>. <code class="docutils literal notranslate"><span class="pre">crps</span></code> is the circular score, with the arc
+distance in place of the absolute difference, so <a class="reference internal" href="../api/generated/kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CRPSLoss</span></code></a> trains
+the head across the cut as well (<a class="reference internal" href="training.html#training-crps"><span class="std std-ref">Training with the CRPS</span></a>).</p>
 <p>The cdf follows Hill’s algorithm, ONNX-safe and accurate to <code class="docutils literal notranslate"><span class="pre">3e-6</span></code>: a 52-term series for
 concentrations below 50 and a normal approximation above. Above 50 the quantile inverts
 that approximation in closed form; below, six Newton steps on the series reach its
@@ -1253,12 +1265,13 @@ the mean and two quantiles has about 750 nodes.</p>
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id29">
-<a class="reference external image-reference" href="../auto_examples/plot_wind_direction.html"><img alt="../_images/sphx_glr_plot_wind_direction_001.png" src="../_images/sphx_glr_plot_wind_direction_001.png" />
+<figure class="align-center" id="id28">
+<a class="reference external image-reference" href="../auto_examples/plot_angles.html"><img alt="../_images/sphx_glr_plot_angles_001.png" src="../_images/sphx_glr_plot_angles_001.png" />
 </a>
 <figcaption>
-<p><span class="caption-text">Wind directions that cross the cut at <code class="docutils literal notranslate"><span class="pre">pi</span></code>: the normal head on the raw angle jumps to
-the opposite direction (<a class="reference internal" href="../auto_examples/plot_wind_direction.html#sphx-glr-auto-examples-plot-wind-direction-py"><span class="std std-ref">Wind direction: normal against von Mises</span></a>).</span><a class="headerlink" href="#id29" title="Link to this image">#</a></p>
+<p><span class="caption-text">Hourly wind directions one hour ahead: the normal head on the raw angle loses most
+where the direction now lies near the cut; the PIT shows the shape the von Mises
+head still misses (<a class="reference internal" href="../auto_examples/plot_angles.html#sphx-glr-auto-examples-plot-angles-py"><span class="std std-ref">Angles across the cut: normal against von Mises</span></a>).</span><a class="headerlink" href="#id28" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1308,13 +1321,13 @@ seven steps of safeguarded Halley, so its exported sampling graph holds about 36
 nodes. The von Mises-Fisher head runs Wood’s rejection sampler on 16 candidates at
 once and keeps the first accepted one: about 880 nodes, and all 16 fail with probability
 below 1.2e-8. Neither needs a loop; <code class="docutils literal notranslate"><span class="pre">rsample</span></code> exists for the power spherical head only.</p>
-<figure class="align-center" id="id30">
+<figure class="align-center" id="id29">
 <a class="reference external image-reference" href="../auto_examples/plot_directions.html"><img alt="../_images/sphx_glr_plot_directions_001.png" src="../_images/sphx_glr_plot_directions_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Directions with 3 % flipped targets: the power spherical mean direction moves far from
 the data, the von Mises-Fisher one stays within a degree
-(<a class="reference internal" href="../auto_examples/plot_directions.html#sphx-glr-auto-examples-plot-directions-py"><span class="std std-ref">Directions on the sphere: von Mises-Fisher against power spherical</span></a>).</span><a class="headerlink" href="#id30" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_directions.html#sphx-glr-auto-examples-plot-directions-py"><span class="std std-ref">Directions on the sphere: von Mises-Fisher against power spherical</span></a>).</span><a class="headerlink" href="#id29" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1347,7 +1360,7 @@ closed-form quantiles.</p>
 quantiles cost more than those of the Student’s t: the level of the active half
 depends on <span class="math notranslate nohighlight">\(\gamma\)</span>, so it cannot be computed once at export. Four safeguarded
 Newton steps invert the tail of the half-t on its Chebyshev form (eight where <code class="docutils literal notranslate"><span class="pre">df</span></code> has
-none: float64 above about 200), about 1000 ONNX nodes and 3 ms for three levels on a
+none: float64 above about 270), about 1000 ONNX nodes and 3 ms for three levels on a
 CPU, against 19 nodes for the Student’s t. The tail keeps its relative accuracy for
 every <code class="docutils literal notranslate"><span class="pre">df</span></code>, so the quantiles do too.</p>
 </section>
@@ -1407,6 +1420,16 @@ default means that a training call that forgets <code class="docutils literal no
 target as observed, without an error; the loss warns once when no target of a batch
 is censored. Only right-censoring is supported: a time known to lie in an interval, or
 below a bound, needs a likelihood these heads do not have.</p>
+<figure class="align-center" id="id30">
+<a class="reference external image-reference" href="../auto_examples/plot_survival_times.html"><img alt="../_images/sphx_glr_plot_survival_times_001.png" src="../_images/sphx_glr_plot_survival_times_001.png" />
+</a>
+<figcaption>
+<p><span class="caption-text">Times until an event, 72 % of them censored: the censored likelihood follows the
+Kaplan-Meier curve of held-out targets; treating censoring times as events, or
+dropping them, predicts events far too early
+(<a class="reference internal" href="../auto_examples/plot_survival_times.html#sphx-glr-auto-examples-plot-survival-times-py"><span class="std std-ref">Right-censored times: the censored likelihood against two naive fits</span></a>).</span><a class="headerlink" href="#id30" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 </section>
 <section id="discrete-laplace">
 <span id="heads-discrete-laplace"></span><h2>Discrete Laplace<a class="headerlink" href="#discrete-laplace" title="Link to this heading">#</a></h2>

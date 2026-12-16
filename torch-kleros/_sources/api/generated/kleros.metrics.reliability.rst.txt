@@ -1,0 +1,6 @@
+﻿kleros.metrics.reliability
+==========================
+
+.. currentmodule:: kleros.metrics
+
+.. autofunction:: reliability

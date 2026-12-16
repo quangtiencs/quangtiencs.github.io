@@ -200,8 +200,8 @@ Johnson SU
 ``y = loc + scale * sinh((z - skewness) / tailweight)``. It learns skewness and tail weight
 separately, so one head covers symmetric, skewed, light-tailed and heavy-tailed residuals,
 with closed-form quantiles and exact samples. Its moments grow quickly for small
-``tailweight`` and overflow float32 below about 0.107; quantiles overflow only when the
-quantile itself leaves the float32 range.
+``tailweight``: the standard deviation leaves the float32 range below about 0.106 at zero
+skewness. Moments and quantiles overflow only when they themselves leave the float range.
 
 .. figure:: /auto_examples/images/sphx_glr_plot_skewed_noise_001.png
    :target: ../auto_examples/plot_skewed_noise.html
@@ -304,12 +304,13 @@ as demand or clicks, where a Poisson head is overconfident. ``rate`` is the mean
 standardised as for the Poisson head. Its cdf is the ONNX-safe incomplete beta function, and
 ``log_prob`` uses the centred beta prefactor.
 
-.. figure:: /auto_examples/images/sphx_glr_plot_count_regression_001.png
-   :target: ../auto_examples/plot_count_regression.html
+.. figure:: /auto_examples/images/sphx_glr_plot_overdispersed_counts_001.png
+   :target: ../auto_examples/plot_overdispersed_counts.html
    :align: center
 
-   On overdispersed counts the Poisson intervals are far too narrow
-   (:ref:`sphx_glr_auto_examples_plot_count_regression.py`).
+   Hourly rentals of a bike-sharing system: the PIT of held-out hours is U-shaped under
+   the Poisson head, whose 90 % intervals cover 58 % of them, and flat under the negative
+   binomial head (:ref:`sphx_glr_auto_examples_plot_overdispersed_counts.py`).
 
 .. _heads-bernoulli:
 
@@ -358,12 +359,10 @@ instead:
 
     kleros.serving.export_onnx(model, x[:8], "classifier.onnx", summaries=("probs", "mode"))
 
-.. figure:: /auto_examples/images/sphx_glr_plot_multiclass_001.png
-   :target: ../auto_examples/plot_multiclass.html
-   :align: center
-
-   Class probabilities and the predicted class of a three-class problem
-   (:ref:`sphx_glr_auto_examples_plot_multiclass.py`).
+:func:`kleros.metrics.reliability` checks that the predicted probabilities match the
+observed frequencies. When the classes have an order, the ordinal head below needs one
+output where this head needs one per class; on few labels the difference is large
+(:ref:`sphx_glr_auto_examples_plot_ordered_classes.py`).
 
 
 .. _heads-ordinal:
@@ -388,7 +387,19 @@ has a cdf and quantiles: the median class is served as ``p50``.
 
 The class probabilities are computed in log space, never as a difference of two sigmoids,
 which loses 5e-3 nats in float32 and reaches ``-inf`` in the tails (design 0003, P1). The
-head has no ``mean`` or ``stddev``: ordered classes have no metric.
+head has no ``mean`` or ``stddev``: ordered classes have no metric. Its CRPS is the ranked
+probability score, which credits probability on the classes next to the observed one;
+with a few hundred labels, :class:`~kleros.losses.CRPSLoss` overfits less than the
+likelihood (:ref:`training-crps`).
+
+.. figure:: /auto_examples/images/sphx_glr_plot_ordered_classes_001.png
+   :target: ../auto_examples/plot_ordered_classes.html
+   :align: center
+
+   Wine quality grades: with all 4,872 labels the three heads are close; with 250, the
+   ordinal head's test NLL is 1.7 against 5.5 (categorical) and 3.8 (normal). Per grade,
+   at 500 labels, the gap is largest on the rare grades
+   (:ref:`sphx_glr_auto_examples_plot_ordered_classes.py`).
 
 .. _heads-binomial:
 
@@ -477,12 +488,9 @@ and the largest component quantile. Each of the ``bisection_steps`` (default 30)
 cdf evaluation to an exported graph, so the graph grows linearly with it. ``rsample`` does
 not exist, because the choice of component is discrete.
 
-.. figure:: /auto_examples/images/sphx_glr_plot_mixture_normal_001.png
-   :target: ../auto_examples/plot_mixture_normal.html
-   :align: center
-
-   A two-component mixture reproduces both branches of the data; a normal head fills the
-   gap between them (:ref:`sphx_glr_auto_examples_plot_mixture_normal.py`).
+The spline quantile example compares a three-component mixture with a normal head and
+the spline quantile head on data with two branches
+(:ref:`sphx_glr_auto_examples_plot_spline_quantile.py`).
 
 
 .. _heads-mixtures:
@@ -496,8 +504,12 @@ The same per-element mixture exists for other component families: Laplace
 (:class:`~kleros.layers.IndependentMixtureLogNormal`) and Student's t with a fixed ``df``
 (:class:`~kleros.layers.IndependentMixtureStudentT`). They share the layout, the exact
 quantile bracket and the noise of the normal mixture. Heavy-tailed components keep one
-outlier from creating a component of its own. The Student's t mixture bisects the incomplete
-beta function, so its quantiles meet the "special" tier and its graphs are larger.
+outlier from creating a component of its own. The Student's t mixture bisects a Chebyshev
+series of its component cdf, fitted once for ``df``, so its quantiles meet the "erf" tier;
+where the series would need more than 41 terms (float64 above ``df`` of about 270) it
+bisects the incomplete beta function instead, and its graphs are larger. The Laplace and
+log-normal mixtures have a closed-form CRPS, a sum over pairs of components; the
+logistic and Student's t mixtures have none.
 
 
 .. _heads-spline-quantile:
@@ -807,9 +819,9 @@ Newton steps on the log tail for the gamma marginal (eight) and the Student's t 
 (four on its Chebyshev form, eight without it), whose exported sampling graphs are
 therefore larger; ``rsample`` is not available.
 
-A Gaussian copula makes joint extremes rare: however strong the correlation, the chance
-that two elements are both beyond their 0.999 quantile vanishes relative to the chance
-that one is. When extremes come together, as when one shock moves every element,
+A Gaussian copula makes joint extremes rare: for any correlation below 1, the chance
+that two elements are both beyond their :math:`q` quantile, relative to the chance that
+one is, goes to 0 as :math:`q` goes to 1 (it has no tail dependence). When extremes come together, as when one shock moves every element,
 :class:`~kleros.layers.StudentTCopulaLowRank` replaces the normal by a Student's t with
 fixed ``df`` and the same low-rank correlation (Demarta and McNeil, 2005): the scores are
 ``t_i = T_df^-1(F_i(y_i))``, and a shared scale draw links the tails of all elements.
@@ -823,7 +835,7 @@ Gaussian copula, their log densities differing by about ``1 / df``.
 
 It takes the same nine marginals. Its scores need the log tail of the Student's t with
 relative accuracy for every ``df``. It comes from the Chebyshev form of the Student's t
-cdf fitted once for ``df`` (float32 up to ``df = 1000``, float64 up to about 200), which
+cdf fitted once for ``df`` (float32 up to ``df`` of about 1900, float64 up to about 270), which
 keeps that accuracy below the smallest float. Beyond, the incomplete beta series cancels
 once ``df`` is large, so from ``df = 10`` on the tail inside ``|t| < sqrt(df)`` comes
 from Hill's transform to a normal score (Hill, 1970), accurate to about ``1e-8`` in
@@ -903,7 +915,9 @@ such as ``[-pi, pi)`` or ``[0, 2 pi)``. The summaries are circular: ``mean`` is 
 direction in ``[-pi, pi)`` and ``circular_stddev`` replaces ``stddev``, which does not
 exist for angles. The cdf, quantiles and samples cut the circle opposite the mean
 direction, as ``scipy.stats.vonmises`` does, so a central interval never wraps; its ends
-can lie beyond ``pi`` or below ``-pi``.
+can lie beyond ``pi`` or below ``-pi``. ``crps`` is the circular score, with the arc
+distance in place of the absolute difference, so :class:`~kleros.losses.CRPSLoss` trains
+the head across the cut as well (:ref:`training-crps`).
 
 The cdf follows Hill's algorithm, ONNX-safe and accurate to ``3e-6``: a 52-term series for
 concentrations below 50 and a normal approximation above. Above 50 the quantile inverts
@@ -916,12 +930,13 @@ the mean and two quantiles has about 750 nodes.
     head = kleros.layers.IndependentVonMises(event_shape=1)
     proj = torch.nn.Linear(32, head.input_size)
 
-.. figure:: /auto_examples/images/sphx_glr_plot_wind_direction_001.png
-   :target: ../auto_examples/plot_wind_direction.html
+.. figure:: /auto_examples/images/sphx_glr_plot_angles_001.png
+   :target: ../auto_examples/plot_angles.html
    :align: center
 
-   Wind directions that cross the cut at ``pi``: the normal head on the raw angle jumps to
-   the opposite direction (:ref:`sphx_glr_auto_examples_plot_wind_direction.py`).
+   Hourly wind directions one hour ahead: the normal head on the raw angle loses most
+   where the direction now lies near the cut; the PIT shows the shape the von Mises
+   head still misses (:ref:`sphx_glr_auto_examples_plot_angles.py`).
 
 .. _heads-directions:
 
@@ -1023,7 +1038,7 @@ closed-form quantiles.
 quantiles cost more than those of the Student's t: the level of the active half
 depends on :math:`\gamma`, so it cannot be computed once at export. Four safeguarded
 Newton steps invert the tail of the half-t on its Chebyshev form (eight where ``df`` has
-none: float64 above about 200), about 1000 ONNX nodes and 3 ms for three levels on a
+none: float64 above about 270), about 1000 ONNX nodes and 3 ms for three levels on a
 CPU, against 19 nodes for the Student's t. The tail keeps its relative accuracy for
 every ``df``, so the quantiles do too.
 
@@ -1097,6 +1112,15 @@ default means that a training call that forgets ``uncensored=`` treats every cen
 target as observed, without an error; the loss warns once when no target of a batch
 is censored. Only right-censoring is supported: a time known to lie in an interval, or
 below a bound, needs a likelihood these heads do not have.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_survival_times_001.png
+   :target: ../auto_examples/plot_survival_times.html
+   :align: center
+
+   Times until an event, 72 % of them censored: the censored likelihood follows the
+   Kaplan-Meier curve of held-out targets; treating censoring times as events, or
+   dropping them, predicts events far too early
+   (:ref:`sphx_glr_auto_examples_plot_survival_times.py`).
 
 .. _heads-discrete-laplace:
 

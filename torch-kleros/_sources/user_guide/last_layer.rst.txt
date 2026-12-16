@@ -80,10 +80,12 @@ For regression, the expected log likelihood under the posterior is exact,
 
 so ``train_nll`` is a deterministic bound, and the predictive distribution is
 :math:`N(\mu, \sqrt{\sigma^2 + e^2})`. With several outputs, ``shared_covariance=True``
-shares :math:`\tilde L` and learns one scale per output; it is as accurate as one
-covariance per output and costs :math:`E` times less. At the optimum of the bound, the
-posterior is the exact Bayesian linear regression posterior of the features, which the
-tests check.
+shares :math:`\tilde L` and learns one scale per output, at :math:`E` times less cost.
+It is as accurate as one covariance per output when the outputs have equal noise levels;
+otherwise their exact posterior covariances differ by more than a scale, and the shared
+one approximates them. At the optimum of the bound, the posterior is the exact Bayesian
+linear regression posterior of the features (with a shared covariance, for equal noise
+levels), which the tests check.
 
 :class:`~kleros.layers.VariationalRegressionStudentT` adds a Gamma posterior over the
 noise precision. Its shape has a closed-form optimum, :math:`a_0 + n / (2 w)` for

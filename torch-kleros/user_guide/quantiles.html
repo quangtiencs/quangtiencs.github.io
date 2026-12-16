@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -447,10 +448,11 @@ the midpoint otherwise, so it never leaves the bracket and converges quadratical
 (Newton) or cubically (Halley) near the root. Halley’s step also needs the second
 derivative of the cdf, which for the beta distribution follows from its density in
 closed form, so a step costs one cdf evaluation either way. The steps start from
-Wilson-Hilferty (gamma; far in the right tail, from the root of the asymptote
-<span class="math notranslate nohighlight">\(Q(k, x) \approx x^{k-1} e^{-x} (1 + (k - 1)/x) / \Gamma(k)\)</span>, which
-Wilson-Hilferty misses by units of <span class="math notranslate nohighlight">\(x\)</span>) or the start of Numerical Recipes’ <code class="docutils literal notranslate"><span class="pre">invbetai</span></code>
-(beta), and their number is fixed, 6 and 7, enough to reach the accuracy of the cdf.
+Wilson-Hilferty (gamma; far in the right tail, which Wilson-Hilferty misses by units
+of <span class="math notranslate nohighlight">\(x\)</span>, from the root of the asymptote
+<span class="math notranslate nohighlight">\(Q(k, x) \approx x^{k-1} e^{-x} (1 + (k - 1)/x + (k - 1)(k - 2)/x^2) / \Gamma(k)\)</span>
+where that root lies beyond <span class="math notranslate nohighlight">\(2(k + 1)\)</span>) or the start of Numerical Recipes’
+<code class="docutils literal notranslate"><span class="pre">invbetai</span></code> (beta), and their number is fixed, 6 and 7, enough to reach the accuracy of the cdf.
 Each step adds one cdf evaluation to an exported graph.</p>
 </dd>
 <dt>Bisection</dt><dd><p>For mixtures, whose cdf may be multimodal in density: bisect
@@ -777,8 +779,10 @@ steps capped at <code class="docutils literal notranslate"><span class="pre">tot
 <p>The negative binomial and zero-inflated negative binomial heads start from the quantile
 <span class="math notranslate nohighlight">\(x_q\)</span> of the gamma distribution with shape <span class="math notranslate nohighlight">\(r\)</span> and mean <span class="math notranslate nohighlight">\(\mu\)</span>, the
 mixing distribution of the counts, and carry it over with the signed roots of both
-families: the root <span class="math notranslate nohighlight">\(m\)</span> of <span class="math notranslate nohighlight">\(G(m) = G_\Gamma(x_q)\)</span> satisfies
-<span class="math notranslate nohighlight">\(P(Y &lt; m) \le q \le P(Y \le m)\)</span> (Harremoës, 2016, Theorem 7.1). Six Newton steps
+families. For every integer <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(F(k - 1) \le F_\Gamma(x_k) \le F(k)\)</span>
+where <span class="math notranslate nohighlight">\(G_\Gamma(x_k) = G(k)\)</span> (Harremoës, 2016, Theorem 7.1); both signed roots
+increase, so the root <span class="math notranslate nohighlight">\(m\)</span> of <span class="math notranslate nohighlight">\(G(m) = G_\Gamma(x_q)\)</span> satisfies
+<span class="math notranslate nohighlight">\(F(\lceil m \rceil) \ge q &gt; F(\lceil m \rceil - 2)\)</span>. Six Newton steps
 give <span class="math notranslate nohighlight">\(x_q\)</span>, four give <span class="math notranslate nohighlight">\(m\)</span>, and two bisection steps pick the quantile, at any
 mean and concentration. The bound fails by less than <code class="docutils literal notranslate"><span class="pre">1e-7</span></code> in level for concentrations
 below 0.02 with means above <span class="math notranslate nohighlight">\(10^6\)</span>, within the accuracy of the cdf. No count head

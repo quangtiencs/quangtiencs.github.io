@@ -63,7 +63,9 @@ drawing weights, it draws each pre-activation from its Gaussian, with mean
 :math:`\sum_i \mu_{ij} x_i + \mu_{b,j}` and variance
 :math:`\sum_i \sigma_{ij}^2 x_i^2 + \sigma_{b,j}^2`. This costs about two matrix products,
 draws independent noise for every sample of the batch, and gives lower-variance gradients
-than sampled weights. The variance is computed in at least float32, also under
+than sampled weights. In a convolution the outputs at different positions of one sample
+share weights; drawing them independently keeps the distribution of each output but not
+their joint distribution, so there the loss is not an unbiased estimate of the ELBO. The variance is computed in at least float32, also under
 :class:`torch.autocast`, because ``x**2`` overflows float16.
 
 Training: the ELBO

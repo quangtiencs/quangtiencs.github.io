@@ -112,3 +112,27 @@ These words have one meaning everywhere in the code and the documentation (``SPE
       The quantiles of each training feature that split its range into the bins of a
       piecewise-linear embedding: set by ``estimate_bins_`` and saved in the
       ``state_dict``.
+
+   calibration
+      Agreement between predicted probabilities and observed frequencies: events given
+      probability 0.8 happen 80 % of the time, and targets fall below the predicted 0.9
+      quantile 90 % of the time. Checked on held-out targets with
+      :func:`kleros.metrics.pit`, :func:`~kleros.metrics.coverage` and
+      :func:`~kleros.metrics.reliability`. See :ref:`metrics`.
+
+   sharpness
+      How concentrated the predictive distributions are: a property of the predictions
+      alone, such as the mean width of their 90 % intervals. Among calibrated models,
+      prefer the sharpest.
+
+   proper scoring rule
+      A score of a predictive distribution and an observed target whose expectation is
+      best when the prediction is the true distribution, so a model cannot improve it
+      by reporting something else: the NLL (log score), the CRPS, and the scores of
+      :mod:`kleros.metrics`.
+
+   PIT
+      The probability integral transform: the predictive cdf at the observed target,
+      ``F(y)``, drawn uniformly between ``P(Y < y)`` and ``F(y)`` where the
+      distribution has an atom. Uniform on ``[0, 1]`` for a calibrated model. See
+      :func:`kleros.metrics.pit`.

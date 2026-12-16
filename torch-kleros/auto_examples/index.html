@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -50,12 +50,12 @@
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Epistemic uncertainty: a Bayesian last layer" href="plot_bayesian_regression.html" />
+    <link rel="next" title="Angles across the cut: normal against von Mises" href="plot_angles.html" />
     <link rel="prev" title="Evaluation of the heads" href="../user_guide/evaluation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -350,13 +350,13 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="plot_angles.html">Angles across the cut: normal against von Mises</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_bayesian_regression.html">Epistemic uncertainty: a Bayesian last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_beta_regression.html">Beta regression: why the concentration uses a log link</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_binary_calibration.html">Rare binary events: start at the base rate and check calibration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_censored_targets.html">Clipped readings: normal, truncated and censored heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_classifier_comparison.html">Classifier comparison</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_compositions.html">Compositions: Dirichlet against independent beta heads</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot_count_regression.html">Overdispersed counts: Poisson against negative binomial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_directions.html">Directions on the sphere: von Mises-Fisher against power spherical</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_embedding_retrieval.html">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_exposure.html">Per-row statistics: insurance claims with an exposure</a></li>
@@ -366,12 +366,12 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_information_bottleneck.html">Keep only what predicts the label: a variational information bottleneck</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_matryoshka_vae.html">Codes that can be cut: a nested VAE of handwritten digits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_mixture_density_network.html">Mixture density network: inverse kinematics of a robot arm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot_mixture_normal.html">Two modes: normal against a mixture of normals</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot_multiclass.html">Multiclass classification with calibrated probabilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_multivariate.html">Correlated targets: independent against multivariate normal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_numerical_accuracy.html">How accurate are the densities, the cdfs and the quantiles?</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_numerical_embeddings.html">Numerical embeddings for tabular regression</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_onnx_export.html">Export a head to ONNX and serve it with onnxruntime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_ordered_classes.html">Ordered classes from few labels: ordinal against categorical and normal heads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_overdispersed_counts.html">Overdispersed counts: Poisson against negative binomial, checked with the PIT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_positive_targets.html">Positive targets: log-normal, gamma and Weibull heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_random_fourier_features.html">Random Fourier features: a Gaussian process from a linear last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_serving_formats.html">Serving formats: ONNX, torch.export and AOTInductor</a></li>
@@ -380,10 +380,10 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_regression.html">Out-of-distribution scores for regression: a sparse GP last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_spectral_features.html">Distance-aware features with spectral layers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_spline_quantile.html">A shape outside every family: the spline quantile head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_survival_times.html">Right-censored times: the censored likelihood against two naive fits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_vae.html">Variational autoencoder with a distribution head</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_variational_classification.html">Out-of-distribution scores: variational classification heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_variational_last_layer.html">Epistemic uncertainty without sampling: a variational last layer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot_wind_direction.html">Wind direction: normal against von Mises</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_zero_inflated.html">Intermittent demand: negative binomial against zero-inflated</a></li>
 </ul>
 </div>
@@ -446,7 +446,10 @@
 <h1>Gallery<a class="headerlink" href="#gallery" title="Link to this heading">#</a></h1>
 <p>Complete tasks that show why a feature is useful, each compared with alternatives. Every
 script runs as is: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">examples/plot_&lt;topic&gt;.py</span></code>.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A distribution head learns the noise of the data, the aleatoric uncertainty. It does not know where it has seen no data: away from the training inputs its scale extrapolates arbitrarily, narrow or wide. A Bayesian layer learns a posterior over its weights, and the spread of the predictions across weight samples, the epistemic uncertainty, grows where the data does not constrain the weights."><img alt="" src="../_images/sphx_glr_plot_bayesian_regression_thumb.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="An angle has no ends: 179 degrees is next to -179 degrees. The data are hourly readings of a weather station from 2009 to 2016, 70,000 hours (Max Planck Institute for Biogeochemistry, Jena; CC BY 4.0). The task is the wind direction one hour ahead, from the direction, speed, pressure, temperature and humidity now and the time of day and year. Written as an angle in (-\pi, \pi], the most frequent directions, from the south-west, lie right at the cut."><img alt="" src="../_images/sphx_glr_plot_angles_thumb.png" />
+<p><a class="reference internal" href="plot_angles.html"><span class="doc">Angles across the cut: normal against von Mises</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Angles across the cut: normal against von Mises</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A distribution head learns the noise of the data, the aleatoric uncertainty. It does not know where it has seen no data: away from the training inputs its scale extrapolates arbitrarily, narrow or wide. A Bayesian layer learns a posterior over its weights, and the spread of the predictions across weight samples, the epistemic uncertainty, grows where the data does not constrain the weights."><img alt="" src="../_images/sphx_glr_plot_bayesian_regression_thumb.png" />
 <p><a class="reference internal" href="plot_bayesian_regression.html"><span class="doc">Epistemic uncertainty: a Bayesian last layer</span></a></p>
   <div class="sphx-glr-thumbnail-title">Epistemic uncertainty: a Bayesian last layer</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Proportions with a precision (``concentration``) that varies from 3 to 500 across inputs. kleros.layers.IndependentBeta maps the raw output to the concentration with a log link (``&quot;positive_exp&quot;``), so the network outputs log 500 = 6.2 at most. A softplus link would need outputs up to 500. This example subclasses the head to swap the link and compares training, as in experiment E1 of the design document."><img alt="" src="../_images/sphx_glr_plot_beta_regression_thumb.png" />
@@ -464,9 +467,6 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="The land of a region splits into forest, farmland and urban area: three positive shares that sum to 1. Independent beta heads, one per share, can describe each share on its own, but their samples do not sum to 1, and they miss that the shares compete: more forest means less of the rest. Any statement about several shares at once, such as the gap between forest and farmland, comes out wrong. kleros.layers.Dirichlet models the shares jointly, on the simplex."><img alt="" src="../_images/sphx_glr_plot_compositions_thumb.png" />
 <p><a class="reference internal" href="plot_compositions.html"><span class="doc">Compositions: Dirichlet against independent beta heads</span></a></p>
   <div class="sphx-glr-thumbnail-title">Compositions: Dirichlet against independent beta heads</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Daily demand varies more than a Poisson model allows: its variance is several times its mean. A Poisson head fits the mean but its intervals are far too narrow. A negative binomial head learns the extra variance through its concentration. Both heads are scale-only on rate: estimate_target_stats_ divides by the mean count, while y stays an integer."><img alt="" src="../_images/sphx_glr_plot_count_regression_thumb.png" />
-<p><a class="reference internal" href="plot_count_regression.html"><span class="doc">Overdispersed counts: Poisson against negative binomial</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Surface normals, 3-D wind and normalised embeddings are unit vectors. Both kleros.layers.VonMisesFisher and kleros.layers.PowerSpherical model them with a mean direction and a concentration, and look alike near the mean direction. They differ opposite it: the von Mises-Fisher density stays positive there, the power spherical density falls to 0. Sensors and estimators of normals often flip a few directions (a normal and its negative describe the same plane), so the training targets here hold 3 % flipped vectors. They cost the von Mises-Fisher head a finite loss, but pull the power spherical head far from the data: use it for latent directions, where its rsample matters, rather than as the likelihood of observed ones."><img alt="" src="../_images/sphx_glr_plot_directions_thumb.png" />
 <p><a class="reference internal" href="plot_directions.html"><span class="doc">Directions on the sphere: von Mises-Fisher against power spherical</span></a></p>
   <div class="sphx-glr-thumbnail-title">Directions on the sphere: von Mises-Fisher against power spherical</div>
@@ -494,12 +494,6 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="A two-link arm reaches a point with two joint configurations, elbow up and elbow down. Predicting the joint angles from the point is a one-to-many problem. A unimodal head averages the two solutions into a configuration that reaches neither. A per-element mixture, kleros.layers.IndependentMixtureNormal, finds both values of each angle but pairs them at random. kleros.layers.MixtureMultivariateNormalDiag chooses one component for the whole vector, so both angles come from the same solution [1]_."><img alt="" src="../_images/sphx_glr_plot_mixture_density_network_thumb.png" />
 <p><a class="reference internal" href="plot_mixture_density_network.html"><span class="doc">Mixture density network: inverse kinematics of a robot arm</span></a></p>
   <div class="sphx-glr-thumbnail-title">Mixture density network: inverse kinematics of a robot arm</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="For each input the target lies on one of two branches. A normal head can only put its mass between them, where no data lies. A mixture head with two components puts one component on each branch."><img alt="" src="../_images/sphx_glr_plot_mixture_normal_thumb.png" />
-<p><a class="reference internal" href="plot_mixture_normal.html"><span class="doc">Two modes: normal against a mixture of normals</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Two modes: normal against a mixture of normals</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A categorical head turns a network into a classifier whose probabilities can be trusted: it is trained with the cross-entropy, serves probs and mode from ONNX, and its predicted confidence matches its accuracy. Class labels have no order, so the head has no cdf and no quantiles."><img alt="" src="../_images/sphx_glr_plot_multiclass_thumb.png" />
-<p><a class="reference internal" href="plot_multiclass.html"><span class="doc">Multiclass classification with calibrated probabilities</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Multiclass classification with calibrated probabilities</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Two neighbouring sensors read the same quantity with noise that is correlated, and the correlation changes with the operating point. An independent normal head fits each reading well but ignores the correlation, so any quantity that combines the two readings, such as their difference, gets the wrong uncertainty. The multivariate normal head kleros.layers.MultivariateNormalTriL learns the full covariance through its Cholesky factor. For long vectors, such as a daily load profile, kleros.layers.MultivariateNormalLowRank captures the main correlations with far fewer raw features."><img alt="" src="../_images/sphx_glr_plot_multivariate_thumb.png" />
 <p><a class="reference internal" href="plot_multivariate.html"><span class="doc">Correlated targets: independent against multivariate normal</span></a></p>
   <div class="sphx-glr-thumbnail-title">Correlated targets: independent against multivariate normal</div>
@@ -512,6 +506,12 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="kleros.serving.export_onnx turns a trained model into a deterministic ONNX graph that computes summaries and quantiles directly. With noise_input=True the graph also maps caller-drawn noise to samples, so it stays deterministic. This example checks that onnxruntime reproduces the eager results."><img alt="" src="../_images/sphx_glr_plot_onnx_export_thumb.png" />
 <p><a class="reference internal" href="plot_onnx_export.html"><span class="doc">Export a head to ONNX and serve it with onnxruntime</span></a></p>
   <div class="sphx-glr-thumbnail-title">Export a head to ONNX and serve it with onnxruntime</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The data are 6,497 wines, each with eleven measurements from a laboratory (acidity, sugar, sulphates, alcohol, ...) and a sensory quality grade from 3 to 9, the median of at least three assessors (Cortez et al., 2009; UCI Machine Learning Repository, CC BY 4.0). The grades are ordered and very unequal: grades 5 and 6 hold three wines out of four, grade 9 only five."><img alt="" src="../_images/sphx_glr_plot_ordered_classes_thumb.png" />
+<p><a class="reference internal" href="plot_ordered_classes.html"><span class="doc">Ordered classes from few labels: ordinal against categorical and normal heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Ordered classes from few labels: ordinal against categorical and normal heads</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The data are the hourly rentals of a bike-sharing system over two years, 17,379 hours, with the hour, the day, the season and the weather (Fanaee-T and Gama, 2013; UCI Machine Learning Repository, CC BY 4.0). Counts vary far more than a Poisson model allows: the variance is 174 times the mean, and the hour and the weather explain only part of it."><img alt="" src="../_images/sphx_glr_plot_overdispersed_counts_thumb.png" />
+<p><a class="reference internal" href="plot_overdispersed_counts.html"><span class="doc">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial, checked with the PIT</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Insurance-like amounts: positive, right-skewed, in the thousands, with a spread that grows with the level. Three heads for positive targets compete. The gamma and Weibull heads are scale-only: estimate_target_stats_ divides by the mean amount and never shifts y, so the network works with numbers of order one while y stays positive."><img alt="" src="../_images/sphx_glr_plot_positive_targets_thumb.png" />
 <p><a class="reference internal" href="plot_positive_targets.html"><span class="doc">Positive targets: log-normal, gamma and Weibull heads</span></a></p>
   <div class="sphx-glr-thumbnail-title">Positive targets: log-normal, gamma and Weibull heads</div>
@@ -536,6 +536,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="The target has two modes whose distance changes with the input, and the lower mode holds 30 % of the probability. No family with one mode can follow it: a normal head and a Johnson SU head put their median between the modes, where there is no data. The spline quantile head predicts the quantiles themselves, at fixed levels, and joins them with straight lines, so it assumes no family. It is trained with the continuous ranked probability score (CRPS) instead of the likelihood. A mixture of normals, which contains the true distribution here, is the reference."><img alt="" src="../_images/sphx_glr_plot_spline_quantile_thumb.png" />
 <p><a class="reference internal" href="plot_spline_quantile.html"><span class="doc">A shape outside every family: the spline quantile head</span></a></p>
   <div class="sphx-glr-thumbnail-title">A shape outside every family: the spline quantile head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored."><img alt="" src="../_images/sphx_glr_plot_survival_times_thumb.png" />
+<p><a class="reference internal" href="plot_survival_times.html"><span class="doc">Right-censored times: the censored likelihood against two naive fits</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Right-censored times: the censored likelihood against two naive fits</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) has two distributions: the encoder&#x27;s posterior of a latent code z, and the decoder&#x27;s likelihood of the data x given z. Both are Kleros heads. The encoder ends in kleros.layers.IndependentNormal, whose kl_divergence against the prior N(0, I) is closed form, and its rsample gives reparameterised codes. The decoder ends in a head for the data. Here the noise of the data depends on where it lies, so a decoder with a learned scale is compared with the usual squared-error decoder, a normal of fixed scale."><img alt="" src="../_images/sphx_glr_plot_vae_thumb.png" />
 <p><a class="reference internal" href="plot_vae.html"><span class="doc">Variational autoencoder with a distribution head</span></a></p>
   <div class="sphx-glr-thumbnail-title">Variational autoencoder with a distribution head</div>
@@ -545,9 +548,6 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="BayesianLinear gives epistemic uncertainty by sampling weights: the predictions of many forward passes disagree where the data does not constrain the weights. That costs one pass per sample, and an exported graph keeps only the posterior mean."><img alt="" src="../_images/sphx_glr_plot_variational_last_layer_thumb.png" />
 <p><a class="reference internal" href="plot_variational_last_layer.html"><span class="doc">Epistemic uncertainty without sampling: a variational last layer</span></a></p>
   <div class="sphx-glr-thumbnail-title">Epistemic uncertainty without sampling: a variational last layer</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Wind direction is an angle: a direction of 179 degrees is close to one of -179 degrees. A normal head on the raw angle treats them as far apart, so where the wind blows from around the cut at 180 degrees it predicts a mean in the opposite direction and an interval that covers almost the whole circle. kleros.layers.IndependentVonMises is the circular analogue of the normal: it wraps around, and its intervals are centred on the mean direction."><img alt="" src="../_images/sphx_glr_plot_wind_direction_thumb.png" />
-<p><a class="reference internal" href="plot_wind_direction.html"><span class="doc">Wind direction: normal against von Mises</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Wind direction: normal against von Mises</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A product sells on few days: most days have no sale at all, and the other days have overdispersed counts. A negative binomial head can only make zeros likely by lowering its mean, which squeezes the busy days too. The zero-inflated head adds a gate for structural zeros (``P(0) = pi + (1 - pi) P_nb(0)``) and keeps the busy days intact."><img alt="" src="../_images/sphx_glr_plot_zero_inflated_thumb.png" />
 <p><a class="reference internal" href="plot_zero_inflated.html"><span class="doc">Intermittent demand: negative binomial against zero-inflated</span></a></p>
   <div class="sphx-glr-thumbnail-title">Intermittent demand: negative binomial against zero-inflated</div>
@@ -576,11 +576,11 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
       </div>
     </a>
     <a class="right-next"
-       href="plot_bayesian_regression.html"
+       href="plot_angles.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Epistemic uncertainty: a Bayesian last layer</p>
+        <p class="prev-next-title">Angles across the cut: normal against von Mises</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

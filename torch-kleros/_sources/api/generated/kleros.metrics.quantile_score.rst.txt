@@ -1,0 +1,6 @@
+﻿kleros.metrics.quantile\_score
+==============================
+
+.. currentmodule:: kleros.metrics
+
+.. autofunction:: quantile_score

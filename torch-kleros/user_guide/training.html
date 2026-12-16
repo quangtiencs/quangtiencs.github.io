@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ba2e7b09"></script>
+    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.18.0" />
+  <meta name="docsearch:version" content="0.19.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -368,6 +368,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tabm.html">TabM: ensembles in one model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="matryoshka.html">Nested features</a></li>
 <li class="toctree-l1"><a class="reference internal" href="serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">Evaluating predictive distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evaluation.html">Evaluation of the heads</a></li>
 </ul>
 </div>
@@ -473,7 +474,7 @@ probability score (CRPS) judges it by the whole cdf:</p>
     \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx .\]</div>
 <p>It is zero for a point prediction on the target, grows with the distance of the predicted
 mass from it, and is the absolute error when the prediction is a single point. Like the
-likelihood it is a proper scoring rule <a class="footnote-reference brackets" href="#id3" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: on average it is smallest for the true
+likelihood it is a proper scoring rule <a class="footnote-reference brackets" href="#id5" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>: on average it is smallest for the true
 distribution. It is in the units of the target.</p>
 <p><a class="reference internal" href="../api/generated/kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">kleros.losses.CRPSLoss</span></code></a> is used exactly as <code class="docutils literal notranslate"><span class="pre">NLLLoss</span></code>, with the same masks,
 weights, reductions and checks:</p>
@@ -483,17 +484,77 @@ weights, reductions and checks:</p>
 </pre></div>
 </div>
 <p><strong>Which heads.</strong> The loss needs a head with a closed-form score, <code class="docutils literal notranslate"><span class="pre">head.has_crps</span></code>:
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentLaplace.html#kleros.layers.IndependentLaplace" title="kleros.layers.IndependentLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLaplace</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentLogistic.html#kleros.layers.IndependentLogistic" title="kleros.layers.IndependentLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogistic</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentCauchy.html#kleros.layers.IndependentCauchy" title="kleros.layers.IndependentCauchy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCauchy</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentGumbel.html#kleros.layers.IndependentGumbel" title="kleros.layers.IndependentGumbel"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGumbel</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a>
-(for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1/2</span></code>), <a class="reference internal" href="../api/generated/kleros.layers.IndependentAsymmetricLaplace.html#kleros.layers.IndependentAsymmetricLaplace" title="kleros.layers.IndependentAsymmetricLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a> and
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> (the Brier score). For any other head the
-loss raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> and names the loss that trains it. The score is
-that of one real variable, so joint, directional and nominal heads have none.</p>
+every <code class="docutils literal notranslate"><span class="pre">Independent*</span></code> head of a real, positive, bounded, count or ordinal target except
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentJohnsonSU.html#kleros.layers.IndependentJohnsonSU" title="kleros.layers.IndependentJohnsonSU"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentJohnsonSU</span></code></a>,
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a>, the mixtures of logistic or
+Student’s t components and the right-censored heads, whose score would need the
+censoring distribution. <a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> needs
+<code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1/2</span></code> and <a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a> <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>; for
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> the score is the Brier score. For any other
+head the loss raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> and names the loss that trains it. The score
+is that of one real variable, so joint and nominal heads have none; of the directional
+heads, <a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a> has the circular score below.</p>
+<p><strong>Counts, ordered classes and angles.</strong> On the integers the integral is the ranked
+probability score <a class="footnote-reference brackets" href="#id6" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, <span class="math notranslate nohighlight">\(\sum_k (F(k) - \mathbf{1}\{y \le k\})^2\)</span>, which credits
+probability placed on the classes or counts next to the observed one, where the
+likelihood sees only the probability of the observed one. On the circle the integral has
+no meaning; <a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a> uses the circular score <a class="footnote-reference brackets" href="#id7" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>,
+<span class="math notranslate nohighlight">\(\mathbb{E}\,d(X, y) - \tfrac12 \mathbb{E}\,d(X, X')\)</span> with <span class="math notranslate nohighlight">\(d\)</span> the arc
+distance, whose derivative in <span class="math notranslate nohighlight">\(y\)</span> is also between -1 and 1. It is proper, and
+strictly proper among von Mises distributions; it does not see the even harmonics of a
+general distribution on the circle (for example two modes half a turn apart).</p>
+<p>For <a class="reference internal" href="../api/generated/kleros.layers.IndependentOrdinalLogistic.html#kleros.layers.IndependentOrdinalLogistic" title="kleros.layers.IndependentOrdinalLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentOrdinalLogistic</span></code></a> on 6497 samples of 11 features
+graded in 7 ordered classes (the data of the gallery example on ordered classes, the
+same network, 1500 Adam steps, a fixed test set of 1625 samples, mean of three draws of
+each training set), the score helps when labels are few and costs a little when they
+are many:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.4%" />
+<col style="width: 19.4%" />
+<col style="width: 19.4%" />
+<col style="width: 19.4%" />
+<col style="width: 19.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Training labels</p></th>
+<th class="head"><p>test NLL, <code class="docutils literal notranslate"><span class="pre">NLLLoss</span></code></p></th>
+<th class="head"><p>test NLL, <code class="docutils literal notranslate"><span class="pre">CRPSLoss</span></code></p></th>
+<th class="head"><p>test RPS, <code class="docutils literal notranslate"><span class="pre">NLLLoss</span></code></p></th>
+<th class="head"><p>test RPS, <code class="docutils literal notranslate"><span class="pre">CRPSLoss</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>250</p></td>
+<td><p>1.665</p></td>
+<td><p>1.582</p></td>
+<td><p>0.553</p></td>
+<td><p>0.539</p></td>
+</tr>
+<tr class="row-odd"><td><p>500</p></td>
+<td><p>1.355</p></td>
+<td><p>1.327</p></td>
+<td><p>0.456</p></td>
+<td><p>0.455</p></td>
+</tr>
+<tr class="row-even"><td><p>1000</p></td>
+<td><p>1.161</p></td>
+<td><p>1.156</p></td>
+<td><p>0.392</p></td>
+<td><p>0.393</p></td>
+</tr>
+<tr class="row-odd"><td><p>4872</p></td>
+<td><p>1.055</p></td>
+<td><p>1.059</p></td>
+<td><p>0.351</p></td>
+<td><p>0.352</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Without early stopping the likelihood overfits a few hundred labels, and the score,
+whose gradient is bounded, overfits less: it wins even by the likelihood’s own measure.
+From about 1000 labels the two are equal within the spread of the draws.</p>
 <p><strong>When to use it.</strong> It is the only loss of
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a>, whose step density maximum likelihood
 cannot fit (<a class="reference internal" href="heads.html#heads-spline-quantile"><span class="std std-ref">Spline quantile function</span></a>). For the other heads it is an alternative to the
@@ -560,8 +621,10 @@ divides the score of each element by the head’s <code class="docutils literal 
 <a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.crps" title="kleros.layers.DistributionHead.crps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crps()</span></code></a> itself returns original units, for
 reporting. With <a class="reference internal" href="../glossary.html#term-per-row-statistics"><span class="xref std std-term">per-row statistics</span></a> the loss does not see the scale of a row:
 pass <code class="docutils literal notranslate"><span class="pre">weight=1</span> <span class="pre">/</span> <span class="pre">target_scale</span></code> of each row. The statistics of
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a> describe <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>; its unit of <code class="docutils literal notranslate"><span class="pre">y</span></code> is
-<code class="docutils literal notranslate"><span class="pre">exp(target_loc)</span> <span class="pre">*</span> <span class="pre">target_scale</span></code>. The values of the two losses are not comparable:
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a>,
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a> and
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a> describe <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>; their unit of
+<code class="docutils literal notranslate"><span class="pre">y</span></code> is <code class="docutils literal notranslate"><span class="pre">exp(target_loc)</span> <span class="pre">*</span> <span class="pre">target_scale</span></code>. The values of the two losses are not comparable:
 compare models by one score on held-out data.</p>
 <p><strong>Accuracy and cost.</strong> The published formulas of the score subtract terms of the size of
 the target to leave a result of the size of the spread, which costs float32 its digits
@@ -575,12 +638,20 @@ mean does. And the cost differs by head: per 4000 elements on one thread, the lo
 its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy, asymmetric Laplace
 and Bernoulli heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture,
 censored normal and log-normal heads; 7 ms for the gamma head and 10 ms for the
-Student’s t head, which need an incomplete gamma or beta function per element.</p>
+Student’s t head, which need an incomplete gamma or beta function per element. Against
+their own likelihood, the other heads cost less (ordinal), 3 to 4 times (discrete
+Laplace, beta-binomial, Poisson, skew Student’s t; the binomial 2.6 times and the
+truncated normal 2.7 times with two bounds), 7 to 11 times (zero-inflated Poisson,
+truncated normal with one bound, Laplace mixture), 20 to 40 times (negative
+binomial, beta, zero-one inflated beta, hurdle, zero-inflated negative binomial,
+von Mises), 75 times (log-normal mixture) and 100 times (Weibull). Each head’s Notes
+give its float32 accuracy and limits; the scores built on the incomplete beta function
+(negative binomial, beta) share its float32 floor, about 1e-5 absolute.</p>
 <p><strong>Without a closed form.</strong> For a head without <code class="docutils literal notranslate"><span class="pre">has_crps</span></code>, the score can be estimated
 from two sets of draws — <a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.sample" title="kleros.layers.DistributionHead.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> for evaluation,
 or <code class="docutils literal notranslate"><span class="pre">rsample</span></code> to train with gradients — as
 <span class="math notranslate nohighlight">\(\mathbb{E}|X - y| - \tfrac12 \mathbb{E}|X - X'|\)</span>. With 16 draws per set its
-quantiles are 8 % further off than those of the closed form, at 7 to 18 times its cost
+quantiles are 8 % further off than those of the closed form, at 8 to 19 times its cost
 for the normal, Laplace, logistic, Cauchy and asymmetric Laplace heads, and it does not
 converge for a distribution without a mean.</p>
 </section>
@@ -641,11 +712,23 @@ probabilities through their probs alias: <code class="docutils literal notransla
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id3" role="doc-footnote">
+<aside class="footnote brackets" id="id5" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
 <p>Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules, prediction,
 and estimation. Journal of the American Statistical Association 102(477), 359-378.
 <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>
+</aside>
+<aside class="footnote brackets" id="id6" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<p>Epstein, E. S. (1969). A scoring system for probability forecasts of ranked
+categories. Journal of Applied Meteorology 8(6), 985-987.</p>
+</aside>
+<aside class="footnote brackets" id="id7" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>Grimit, E. P., Gneiting, T., Berrocal, V. J. and Johnson, N. A. (2006). The
+continuous ranked probability score for circular variables and its application to
+mesoscale forecast ensemble verification. Quarterly Journal of the Royal
+Meteorological Society 132(621C), 2925-2942. <a class="extlink-doi reference external" href="https://doi.org/10.1256/qj.05.235">doi:10.1256/qj.05.235</a></p>
 </aside>
 </aside>
 </section>
