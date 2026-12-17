@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -357,6 +357,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Training</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -486,8 +487,9 @@ weights, reductions and checks:</p>
 <p><strong>Which heads.</strong> The loss needs a head with a closed-form score, <code class="docutils literal notranslate"><span class="pre">head.has_crps</span></code>:
 every <code class="docutils literal notranslate"><span class="pre">Independent*</span></code> head of a real, positive, bounded, count or ordinal target except
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentJohnsonSU.html#kleros.layers.IndependentJohnsonSU" title="kleros.layers.IndependentJohnsonSU"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentJohnsonSU</span></code></a>,
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a>, the mixtures of logistic or
-Student’s t components and the right-censored heads, whose score would need the
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a>,
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a>, the mixtures of logistic or Student’s t
+components and the right-censored heads, whose score would need the
 censoring distribution. <a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> needs
 <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1/2</span></code> and <a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a> <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>; for
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> the score is the Brier score. For any other
@@ -637,8 +639,9 @@ resolves the spread of the target, as their <code class="docutils literal notran
 mean does. And the cost differs by head: per 4000 elements on one thread, the loss and
 its gradient take 0.1 ms for the normal, Laplace, logistic, Cauchy, asymmetric Laplace
 and Bernoulli heads, as the likelihood does; 0.5 to 2.4 ms for the Gumbel, mixture,
-censored normal and log-normal heads; 7 ms for the gamma head and 10 ms for the
-Student’s t head, which need an incomplete gamma or beta function per element. Against
+censored normal and log-normal heads; 0.65 ms for the Student’s t head, whose incomplete
+beta function per element has a Chebyshev form; 7 ms for the gamma head, which needs an
+incomplete gamma function per element. Against
 their own likelihood, the other heads cost less (ordinal), 3 to 4 times (discrete
 Laplace, beta-binomial, Poisson, skew Student’s t; the binomial 2.6 times and the
 truncated normal 2.7 times with two bounds), 7 to 11 times (zero-inflated Poisson,
@@ -668,8 +671,9 @@ that kleros layers own, it is not:</p>
 term that the ELBO already contains;</p></li>
 <li><p>the inducing points and lengthscales of the sparse GP heads and of
 <a class="reference internal" href="../api/generated/kleros.layers.RandomFourierFeatures.html#kleros.layers.RandomFourierFeatures" title="kleros.layers.RandomFourierFeatures"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomFourierFeatures</span></code></a>;</p></li>
-<li><p>the cutpoints of the ordinal heads and the learned <code class="docutils literal notranslate"><span class="pre">df</span></code> of
-<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a>.</p></li>
+<li><p>the cutpoints of the ordinal heads, the learned <code class="docutils literal notranslate"><span class="pre">df</span></code> of
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">beta</span></code> of
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a>.</p></li>
 </ul>
 <p>These parameters often receive weak gradients, so the decay can win against the data.
 How far it moves them grows with <code class="docutils literal notranslate"><span class="pre">lr</span> <span class="pre">*</span> <span class="pre">weight_decay</span> <span class="pre">*</span> <span class="pre">steps</span></code>. On a short run with many

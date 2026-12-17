@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -356,6 +356,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -439,10 +440,12 @@
 <li class="toctree-l2"><a class="reference internal" href="heads.html#student-s-t">Student’s t</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#student-s-t-with-learned-degrees-of-freedom">Student’s t with learned degrees of freedom</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#cauchy">Cauchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heads.html#stable">Stable</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#asymmetric-laplace">Asymmetric Laplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#johnson-su">Johnson SU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#log-normal">Log-normal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#weibull">Weibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heads.html#levy">Lévy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#gamma">Gamma</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#beta">Beta</a></li>
 <li class="toctree-l2"><a class="reference internal" href="heads.html#poisson">Poisson</a></li>
@@ -503,6 +506,14 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="quantiles.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="risk.html#when-to-use-them">When to use them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="risk.html#the-definitions">The definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="risk.html#how-they-are-computed">How they are computed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="risk.html#limits">Limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="risk.html#references">References</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a><ul>
@@ -603,6 +614,7 @@
 <li class="toctree-l2"><a class="reference internal" href="metrics.html#intervals-and-quantiles">Intervals and quantiles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="metrics.html#vectors-energy-and-variogram-scores">Vectors: energy and variogram scores</a></li>
 <li class="toctree-l2"><a class="reference internal" href="metrics.html#classifiers-reliability-and-the-ece">Classifiers: reliability and the ECE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html#recalibrating-a-classifier-temperature-scaling">Recalibrating a classifier: temperature scaling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="metrics.html#costs-and-limits">Costs and limits</a></li>
 <li class="toctree-l2"><a class="reference internal" href="metrics.html#references">References</a></li>
 </ul>

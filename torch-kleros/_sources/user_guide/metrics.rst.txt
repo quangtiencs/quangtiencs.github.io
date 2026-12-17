@@ -148,6 +148,55 @@ classifier with the same predictions, estimated by drawing labels from the predi
 probabilities [7]_. An ``ece`` close to ``ece_reference`` is as calibrated as this sample
 can tell.
 
+.. _temperature-scaling:
+
+Recalibrating a classifier: temperature scaling
+-----------------------------------------------
+
+A network trained long on few rows fits the noise of its training rows, and its logits
+grow: on new rows it is overconfident, and the reliability diagram bends below the
+diagonal at the top. Temperature scaling [6]_ keeps the network and divides its logits by
+one number :math:`T > 0`, fitted on held-out rows. :math:`T > 1` softens the
+probabilities, :math:`T < 1` sharpens them, and the most probable class never changes.
+:class:`~kleros.layers.IndependentBernoulli` and
+:class:`~kleros.layers.IndependentCategorical` take ``temperature=`` (1 by default) and
+fit it with ``fit_temperature_``, which takes the raw output of the network, so keep the
+network without its head as a module of its own:
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentCategorical(num_categories=10)
+    body = nn.Sequential(backbone, nn.Linear(128, head.input_size))
+    model = nn.Sequential(body, head)
+    # ... train model ...
+    with torch.no_grad():
+        head.fit_temperature_(body(x_val), y_val)   # held-out rows, not training rows
+        params = model(x_test)                      # now at the fitted temperature
+
+With :math:`\ell_i` the logits of the held-out rows and :math:`b = 1/T`, the fit
+minimises the mean NLL of :math:`b \, \ell_i`, which is convex in :math:`b`, by Newton's
+method in float64; each step is one pass over the rows. The temperature is a buffer of
+the head: the ``state_dict`` saves it and the exported graph divides by it. For the
+Bernoulli head it divides ``logits`` after the link, so it maps every probability
+:math:`p` to :math:`\operatorname{sigmoid}(\operatorname{logit}(p)/T)` whatever the link.
+
+.. figure:: /auto_examples/images/sphx_glr_plot_binary_calibration_002.png
+   :target: ../auto_examples/plot_binary_calibration.html
+   :align: center
+
+   An overfitted network before and after ``fit_temperature_``: on balanced classes the
+   curve moves close to the diagonal; on rare events it does not
+   (:ref:`sphx_glr_auto_examples_plot_binary_calibration.py`).
+
+The fit minimises the NLL, not the calibration error. One number without an intercept
+cannot correct errors that are not symmetric around equal probabilities: on rare events
+dividing the logits also divides the log-odds of the base rate, and in the gallery the
+ECE doubles while the NLL improves (design 0029). Check the reliability diagram after
+the fit. Fit on rows the network has not seen: on its training rows the fitted
+temperature is too low. ``fit_temperature_`` raises ``ValueError`` when no temperature
+minimises the NLL: when the logits predict no better than equal probabilities, and when
+they separate the held-out targets perfectly.
+
 Costs and limits
 ----------------
 
@@ -160,6 +209,11 @@ Costs and limits
 * The energy and variogram scores measure differences on the real line, so they raise
   for :class:`~kleros.layers.IndependentVonMises`, whose angles wrap around; score
   angles with the NLL, the PIT, coverage and the interval score.
+* Without a mean the energy score is infinite, and its estimate does not converge: for
+  :class:`~kleros.layers.IndependentLevy` its median over rows grows as
+  :math:`(4c/\pi) \log m` with the number of samples :math:`m` (about 2.9 times the
+  scale per factor of 10), and a few rows with extreme draws dominate its mean. Compare
+  such models with the NLL, the PIT and coverage.
 * Calibration is marginal: a model can be calibrated on average and miscalibrated for a
   subgroup. Compute the metrics on subsets of the inputs to see it.
 

@@ -72,6 +72,7 @@ Head                                                                        Stra
 :class:`~kleros.layers.IndependentHistogram`                                closed form        the first bin whose cumulative mass reaches ``q``, then linear within it
 :class:`~kleros.layers.IndependentBernoulli`                                closed form        ``1`` if ``q > 1 - p`` else ``0``; no default levels
 :class:`~kleros.layers.IndependentWeibull`                                  closed form        ``scale * (-log(1 - q))**(1 / concentration)``
+:class:`~kleros.layers.IndependentLevy`                                     closed form        ``scale / a**2``, ``a = -Phi^-1(q / 2)`` from :class:`statistics.NormalDist`
 :class:`~kleros.layers.IndependentGamma`                                    Newton             in ``log y``; bracket from ``P(k, x) <= x**k / Gamma(k + 1)`` and Cantelli; special tier
 :class:`~kleros.layers.IndependentBeta`                                     Halley             in ``logit y`` down to the smallest subnormal; special tier
 :class:`~kleros.layers.IndependentPoisson`                                  signed root        Newton on ``G(x) = ndtri(q)``, then two integer bisection steps
@@ -116,6 +117,7 @@ Head                                                                        Stra
 :class:`~kleros.layers.IndependentZeroOneInflatedBeta`                      Halley             0 below ``p_0``, 1 above ``p_0 + p_mid``, else the beta quantile; special tier
 :class:`~kleros.layers.StudentTCopulaLowRank`                               of the marginal    those of its ``marginal`` head, unchanged
 :class:`~kleros.layers.IndependentStudentTLearnedDf`                        closed form        ``t_q`` from a float64 bisection in Python for each element's ``df``; frozen in exports
+:class:`~kleros.layers.IndependentStable`                                   closed form        ``loc + scale * z_q``, ``z_q`` from a float64 bisection in Python for ``alpha``, ``beta``; cached, frozen in exports
 ==========================================================================  =================  ========================================================================================
 
 Accuracy

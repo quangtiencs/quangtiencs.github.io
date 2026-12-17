@@ -45,7 +45,7 @@ Which heads
 -----------
 
 ``kl_divergence`` is closed form between two parameter sets of the same head (``has_kl``) for
-the normal, log-normal, Laplace, Cauchy, Gumbel, Weibull, gamma, beta, Dirichlet, both
+the normal, log-normal, Laplace, Cauchy, Gumbel, Weibull, Lévy, gamma, beta, Dirichlet, both
 multivariate normals, Bernoulli, categorical, Poisson and von Mises heads. The latent of a VAE
 also needs ``rsample``, which leaves the continuous ones: :class:`~kleros.layers.IndependentNormal`
 for the usual diagonal posterior, :class:`~kleros.layers.MultivariateNormalTriL` or

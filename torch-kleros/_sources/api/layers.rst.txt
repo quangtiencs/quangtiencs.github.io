@@ -44,6 +44,7 @@ Distribution heads
    Dirichlet
    IndependentLogNormal
    IndependentWeibull
+   IndependentLevy
    IndependentVonMises
    VonMisesFisher
    PowerSpherical
@@ -53,6 +54,7 @@ Distribution heads
    IndependentNegativeBinomial
    IndependentStudentT
    IndependentStudentTLearnedDf
+   IndependentStable
    IndependentSkewStudentT
    IndependentDiscreteLaplace
    IndependentRightCensoredWeibull

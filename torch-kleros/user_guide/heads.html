@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -357,6 +357,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -469,29 +470,35 @@ family.</p>
 <tr class="row-odd"><td><p>real, with outliers</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentLaplace.html#kleros.layers.IndependentLaplace" title="kleros.layers.IndependentLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLaplace</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentCauchy.html#kleros.layers.IndependentCauchy" title="kleros.layers.IndependentCauchy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCauchy</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p>positive, multiplicative errors</p></td>
+<tr class="row-even"><td><p>real, skewed power tails (sums)</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>positive, multiplicative errors</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLogNormal.html#kleros.layers.IndependentLogNormal" title="kleros.layers.IndependentLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogNormal</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>several modes per element</p></td>
+<tr class="row-even"><td><p>several modes per element</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLaplace.html#kleros.layers.IndependentMixtureLaplace" title="kleros.layers.IndependentMixtureLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLaplace</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p>real, a shape that no family fits</p></td>
+<tr class="row-odd"><td><p>real, a shape that no family fits</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>real in a range, noisy or moving</p></td>
+<tr class="row-even"><td><p>real in a range, noisy or moving</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHistogram.html#kleros.layers.IndependentHistogram" title="kleros.layers.IndependentHistogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHistogram</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p>real, skewed to the right (maxima)</p></td>
+<tr class="row-odd"><td><p>real, skewed to the right (maxima)</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGumbel.html#kleros.layers.IndependentGumbel" title="kleros.layers.IndependentGumbel"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGumbel</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>real, skewed</p></td>
+<tr class="row-even"><td><p>real, skewed</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentAsymmetricLaplace.html#kleros.layers.IndependentAsymmetricLaplace" title="kleros.layers.IndependentAsymmetricLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentJohnsonSU.html#kleros.layers.IndependentJohnsonSU" title="kleros.layers.IndependentJohnsonSU"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentJohnsonSU</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p>binary, 0 or 1</p></td>
+<tr class="row-odd"><td><p>binary, 0 or 1</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>positive, lifetimes and waiting times</p></td>
+<tr class="row-even"><td><p>positive, lifetimes and waiting times</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentWeibull.html#kleros.layers.IndependentWeibull" title="kleros.layers.IndependentWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentWeibull</span></code></a>, <a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>positive, no mean (hitting times)</p></td>
+<td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p>proportions in (0, 1)</p></td>
 <td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
@@ -588,12 +595,12 @@ mean exists only for <code class="docutils literal notranslate"><span class="pre
 hyper-parameter, not learned. Quantile constants are computed once in Python, so exported
 graphs contain only arithmetic, and the cdf comes from an ONNX-safe incomplete beta function;
 no extra is needed.</p>
-<figure class="align-center" id="id13">
+<figure class="align-center" id="id18">
 <a class="reference external image-reference" href="../auto_examples/plot_heavy_tails.html"><img alt="../_images/sphx_glr_plot_heavy_tails_001.png" src="../_images/sphx_glr_plot_heavy_tails_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">With 5 % outliers in training, the normal head widens its interval everywhere; the
-Student’s t head stays tight (<a class="reference internal" href="../auto_examples/plot_heavy_tails.html#sphx-glr-auto-examples-plot-heavy-tails-py"><span class="std std-ref">Outliers: normal, Student’s t and Laplace heads</span></a>).</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
+Student’s t head stays tight (<a class="reference internal" href="../auto_examples/plot_heavy_tails.html#sphx-glr-auto-examples-plot-heavy-tails-py"><span class="std std-ref">Outliers: normal, Student’s t and Laplace heads</span></a>).</span><a class="headerlink" href="#id18" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -635,6 +642,50 @@ Its tails are so heavy that the mean and the variance do not exist, so <code cla
 <code class="docutils literal notranslate"><span class="pre">scale</span></code> the half interquartile range. Use it when wild errors are common and only robust
 summaries matter.</p>
 </section>
+<section id="stable">
+<span id="heads-stable"></span><h2>Stable<a class="headerlink" href="#stable" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a> models real targets with power tails that may
+be skewed and so heavy that the variance, or even the mean, does not exist: returns,
+impulsive noise, aggregated shocks. Stable distributions are the only possible limits of
+sums of many independent terms, which is why such data often follow one. Besides <code class="docutils literal notranslate"><span class="pre">loc</span></code>
+and <code class="docutils literal notranslate"><span class="pre">scale</span></code> from the network, the head learns two weights of its own, one of each per
+element of the target and shared by every row, as
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a> learns <code class="docutils literal notranslate"><span class="pre">df</span></code>: the tail index
+<code class="docutils literal notranslate"><span class="pre">alpha</span></code> in <code class="docutils literal notranslate"><span class="pre">(1/4,</span> <span class="pre">2)</span></code>, where the tails decay as <code class="docutils literal notranslate"><span class="pre">|y|</span> <span class="pre">**</span> <span class="pre">(-1</span> <span class="pre">-</span> <span class="pre">alpha)</span></code>, and the
+skewness <code class="docutils literal notranslate"><span class="pre">beta</span></code> in <code class="docutils literal notranslate"><span class="pre">(-1,</span> <span class="pre">1)</span></code>, positive for a heavier right tail. <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">2</span></code> is
+the normal distribution, <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">beta</span> <span class="pre">=</span> <span class="pre">0</span></code> the Cauchy, and <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">1/2,</span>
+<span class="pre">beta</span> <span class="pre">=</span> <span class="pre">1</span></code> the Lévy, up to a shift of its location (<a class="reference internal" href="#heads-levy"><span class="std std-ref">Lévy</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentStable</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>  <span class="c1"># median and half the interquartile range</span>
+<span class="n">head</span><span class="o">.</span><span class="n">estimate_alpha_beta_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>    <span class="c1"># McCulloch's quantile estimates</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">backbone</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">),</span> <span class="n">head</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>  <span class="c1"># alpha_raw, beta_raw too</span>
+<span class="o">...</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The head uses Nolan’s S0 parameterisation <a class="footnote-reference brackets" href="#id16" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>, in which <code class="docutils literal notranslate"><span class="pre">loc</span></code> and <code class="docutils literal notranslate"><span class="pre">scale</span></code> are a
+location and a scale for every <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">beta</span></code>, and the density is continuous
+through <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">1</span></code>. <code class="docutils literal notranslate"><span class="pre">scipy.stats.levy_stable</span></code> uses S1 by default, whose location
+differs by <code class="docutils literal notranslate"><span class="pre">beta</span> <span class="pre">*</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">tan(pi</span> <span class="pre">*</span> <span class="pre">alpha</span> <span class="pre">/</span> <span class="pre">2)</span></code>.
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable.estimate_alpha_beta_" title="kleros.layers.IndependentStable.estimate_alpha_beta_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_alpha_beta_()</span></code></a> reads <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and
+<code class="docutils literal notranslate"><span class="pre">beta</span></code> from ratios of the 5, 25, 50, 75 and 95 % quantiles of the targets <a class="footnote-reference brackets" href="#id17" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>;
+maximum likelihood then refines them with the network. Near <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">2</span></code> the data say
+almost nothing about <code class="docutils literal notranslate"><span class="pre">beta</span></code>.</p>
+<p>Costs and limits. The density has no closed form: <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> and <code class="docutils literal notranslate"><span class="pre">cdf</span></code> integrate
+numerically, with 160 nodes in float32 and 320 in float64 per element (about 30 and
+90 µs on one CPU thread), and replace the integral by an expansion near the Cauchy
+distribution. The backward pass keeps about 40 KB per element in float32: a batch of
+50 000 elements needs 2 GB. The log density is accurate to <span class="math notranslate nohighlight">\(3 \cdot 10^{-11}\)</span> in
+float64 against mpmath, and to <span class="math notranslate nohighlight">\(2 \cdot 10^{-7}\)</span> in float32 (median;
+<span class="math notranslate nohighlight">\(6 \cdot 10^{-5}\)</span> at worst, near <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">1</span></code>). <code class="docutils literal notranslate"><span class="pre">mean</span></code> and <code class="docutils literal notranslate"><span class="pre">stddev</span></code> are not served, as for the Cauchy
+head: the default summaries are <code class="docutils literal notranslate"><span class="pre">p50</span></code> and <code class="docutils literal notranslate"><span class="pre">p90</span></code>. Quantiles come from a float64
+bisection in Python for the current <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">beta</span></code>, cached (0.4 s for a new
+pair, all new pairs in one batch), and have no gradient in them; the exporters freeze
+both. <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">rsample</span></code> use the Chambers–Mallows–Stuck method, with gradients
+in all four distribution parameters. There is no entropy, tail risk, CRPS or KL
+divergence: train with <a class="reference internal" href="../api/generated/kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a>.</p>
+</section>
 <section id="asymmetric-laplace">
 <span id="heads-asymmetric-laplace"></span><h2>Asymmetric Laplace<a class="headerlink" href="#asymmetric-laplace" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/generated/kleros.layers.IndependentAsymmetricLaplace.html#kleros.layers.IndependentAsymmetricLaplace" title="kleros.layers.IndependentAsymmetricLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentAsymmetricLaplace</span></code></a> adds a learned <code class="docutils literal notranslate"><span class="pre">asymmetry</span></code> <code class="docutils literal notranslate"><span class="pre">k</span></code> to
@@ -652,12 +703,12 @@ separately, so one head covers symmetric, skewed, light-tailed and heavy-tailed 
 with closed-form quantiles and exact samples. Its moments grow quickly for small
 <code class="docutils literal notranslate"><span class="pre">tailweight</span></code>: the standard deviation leaves the float32 range below about 0.106 at zero
 skewness. Moments and quantiles overflow only when they themselves leave the float range.</p>
-<figure class="align-center" id="id14">
+<figure class="align-center" id="id19">
 <a class="reference external image-reference" href="../auto_examples/plot_skewed_noise.html"><img alt="../_images/sphx_glr_plot_skewed_noise_001.png" src="../_images/sphx_glr_plot_skewed_noise_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">With right-skewed noise, the normal head misplaces both tails; the asymmetric Laplace
-and Johnson SU heads follow them (<a class="reference internal" href="../auto_examples/plot_skewed_noise.html#sphx-glr-auto-examples-plot-skewed-noise-py"><span class="std std-ref">Skewed noise: normal, asymmetric Laplace and Johnson SU heads</span></a>).</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
+and Johnson SU heads follow them (<a class="reference internal" href="../auto_examples/plot_skewed_noise.html#sphx-glr-auto-examples-plot-skewed-noise-py"><span class="std std-ref">Skewed noise: normal, asymmetric Laplace and Johnson SU heads</span></a>).</span><a class="headerlink" href="#id19" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -678,6 +729,34 @@ distribution. It is <strong>scale-only</strong> (see <a class="reference interna
 Quantiles are closed form; the mean and standard deviation use <code class="docutils literal notranslate"><span class="pre">Gamma(1</span> <span class="pre">+</span> <span class="pre">1/k)</span></code> and a
 series that avoids cancellation for large <code class="docutils literal notranslate"><span class="pre">k</span></code>.</p>
 </section>
+<section id="levy">
+<span id="heads-levy"></span><h2>Lévy<a class="headerlink" href="#levy" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a> models positive targets whose right tail is so
+heavy that the mean does not exist: most values lie near the scale and a few are
+thousands of times larger. It is the distribution of the first time a Brownian motion
+without drift reaches a level (first-passage and hitting times), and of <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">/</span> <span class="pre">Z**2</span></code>
+for a standard normal <code class="docutils literal notranslate"><span class="pre">Z</span></code>. Its one distribution parameter is <code class="docutils literal notranslate"><span class="pre">scale</span></code>; the location is
+fixed at 0, so the support never depends on the network.</p>
+<p>The density decays as <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">**</span> <span class="pre">-1.5</span></code>, so no moment of order 1/2 or more exists: <code class="docutils literal notranslate"><span class="pre">mean</span></code> and
+<code class="docutils literal notranslate"><span class="pre">stddev</span></code> raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and the head serves quantiles, <code class="docutils literal notranslate"><span class="pre">p50</span></code> and <code class="docutils literal notranslate"><span class="pre">p90</span></code> by
+default, and the entropy. The quantiles are closed form, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">/</span> <span class="pre">a**2</span></code> with
+<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">-Phi^-1(q</span> <span class="pre">/</span> <span class="pre">2)</span></code> from Python. It is <strong>scale-only</strong> (<a class="reference internal" href="standardisation.html#standardisation"><span class="std std-ref">Standardisation</span></a>), but its
+statistic is the harmonic mean of <code class="docutils literal notranslate"><span class="pre">y</span></code>, the maximum-likelihood scale: the mean of <code class="docutils literal notranslate"><span class="pre">n</span></code>
+draws has the distribution of <code class="docutils literal notranslate"><span class="pre">n</span></code> times one draw, so it grows with <code class="docutils literal notranslate"><span class="pre">n</span></code> instead of
+settling.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentLevy</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>  <span class="c1"># target_scale = harmonic mean of y_train</span>
+<span class="n">params</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">proj</span><span class="p">(</span><span class="n">features</span><span class="p">))</span>
+<span class="n">head</span><span class="o">.</span><span class="n">quantiles</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">))</span>
+<span class="n">head</span><span class="o">.</span><span class="n">lower_cvar</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># mean of the fastest 10 %</span>
+</pre></div>
+</div>
+<p>Without a mean, the expected excess and the upper conditional value at risk are infinite
+and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>; the lower one is finite, since the targets are positive
+(<a class="reference internal" href="risk.html#heads-risk"><span class="std std-ref">Entropy and tail risk</span></a>). The CRPS is infinite too, because <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">F(y)</span></code> decays as
+<code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">**</span> <span class="pre">-0.5</span></code>: train with <a class="reference internal" href="../api/generated/kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a>. The Lévy distribution is the
+<span class="math notranslate nohighlight">\(\alpha\)</span>-stable distribution with <span class="math notranslate nohighlight">\(\alpha = 1/2\)</span> and skewness 1 <a class="footnote-reference brackets" href="#id16" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>.</p>
+</section>
 <section id="gamma">
 <span id="heads-gamma"></span><h2>Gamma<a class="headerlink" href="#gamma" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a> is the usual GLM family for positive, right-skewed
@@ -687,12 +766,12 @@ its quantiles solve that cdf by six steps of safeguarded Newton in <code class="
 brackets, so they meet the “special” accuracy tier <code class="docutils literal notranslate"><span class="pre">|F(Q(q))</span> <span class="pre">-</span> <span class="pre">q|</span> <span class="pre">&lt;=</span> <span class="pre">1e-4</span></code>. <code class="docutils literal notranslate"><span class="pre">rsample</span></code> uses torch’s implicit
 reparameterisation; the exported <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> is the inverse cdf of uniform noise,
 equal in distribution.</p>
-<figure class="align-center" id="id15">
+<figure class="align-center" id="id20">
 <a class="reference external image-reference" href="../auto_examples/plot_positive_targets.html"><img alt="../_images/sphx_glr_plot_positive_targets_001.png" src="../_images/sphx_glr_plot_positive_targets_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Log-normal, gamma and Weibull heads on gamma-distributed amounts in the thousands
-(<a class="reference internal" href="../auto_examples/plot_positive_targets.html#sphx-glr-auto-examples-plot-positive-targets-py"><span class="std std-ref">Positive targets: log-normal, gamma and Weibull heads</span></a>).</span><a class="headerlink" href="#id15" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_positive_targets.html#sphx-glr-auto-examples-plot-positive-targets-py"><span class="std std-ref">Positive targets: log-normal, gamma and Weibull heads</span></a>).</span><a class="headerlink" href="#id20" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -705,12 +784,12 @@ than softplus when it spans orders of magnitude. Proportions are not standardise
 <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> stays accurate for very concentrated targets, where differences of <code class="docutils literal notranslate"><span class="pre">lgamma</span></code>
 values would cancel. Targets equal to 0 or 1 have <code class="docutils literal notranslate"><span class="pre">log_prob</span> <span class="pre">=</span> <span class="pre">-inf</span></code>: squeeze them first,
 e.g. <code class="docutils literal notranslate"><span class="pre">(y</span> <span class="pre">*</span> <span class="pre">(n</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">+</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">n</span></code>.</p>
-<figure class="align-center" id="id16">
+<figure class="align-center" id="id21">
 <a class="reference external image-reference" href="../auto_examples/plot_beta_regression.html"><img alt="../_images/sphx_glr_plot_beta_regression_001.png" src="../_images/sphx_glr_plot_beta_regression_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">The log link for <code class="docutils literal notranslate"><span class="pre">concentration</span></code> against a softplus link
-(<a class="reference internal" href="../auto_examples/plot_beta_regression.html#sphx-glr-auto-examples-plot-beta-regression-py"><span class="std std-ref">Beta regression: why the concentration uses a log link</span></a>).</span><a class="headerlink" href="#id16" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_beta_regression.html#sphx-glr-auto-examples-plot-beta-regression-py"><span class="std std-ref">Beta regression: why the concentration uses a log link</span></a>).</span><a class="headerlink" href="#id21" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -732,13 +811,13 @@ Poisson head: its variance is <code class="docutils literal notranslate"><span c
 as demand or clicks, where a Poisson head is overconfident. <code class="docutils literal notranslate"><span class="pre">rate</span></code> is the mean count (NB2),
 standardised as for the Poisson head. Its cdf is the ONNX-safe incomplete beta function, and
 <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> uses the centred beta prefactor.</p>
-<figure class="align-center" id="id17">
+<figure class="align-center" id="id22">
 <a class="reference external image-reference" href="../auto_examples/plot_overdispersed_counts.html"><img alt="../_images/sphx_glr_plot_overdispersed_counts_001.png" src="../_images/sphx_glr_plot_overdispersed_counts_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Hourly rentals of a bike-sharing system: the PIT of held-out hours is U-shaped under
 the Poisson head, whose 90 % intervals cover 58 % of them, and flat under the negative
-binomial head (<a class="reference internal" href="../auto_examples/plot_overdispersed_counts.html#sphx-glr-auto-examples-plot-overdispersed-counts-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a>).</span><a class="headerlink" href="#id17" title="Link to this image">#</a></p>
+binomial head (<a class="reference internal" href="../auto_examples/plot_overdispersed_counts.html#sphx-glr-auto-examples-plot-overdispersed-counts-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a>).</span><a class="headerlink" href="#id22" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -759,13 +838,15 @@ on imbalanced data:</p>
 </pre></div>
 </div>
 <p>The served summary is <code class="docutils literal notranslate"><span class="pre">mean</span></code>, the probability. Probabilities are computed as
-<code class="docutils literal notranslate"><span class="pre">exp(-softplus(-logits))</span></code>, which keeps relative accuracy for rare events in ONNX.</p>
-<figure class="align-center" id="id18">
+<code class="docutils literal notranslate"><span class="pre">exp(-softplus(-logits))</span></code>, which keeps relative accuracy for rare events in ONNX.
+<code class="docutils literal notranslate"><span class="pre">temperature=</span></code> divides the logits after the link; <code class="docutils literal notranslate"><span class="pre">fit_temperature_</span></code> fits it on
+held-out rows when the trained network is overconfident (<a class="reference internal" href="metrics.html#temperature-scaling"><span class="std std-ref">Recalibrating a classifier: temperature scaling</span></a>).</p>
+<figure class="align-center" id="id23">
 <a class="reference external image-reference" href="../auto_examples/plot_binary_calibration.html"><img alt="../_images/sphx_glr_plot_binary_calibration_001.png" src="../_images/sphx_glr_plot_binary_calibration_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Starting at the base rate removes the slow first phase of training on imbalanced data
-(<a class="reference internal" href="../auto_examples/plot_binary_calibration.html#sphx-glr-auto-examples-plot-binary-calibration-py"><span class="std std-ref">Rare binary events: start at the base rate and check calibration</span></a>).</span><a class="headerlink" href="#id18" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_binary_calibration.html#sphx-glr-auto-examples-plot-binary-calibration-py"><span class="std std-ref">Binary events: start at the base rate, check calibration and recalibrate</span></a>).</span><a class="headerlink" href="#id23" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -780,8 +861,10 @@ instead:</p>
 </pre></div>
 </div>
 <p><a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.metrics.reliability()</span></code></a> checks that the predicted probabilities match the
-observed frequencies. When the classes have an order, the ordinal head below needs one
-output where this head needs one per class; on few labels the difference is large
+observed frequencies, and <code class="docutils literal notranslate"><span class="pre">fit_temperature_</span></code> recalibrates an overconfident network on
+held-out rows without changing <code class="docutils literal notranslate"><span class="pre">mode</span></code> (<a class="reference internal" href="metrics.html#temperature-scaling"><span class="std std-ref">Recalibrating a classifier: temperature scaling</span></a>). When the classes
+have an order, the ordinal head below needs one output where this head needs one per
+class; on few labels the difference is large
 (<a class="reference internal" href="../auto_examples/plot_ordered_classes.html#sphx-glr-auto-examples-plot-ordered-classes-py"><span class="std std-ref">Ordered classes from few labels: ordinal against categorical and normal heads</span></a>).</p>
 </section>
 <section id="ordered-classes">
@@ -805,14 +888,14 @@ head has no <code class="docutils literal notranslate"><span class="pre">mean</s
 probability score, which credits probability on the classes next to the observed one;
 with a few hundred labels, <a class="reference internal" href="../api/generated/kleros.losses.CRPSLoss.html#kleros.losses.CRPSLoss" title="kleros.losses.CRPSLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CRPSLoss</span></code></a> overfits less than the
 likelihood (<a class="reference internal" href="training.html#training-crps"><span class="std std-ref">Training with the CRPS</span></a>).</p>
-<figure class="align-center" id="id19">
+<figure class="align-center" id="id24">
 <a class="reference external image-reference" href="../auto_examples/plot_ordered_classes.html"><img alt="../_images/sphx_glr_plot_ordered_classes_001.png" src="../_images/sphx_glr_plot_ordered_classes_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Wine quality grades: with all 4,872 labels the three heads are close; with 250, the
 ordinal head’s test NLL is 1.7 against 5.5 (categorical) and 3.8 (normal). Per grade,
 at 500 labels, the gap is largest on the rare grades
-(<a class="reference internal" href="../auto_examples/plot_ordered_classes.html#sphx-glr-auto-examples-plot-ordered-classes-py"><span class="std std-ref">Ordered classes from few labels: ordinal against categorical and normal heads</span></a>).</span><a class="headerlink" href="#id19" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_ordered_classes.html#sphx-glr-auto-examples-plot-ordered-classes-py"><span class="std std-ref">Ordered classes from few labels: ordinal against categorical and normal heads</span></a>).</span><a class="headerlink" href="#id24" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -867,12 +950,12 @@ stock. A reading at a bound counts as “at or beyond the bound” through the m
 <code class="docutils literal notranslate"><span class="pre">Phi(alpha)</span></code> or <code class="docutils literal notranslate"><span class="pre">Phi(-beta)</span></code>, while readings inside use the density. A normal head would
 treat the clipped values as exact and bias its estimates near the bounds. Pass the clipped
 readings as they are: the comparison with the bounds is exact.</p>
-<figure class="align-center" id="id20">
+<figure class="align-center" id="id25">
 <a class="reference external image-reference" href="../auto_examples/plot_censored_targets.html"><img alt="../_images/sphx_glr_plot_censored_targets_001.png" src="../_images/sphx_glr_plot_censored_targets_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Readings clipped at 0 and 10: the censored head recovers the latent signal
-(<a class="reference internal" href="../auto_examples/plot_censored_targets.html#sphx-glr-auto-examples-plot-censored-targets-py"><span class="std std-ref">Clipped readings: normal, truncated and censored heads</span></a>).</span><a class="headerlink" href="#id20" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_censored_targets.html#sphx-glr-auto-examples-plot-censored-targets-py"><span class="std std-ref">Clipped readings: normal, truncated and censored heads</span></a>).</span><a class="headerlink" href="#id25" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -880,7 +963,7 @@ readings as they are: the comparison with the bounds is exact.</p>
 <span id="heads-mixture-normal"></span><h2>Mixture of normals<a class="headerlink" href="#mixture-of-normals" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a> has <code class="docutils literal notranslate"><span class="pre">K</span></code> components per element with
 weights, locations and scales of shape <code class="docutils literal notranslate"><span class="pre">(*event_shape,</span> <span class="pre">K)</span></code>. It fits multimodal or skewed
-conditional distributions; it is the mixture density network of <a class="footnote-reference brackets" href="#id8" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> with one mixture per
+conditional distributions; it is the mixture density network of <a class="footnote-reference brackets" href="#id11" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> with one mixture per
 element, not over the whole vector.</p>
 <p>Quantiles have no closed form: they are found by bisection on the cdf, between the smallest
 and the largest component quantile. Each of the <code class="docutils literal notranslate"><span class="pre">bisection_steps</span></code> (default 30) adds one
@@ -912,7 +995,7 @@ conditional distribution is outside the family, the quantiles stay biased howeve
 network trains. <a class="reference internal" href="../api/generated/kleros.layers.IndependentSplineQuantile.html#kleros.layers.IndependentSplineQuantile" title="kleros.layers.IndependentSplineQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSplineQuantile</span></code></a> assumes no family: it
 predicts the quantiles themselves at fixed levels, the <em>knots</em>, joins them with straight
 lines, and adds an exponential tail beyond the first and the last level. This is the spline
-quantile function of <a class="footnote-reference brackets" href="#id9" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> with fixed levels, the incremental form of <a class="footnote-reference brackets" href="#id10" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+quantile function of <a class="footnote-reference brackets" href="#id12" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> with fixed levels, the incremental form of <a class="footnote-reference brackets" href="#id13" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentSplineQuantile</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 19 knots</span>
 <span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>                           <span class="c1"># 21 raw values</span>
@@ -959,13 +1042,13 @@ far out. Levels closer to 0 and 1 move the tails further out.</p></li>
 <li><p>In float32 every formula works on <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">-</span> <span class="pre">loc</span></code> and on sums of the gaps, so a large
 location or a gap at <code class="docutils literal notranslate"><span class="pre">min_positive</span></code> costs no accuracy.</p></li>
 </ul>
-<figure class="align-center" id="id21">
+<figure class="align-center" id="id26">
 <a class="reference external image-reference" href="../auto_examples/plot_spline_quantile.html"><img alt="../_images/sphx_glr_plot_spline_quantile_001.png" src="../_images/sphx_glr_plot_spline_quantile_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Two modes whose distance changes with the input: the normal and Johnson SU heads put
 their median between the modes; the spline quantile head follows the true quantiles as
-closely as a mixture (<a class="reference internal" href="../auto_examples/plot_spline_quantile.html#sphx-glr-auto-examples-plot-spline-quantile-py"><span class="std std-ref">A shape outside every family: the spline quantile head</span></a>).</span><a class="headerlink" href="#id21" title="Link to this image">#</a></p>
+closely as a mixture (<a class="reference internal" href="../auto_examples/plot_spline_quantile.html#sphx-glr-auto-examples-plot-spline-quantile-py"><span class="std std-ref">A shape outside every family: the spline quantile head</span></a>).</span><a class="headerlink" href="#id26" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -976,7 +1059,7 @@ cuts a fixed range <code class="docutils literal notranslate"><span class="pre">
 probability of each with a softmax. The prediction is a histogram, a density that is
 constant within each bin. It takes any shape, including several modes and skew, and needs
 no family. It trains with a cross-entropy, as a classifier does, so its gradients are
-bounded whatever the target. This is the histogram loss of <a class="footnote-reference brackets" href="#id11" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, which <a class="footnote-reference brackets" href="#id12" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> found to scale
+bounded whatever the target. This is the histogram loss of <a class="footnote-reference brackets" href="#id14" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, which <a class="footnote-reference brackets" href="#id15" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> found to scale
 better than the squared error when the targets are noisy or move during training, for
 example when they are computed from the model’s own predictions.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentHistogram</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>  <span class="c1"># 64 bins</span>
@@ -1010,9 +1093,9 @@ the loss warns once with their number.</p>
 predicted probabilities and a target over the bins, chosen with <code class="docutils literal notranslate"><span class="pre">target_smoothing</span></code>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> (default), HL-Gauss: each bin gets the mass that <span class="math notranslate nohighlight">\(N(y, \sigma^2)\)</span>
-puts in it, with <span class="math notranslate nohighlight">\(\sigma\)</span> = <code class="docutils literal notranslate"><span class="pre">smoothing_width</span></code> (0.75) bin widths <a class="footnote-reference brackets" href="#id12" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p></li>
+puts in it, with <span class="math notranslate nohighlight">\(\sigma\)</span> = <code class="docutils literal notranslate"><span class="pre">smoothing_width</span></code> (0.75) bin widths <a class="footnote-reference brackets" href="#id15" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;two_hot&quot;</span></code>: the mass is split between the two bins whose centres surround
-<span class="math notranslate nohighlight">\(y\)</span>, so that the mean of the target is <span class="math notranslate nohighlight">\(y\)</span> <a class="footnote-reference brackets" href="#id12" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p></li>
+<span class="math notranslate nohighlight">\(y\)</span>, so that the mean of the target is <span class="math notranslate nohighlight">\(y\)</span> <a class="footnote-reference brackets" href="#id15" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>: all the mass in the bin of <span class="math notranslate nohighlight">\(y\)</span>. The loss is then the negative log
 likelihood, a proper score.</p></li>
 </ul>
@@ -1031,13 +1114,13 @@ target.</p>
 <p>The cdf is linear within each bin, so the quantiles, the mean, the standard deviation,
 the CRPS and the KL divergence between two predictions are closed form. Samples draw a bin
 and a uniform point in it; there is no <code class="docutils literal notranslate"><span class="pre">rsample</span></code>.</p>
-<figure class="align-center" id="id22">
+<figure class="align-center" id="id27">
 <a class="reference external image-reference" href="../auto_examples/plot_histogram.html"><img alt="../_images/sphx_glr_plot_histogram_001.png" src="../_images/sphx_glr_plot_histogram_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">On targets computed from the model’s own predictions, the histogram head learns the
 solution more accurately than a normal head; with heavy-tailed noise it needs bounds
-at quantiles of the targets (<a class="reference internal" href="../auto_examples/plot_histogram.html#sphx-glr-auto-examples-plot-histogram-py"><span class="std std-ref">Targets that move: a histogram head against a normal head</span></a>).</span><a class="headerlink" href="#id22" title="Link to this image">#</a></p>
+at quantiles of the targets (<a class="reference internal" href="../auto_examples/plot_histogram.html#sphx-glr-auto-examples-plot-histogram-py"><span class="std std-ref">Targets that move: a histogram head against a normal head</span></a>).</span><a class="headerlink" href="#id27" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Costs and limits.</strong></p>
@@ -1068,14 +1151,19 @@ a count family, whose own zeros remain: <code class="docutils literal notranslat
 <p>Quantiles are 0 up to <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>. <code class="docutils literal notranslate"><span class="pre">init_bias_(proj,</span> <span class="pre">gate_probs=...)</span></code> starts the gate at the
 share of zeros in the training data. The moments use the centred form
 <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">Var</span> <span class="pre">+</span> <span class="pre">pi</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">E**2</span></code>.</p>
-<figure class="align-center" id="id23">
+<figure class="align-center" id="id28">
 <a class="reference external image-reference" href="../auto_examples/plot_zero_inflated.html"><img alt="../_images/sphx_glr_plot_zero_inflated_001.png" src="../_images/sphx_glr_plot_zero_inflated_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Intermittent demand: the zero-inflated head predicts the share of zero days
-(<a class="reference internal" href="../auto_examples/plot_zero_inflated.html#sphx-glr-auto-examples-plot-zero-inflated-py"><span class="std std-ref">Intermittent demand: negative binomial against zero-inflated</span></a>).</span><a class="headerlink" href="#id23" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_zero_inflated.html#sphx-glr-auto-examples-plot-zero-inflated-py"><span class="std std-ref">Intermittent demand: negative binomial against zero-inflated</span></a>).</span><a class="headerlink" href="#id28" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+<p>With a linear projection, a zero-inflated head is the zero-inflated regression of
+statistics packages: on the doctor visits of the NMES 1988 survey, the heads reproduce
+the published log-likelihoods and coefficients of the Poisson, negative binomial and
+zero-inflated negative binomial regressions
+(<a class="reference internal" href="../auto_examples/plot_doctor_visits.html#sphx-glr-auto-examples-plot-doctor-visits-py"><span class="std std-ref">Doctor visits: zero-inflated Poisson against the published count models</span></a>).</p>
 </section>
 <section id="multivariate-normal">
 <span id="heads-multivariate"></span><h2>Multivariate normal<a class="headerlink" href="#multivariate-normal" title="Link to this heading">#</a></h2>
@@ -1105,19 +1193,19 @@ of shape <code class="docutils literal notranslate"><span class="pre">(E,)</span
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id24">
+<figure class="align-center" id="id29">
 <a class="reference external image-reference" href="../auto_examples/plot_multivariate.html"><img alt="../_images/sphx_glr_plot_multivariate_001.png" src="../_images/sphx_glr_plot_multivariate_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Two correlated readings: only the multivariate head gets the interval of their
-difference right (<a class="reference internal" href="../auto_examples/plot_multivariate.html#sphx-glr-auto-examples-plot-multivariate-py"><span class="std std-ref">Correlated targets: independent against multivariate normal</span></a>).</span><a class="headerlink" href="#id24" title="Link to this image">#</a></p>
+difference right (<a class="reference internal" href="../auto_examples/plot_multivariate.html#sphx-glr-auto-examples-plot-multivariate-py"><span class="std std-ref">Correlated targets: independent against multivariate normal</span></a>).</span><a class="headerlink" href="#id29" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id25">
+<figure class="align-center" id="id30">
 <a class="reference external image-reference" href="../auto_examples/plot_multivariate.html"><img alt="../_images/sphx_glr_plot_multivariate_002.png" src="../_images/sphx_glr_plot_multivariate_002.png" />
 </a>
 <figcaption>
-<p><span class="caption-text">A rank-2 head recovers the correlation between the hours of a daily profile.</span><a class="headerlink" href="#id25" title="Link to this image">#</a></p>
+<p><span class="caption-text">A rank-2 head recovers the correlation between the hours of a daily profile.</span><a class="headerlink" href="#id30" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1197,12 +1285,12 @@ Each sample draws one component for the whole vector, so its elements come from 
 solution. A per-element mixture such as <a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a>
 has the right marginals but pairs the elements of different solutions. Its marginal
 quantiles use bisection, with the costs of the per-element mixtures.</p>
-<figure class="align-center" id="id26">
+<figure class="align-center" id="id31">
 <a class="reference external image-reference" href="../auto_examples/plot_mixture_density_network.html"><img alt="../_images/sphx_glr_plot_mixture_density_network_001.png" src="../_images/sphx_glr_plot_mixture_density_network_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Inverse kinematics of a two-link arm: only the joint mixture samples both solutions
-with paired angles (<a class="reference internal" href="../auto_examples/plot_mixture_density_network.html#sphx-glr-auto-examples-plot-mixture-density-network-py"><span class="std std-ref">Mixture density network: inverse kinematics of a robot arm</span></a>).</span><a class="headerlink" href="#id26" title="Link to this image">#</a></p>
+with paired angles (<a class="reference internal" href="../auto_examples/plot_mixture_density_network.html#sphx-glr-auto-examples-plot-mixture-density-network-py"><span class="std std-ref">Mixture density network: inverse kinematics of a robot arm</span></a>).</span><a class="headerlink" href="#id31" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1230,12 +1318,12 @@ float format itself does.</p>
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id27">
+<figure class="align-center" id="id32">
 <a class="reference external image-reference" href="../auto_examples/plot_compositions.html"><img alt="../_images/sphx_glr_plot_compositions_001.png" src="../_images/sphx_glr_plot_compositions_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Land-use shares: independent beta heads put samples outside the simplex
-(<a class="reference internal" href="../auto_examples/plot_compositions.html#sphx-glr-auto-examples-plot-compositions-py"><span class="std std-ref">Compositions: Dirichlet against independent beta heads</span></a>).</span><a class="headerlink" href="#id27" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_compositions.html#sphx-glr-auto-examples-plot-compositions-py"><span class="std std-ref">Compositions: Dirichlet against independent beta heads</span></a>).</span><a class="headerlink" href="#id32" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1265,13 +1353,13 @@ the mean and two quantiles has about 750 nodes.</p>
 <span class="n">proj</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id28">
+<figure class="align-center" id="id33">
 <a class="reference external image-reference" href="../auto_examples/plot_angles.html"><img alt="../_images/sphx_glr_plot_angles_001.png" src="../_images/sphx_glr_plot_angles_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Hourly wind directions one hour ahead: the normal head on the raw angle loses most
 where the direction now lies near the cut; the PIT shows the shape the von Mises
-head still misses (<a class="reference internal" href="../auto_examples/plot_angles.html#sphx-glr-auto-examples-plot-angles-py"><span class="std std-ref">Angles across the cut: normal against von Mises</span></a>).</span><a class="headerlink" href="#id28" title="Link to this image">#</a></p>
+head still misses (<a class="reference internal" href="../auto_examples/plot_angles.html#sphx-glr-auto-examples-plot-angles-py"><span class="std std-ref">Angles across the cut: normal against von Mises</span></a>).</span><a class="headerlink" href="#id33" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1321,13 +1409,13 @@ seven steps of safeguarded Halley, so its exported sampling graph holds about 36
 nodes. The von Mises-Fisher head runs Wood’s rejection sampler on 16 candidates at
 once and keeps the first accepted one: about 880 nodes, and all 16 fail with probability
 below 1.2e-8. Neither needs a loop; <code class="docutils literal notranslate"><span class="pre">rsample</span></code> exists for the power spherical head only.</p>
-<figure class="align-center" id="id29">
+<figure class="align-center" id="id34">
 <a class="reference external image-reference" href="../auto_examples/plot_directions.html"><img alt="../_images/sphx_glr_plot_directions_001.png" src="../_images/sphx_glr_plot_directions_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Directions with 3 % flipped targets: the power spherical mean direction moves far from
 the data, the von Mises-Fisher one stays within a degree
-(<a class="reference internal" href="../auto_examples/plot_directions.html#sphx-glr-auto-examples-plot-directions-py"><span class="std std-ref">Directions on the sphere: von Mises-Fisher against power spherical</span></a>).</span><a class="headerlink" href="#id29" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_directions.html#sphx-glr-auto-examples-plot-directions-py"><span class="std std-ref">Directions on the sphere: von Mises-Fisher against power spherical</span></a>).</span><a class="headerlink" href="#id34" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1356,7 +1444,12 @@ closed-form quantiles.</p>
 <span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">df</span></code> is fixed: <code class="docutils literal notranslate"><span class="pre">mean</span></code> exists for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">stddev</span></code> for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">2</span></code>. The
+<p><code class="docutils literal notranslate"><span class="pre">df</span></code> is fixed: <code class="docutils literal notranslate"><span class="pre">mean</span></code> exists for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">stddev</span></code> for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">2</span></code>. To choose
+it, fit the head for a grid of <code class="docutils literal notranslate"><span class="pre">df</span></code> and keep the largest log-likelihood
+(<a class="reference internal" href="../auto_examples/plot_stack_loss.html#sphx-glr-auto-examples-plot-stack-loss-py"><span class="std std-ref">Stack loss: how heavy are the tails? Student’s t and skew-t profiles</span></a>). The likelihood can also have a mode
+on its boundary, <span class="math notranslate nohighlight">\(\gamma \to 0\)</span> or <span class="math notranslate nohighlight">\(\infty\)</span>, where <code class="docutils literal notranslate"><span class="pre">loc</span></code> lies above or
+below every target and <code class="docutils literal notranslate"><span class="pre">scale</span></code> goes to 0; start from several asymmetries and drop
+such fits. The
 quantiles cost more than those of the Student’s t: the level of the active half
 depends on <span class="math notranslate nohighlight">\(\gamma\)</span>, so it cannot be computed once at export. Four safeguarded
 Newton steps invert the tail of the half-t on its Chebyshev form (eight where <code class="docutils literal notranslate"><span class="pre">df</span></code> has
@@ -1420,14 +1513,14 @@ default means that a training call that forgets <code class="docutils literal no
 target as observed, without an error; the loss warns once when no target of a batch
 is censored. Only right-censoring is supported: a time known to lie in an interval, or
 below a bound, needs a likelihood these heads do not have.</p>
-<figure class="align-center" id="id30">
+<figure class="align-center" id="id35">
 <a class="reference external image-reference" href="../auto_examples/plot_survival_times.html"><img alt="../_images/sphx_glr_plot_survival_times_001.png" src="../_images/sphx_glr_plot_survival_times_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">Times until an event, 72 % of them censored: the censored likelihood follows the
 Kaplan-Meier curve of held-out targets; treating censoring times as events, or
 dropping them, predicts events far too early
-(<a class="reference internal" href="../auto_examples/plot_survival_times.html#sphx-glr-auto-examples-plot-survival-times-py"><span class="std std-ref">Right-censored times: the censored likelihood against two naive fits</span></a>).</span><a class="headerlink" href="#id30" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_survival_times.html#sphx-glr-auto-examples-plot-survival-times-py"><span class="std std-ref">Right-censored times: the censored likelihood against two naive fits</span></a>).</span><a class="headerlink" href="#id35" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1475,33 +1568,45 @@ on, and the beta quantile in between, by safeguarded Halley steps with the costs
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id8" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
 <p>Bishop, C. M. (1994). Mixture density networks. Technical report NCRG/94/004,
 Aston University.</p>
 </aside>
-<aside class="footnote brackets" id="id9" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id12" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">2</a><span class="fn-bracket">]</span></span>
 <p>Gasthaus, J., Benidis, K., Wang, Y., Rangapuram, S. S., Salinas, D., Flunkert, V.
 and Januschowski, T. (2019). Probabilistic forecasting with spline quantile function
 RNNs. AISTATS 2019, PMLR 89, 1901-1910.</p>
 </aside>
-<aside class="footnote brackets" id="id10" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id13" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">3</a><span class="fn-bracket">]</span></span>
 <p>Park, Y., Maddix, D., Aubet, F.-X., Kan, K., Gasthaus, J. and Wang, Y. (2022).
 Learning quantile functions without quantile crossing for distribution-free time
 series forecasting. AISTATS 2022. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2111.06581">arXiv:2111.06581</a></p>
 </aside>
-<aside class="footnote brackets" id="id11" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id14" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">4</a><span class="fn-bracket">]</span></span>
 <p>Imani, E. and White, M. (2018). Improving regression performance with
 distributional losses. ICML 2018. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1806.04613">arXiv:1806.04613</a></p>
 </aside>
-<aside class="footnote brackets" id="id12" role="doc-footnote">
+<aside class="footnote brackets" id="id15" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id5">1</a>,<a role="doc-backlink" href="#id6">2</a>,<a role="doc-backlink" href="#id7">3</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id9">2</a>,<a role="doc-backlink" href="#id10">3</a>)</span>
 <p>Farebrother, J. et al. (2024). Stop regressing: training value functions via
 classification for scalable deep RL. ICML 2024. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2403.03950">arXiv:2403.03950</a></p>
+</aside>
+<aside class="footnote brackets" id="id16" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<p>Nolan, J. P. (2020). Univariate stable distributions: models for heavy tailed
+data. Springer. <a class="extlink-doi reference external" href="https://doi.org/10.1007/978-3-030-52915-4">doi:10.1007/978-3-030-52915-4</a></p>
+</aside>
+<aside class="footnote brackets" id="id17" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">7</a><span class="fn-bracket">]</span></span>
+<p>McCulloch, J. H. (1986). Simple consistent estimators of stable distribution
+parameters. Communications in Statistics. Simulation and Computation, 15(4),
+1109-1136. <a class="extlink-doi reference external" href="https://doi.org/10.1080/03610918608812563">doi:10.1080/03610918608812563</a></p>
 </aside>
 </aside>
 </section>
@@ -1562,10 +1667,12 @@ classification for scalable deep RL. ICML 2024. <a class="extlink-arxiv referenc
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#student-s-t">Student’s t</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#student-s-t-with-learned-degrees-of-freedom">Student’s t with learned degrees of freedom</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cauchy">Cauchy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stable">Stable</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#asymmetric-laplace">Asymmetric Laplace</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#johnson-su">Johnson SU</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#log-normal">Log-normal</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weibull">Weibull</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#levy">Lévy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamma">Gamma</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beta">Beta</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#poisson">Poisson</a></li>

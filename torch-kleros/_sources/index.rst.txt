@@ -17,7 +17,7 @@ PT2 archive as deterministic computation graphs.
 
 The library provides:
 
-- **58 distribution heads** spanning continuous, bounded/survival, count and
+- **60 distribution heads** spanning continuous, bounded/survival, count and
   signed-integer, categorical/ordinal, directional, compositional, symmetric
   positive-definite matrix, and correlated multivariate or multimodal targets—plus two
   non-parametric heads and an ensemble-averaging head.

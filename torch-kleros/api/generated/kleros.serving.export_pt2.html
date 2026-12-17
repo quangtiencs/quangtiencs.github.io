@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -382,6 +382,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.Dirichlet.html">kleros.layers.Dirichlet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
@@ -391,6 +392,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentTLearnedDf.html">kleros.layers.IndependentStudentTLearnedDf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStable.html">kleros.layers.IndependentStable</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSkewStudentT.html">kleros.layers.IndependentSkewStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDiscreteLaplace.html">kleros.layers.IndependentDiscreteLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRightCensoredWeibull.html">kleros.layers.IndependentRightCensoredWeibull</a></li>
@@ -536,7 +538,7 @@
 <h1>kleros.serving.export_pt2<a class="headerlink" href="#kleros-serving-export-pt2" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="kleros.serving.export_pt2">
-<span class="sig-prename descclassname"><span class="pre">kleros.serving.</span></span><span class="sig-name descname"><span class="pre">export_pt2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">example_inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">summaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dynamic_batch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_input</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aoti</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inductor_configs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">export_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.serving.export_pt2" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">kleros.serving.</span></span><span class="sig-name descname"><span class="pre">export_pt2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">example_inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">summaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_cvar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_cvar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dynamic_batch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_input</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aoti</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inductor_configs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">export_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.serving.export_pt2" title="Link to this definition">#</a></dt>
 <dd><p>Export a model that ends in a head to a PyTorch <code class="docutils literal notranslate"><span class="pre">.pt2</span></code> program.</p>
 <p>The program computes the same outputs as <a class="reference internal" href="kleros.serving.export_onnx.html#kleros.serving.export_onnx" title="kleros.serving.export_onnx"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_onnx()</span></code></a>, with the same names,
 from the model’s inputs, and runs in PyTorch without ONNX. With <code class="docutils literal notranslate"><span class="pre">aoti=False</span></code> it is
@@ -563,6 +565,9 @@ With <code class="docutils literal notranslate"><span class="pre">dynamic_batch=
 <dt><strong>quantiles</strong><span class="classifier">sequence of float, default=None</span></dt><dd><p>Distinct levels in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, served as <code class="docutils literal notranslate"><span class="pre">&quot;p50&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;p2_5&quot;</span></code>, … as in
 <a class="reference internal" href="kleros.serving.export_onnx.html#kleros.serving.export_onnx" title="kleros.serving.export_onnx"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_onnx()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">None</span></code> means <code class="docutils literal notranslate"><span class="pre">head.default_quantiles()</span></code>.</p>
 </dd>
+<dt><strong>upper_cvar, lower_cvar</strong><span class="classifier">sequence of float, default=()</span></dt><dd><p>Levels of the conditional values at risk, served as <code class="docutils literal notranslate"><span class="pre">&quot;upper_cvar95&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;lower_cvar5&quot;</span></code>, … as in <a class="reference internal" href="kleros.serving.export_onnx.html#kleros.serving.export_onnx" title="kleros.serving.export_onnx"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_onnx()</span></code></a>.</p>
+</dd>
 <dt><strong>include_params</strong><span class="classifier">bool, default=False</span></dt><dd><p>Also serve the distribution parameters as <code class="docutils literal notranslate"><span class="pre">&quot;params.&lt;name&gt;&quot;</span></code>.</p>
 </dd>
 <dt><strong>input_names</strong><span class="classifier">sequence of str, default=None</span></dt><dd><p>Names of the inputs. <code class="docutils literal notranslate"><span class="pre">None</span></code> means <code class="docutils literal notranslate"><span class="pre">(&quot;x&quot;,)</span></code>; required with several inputs.</p>
@@ -587,9 +592,13 @@ device) with the same torch version.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>ValueError</dt><dd><p>If a summary is unsupported, a level is invalid, nothing would be exported, the
-input names or batch sizes are wrong, the model does not end in the head, or
-<code class="docutils literal notranslate"><span class="pre">inductor_configs</span></code> is given without <code class="docutils literal notranslate"><span class="pre">aoti=True</span></code>.</p>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">upper_cvar</span></code> or <code class="docutils literal notranslate"><span class="pre">lower_cvar</span></code> is a number rather than a sequence of levels.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If a summary is unsupported, a level is invalid, <code class="docutils literal notranslate"><span class="pre">upper_cvar</span></code> or <code class="docutils literal notranslate"><span class="pre">lower_cvar</span></code>
+is given for a head without <code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> or is infinite (no mean, as
+<code class="docutils literal notranslate"><span class="pre">upper_cvar</span></code> of <a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>), nothing would be
+exported, the input names or batch sizes are wrong, the model does not end in
+the head, or <code class="docutils literal notranslate"><span class="pre">inductor_configs</span></code> is given without <code class="docutils literal notranslate"><span class="pre">aoti=True</span></code>.</p>
 </dd>
 </dl>
 </dd>

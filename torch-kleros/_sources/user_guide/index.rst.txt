@@ -10,6 +10,7 @@ User guide
    per_row_stats
    training
    quantiles
+   risk
    sampling
    latent
    bayesian

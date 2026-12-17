@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -383,6 +383,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.Dirichlet.html">kleros.layers.Dirichlet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
@@ -392,6 +393,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentTLearnedDf.html">kleros.layers.IndependentStudentTLearnedDf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStable.html">kleros.layers.IndependentStable</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSkewStudentT.html">kleros.layers.IndependentSkewStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDiscreteLaplace.html">kleros.layers.IndependentDiscreteLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRightCensoredWeibull.html">kleros.layers.IndependentRightCensoredWeibull</a></li>
@@ -1061,6 +1063,61 @@ deviations away, where it is close to the absolute error minus 0.56:</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.SparseGPRegressionNormal.entropy">
+<span class="sig-name descname"><span class="pre">entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SparseGPRegressionNormal.entropy" title="Link to this definition">#</a></dt>
+<dd><p>Compute the entropy of the distribution per element, in nats.</p>
+<p>The differential entropy <span class="math notranslate nohighlight">\(-\mathbb{E}[\log p(Y)]\)</span> of a continuous head, in
+the original units of <code class="docutils literal notranslate"><span class="pre">y</span></code> (it changes by <span class="math notranslate nohighlight">\(\log c\)</span> when <code class="docutils literal notranslate"><span class="pre">y</span></code> is scaled by
+<span class="math notranslate nohighlight">\(c\)</span>, so it can be negative); the Shannon entropy of a discrete head, at
+least 0. Heads with <code class="docutils literal notranslate"><span class="pre">has_entropy</span></code> compute it in closed form and also serve it
+as the summary <code class="docutils literal notranslate"><span class="pre">&quot;entropy&quot;</span></code>.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/risk.html#heads-risk"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The entropy per element, or per vector for joint heads.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no closed-form entropy (<code class="docutils literal notranslate"><span class="pre">has_entropy</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.log_prob" title="kleros.layers.SparseGPRegressionNormal.log_prob"><code class="xref py py-obj docutils literal notranslate"><span class="pre">log_prob</span></code></a></dt><dd><p>Its negative mean over samples estimates the entropy.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.stddev" title="kleros.layers.SparseGPRegressionNormal.stddev"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stddev</span></code></a></dt><dd><p>Another measure of spread, in the units of <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Each head’s Notes give its formula. The formulas are written so that every term
+is of the size of the result (Stirling’s series rather than differences of
+<code class="docutils literal notranslate"><span class="pre">lgamma</span></code> at large concentrations); their accuracy is absolute, in nats.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">h</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">entropy</span><span class="p">({</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">e</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">(1.4189, 1.4189)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.SparseGPRegressionNormal.epistemic_stddev">
 <span class="sig-name descname"><span class="pre">epistemic_stddev</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SparseGPRegressionNormal.epistemic_stddev" title="Link to this definition">#</a></dt>
 <dd><p>Return the epistemic standard deviation, <code class="docutils literal notranslate"><span class="pre">epistemic_scale</span></code>, in original units.</p>
@@ -1157,7 +1214,8 @@ element, accumulated in float64, over all dims except the trailing event dims.
 Masked entries and NaNs are ignored. The head’s own target transform (for example
 <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code> for the log-normal head) is applied first. Scale-only heads (a scale role
 but no location, for positive targets and counts) set <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> to the mean of
-<code class="docutils literal notranslate"><span class="pre">y</span></code> instead and have no <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">y</span></code> instead and have no <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>; <a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>,
+whose mean does not exist, to the harmonic mean, its maximum-likelihood scale.</p>
 <p>Read more in the <a class="reference internal" href="../../user_guide/standardisation.html#standardisation"><span class="std std-ref">User Guide</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1170,8 +1228,8 @@ but no location, for positive targets and counts) set <code class="docutils lite
 deviation of a normal sample) instead of the mean and standard deviation. A
 few extreme targets then cannot set the scale for the bulk of the data, as
 they do for heavy-tailed or very skewed targets. Affine heads only: scale-only
-heads divide by a scale and never shift <code class="docutils literal notranslate"><span class="pre">y</span></code>, and the mean is the scale that
-keeps their standardised mean at 1.</p>
+heads divide by a scale and never shift <code class="docutils literal notranslate"><span class="pre">y</span></code>, and their statistic (the mean,
+or the harmonic mean of the Lévy head) keeps their standardised scale at 1.</p>
 </dd>
 </dl>
 </dd>
@@ -1209,6 +1267,67 @@ is not positive).</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">target_loc</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">target_scale</span>
 <span class="go">(tensor([2.]), tensor([1.]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.SparseGPRegressionNormal.expected_excess">
+<span class="sig-name descname"><span class="pre">expected_excess</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SparseGPRegressionNormal.expected_excess" title="Link to this definition">#</a></dt>
+<dd><p>Compute the expected excess <span class="math notranslate nohighlight">\(\mathbb{E}[(Y - k)^+]\)</span> over a threshold.</p>
+<p>The mean amount by which <code class="docutils literal notranslate"><span class="pre">Y</span></code> exceeds the threshold <span class="math notranslate nohighlight">\(k\)</span>, counting 0 when it
+does not: the stop-loss premium of a deductible <span class="math notranslate nohighlight">\(k\)</span>, or the expected
+shortage of a stock <span class="math notranslate nohighlight">\(k\)</span> against a demand <code class="docutils literal notranslate"><span class="pre">Y</span></code>. It is the integral of the
+survival function above <span class="math notranslate nohighlight">\(k\)</span>, so it decreases in <span class="math notranslate nohighlight">\(k\)</span>, with slope
+<span class="math notranslate nohighlight">\(-P(Y &gt; k)\)</span>. Heads with <code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> compute it in closed form.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/risk.html#heads-risk"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>threshold</strong><span class="classifier">Tensor of shape (*batch_shape, *event_shape)</span></dt><dd><p>The threshold <span class="math notranslate nohighlight">\(k\)</span> per element, in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The expected excess, non-negative, in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no closed form (<code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd>
+<dt>ValueError</dt><dd><p>If the shape of <code class="docutils literal notranslate"><span class="pre">threshold</span></code> does not match, or the mean of the
+distribution does not exist (<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a>
+with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>, <a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>), so that the
+excess is infinite.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.upper_cvar" title="kleros.layers.SparseGPRegressionNormal.upper_cvar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">upper_cvar</span></code></a></dt><dd><p>The mean of the upper tail, built on the excess.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[(Y - k)^+] = \int_k^\infty P(Y &gt; x) \, dx\]</div>
+<p>Each head’s Notes give its formula. For a location-scale head it is
+<code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">e((k</span> <span class="pre">-</span> <span class="pre">loc)</span> <span class="pre">/</span> <span class="pre">scale)</span></code> with <span class="math notranslate nohighlight">\(e\)</span> the excess of the standard
+distribution.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">3</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">expected_excess</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]))</span>
+<span class="go">tensor([1.0833, 0.3989, 0.0833])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1644,6 +1763,76 @@ For a joint head, one value per vector, of shape
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">torch.Size([2, 1])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.SparseGPRegressionNormal.lower_cvar">
+<span class="sig-name descname"><span class="pre">lower_cvar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SparseGPRegressionNormal.lower_cvar" title="Link to this definition">#</a></dt>
+<dd><p>Compute the conditional value at risk of the lower tail per element.</p>
+<p>The mean of <code class="docutils literal notranslate"><span class="pre">Y</span></code> over its lower tail below the quantile at <code class="docutils literal notranslate"><span class="pre">level</span></code>,
+<span class="math notranslate nohighlight">\(\mathbb{E}[Y \mid Y \le Q(\alpha)]\)</span> for a continuous distribution: with
+<code class="docutils literal notranslate"><span class="pre">Y</span></code> a gain or a return, the mean outcome in the worst <code class="docutils literal notranslate"><span class="pre">level</span></code> of cases. It is
+at most the quantile <code class="docutils literal notranslate"><span class="pre">quantile(p,</span> <span class="pre">level)</span></code> and increases with <code class="docutils literal notranslate"><span class="pre">level</span></code>. Heads
+with <code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> compute it in closed form; <code class="docutils literal notranslate"><span class="pre">export_onnx(lower_cvar=...)</span></code>
+serves it.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/risk.html#heads-risk"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>level</strong><span class="classifier">float</span></dt><dd><p>The level <span class="math notranslate nohighlight">\(\alpha\)</span> in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code> of the quantile where the tail ends,
+for example 0.05 for the worst 5 %.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The conditional value at risk, in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no closed form (<code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">level</span></code> is not in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, or the lower tail has no mean
+(<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>; a head whose
+support is bounded below, such as <a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>,
+keeps a finite lower tail without a mean).</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">level</span></code> is a sequence or a tensor of more than one level.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.upper_cvar" title="kleros.layers.SparseGPRegressionNormal.upper_cvar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">upper_cvar</span></code></a></dt><dd><p>The mean of the upper tail, for <code class="docutils literal notranslate"><span class="pre">Y</span></code> a loss.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.quantile" title="kleros.layers.SparseGPRegressionNormal.quantile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantile</span></code></a></dt><dd><p>Where the tail ends.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{CVaR}^-_\alpha = \frac{1}{\alpha} \int_0^\alpha Q(u) \, du
+    = Q(\alpha) - \frac{\mathbb{E}[(Q(\alpha) - Y)^+]}{\alpha}\]</div>
+<p>the mirror of <a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.upper_cvar" title="kleros.layers.SparseGPRegressionNormal.upper_cvar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">upper_cvar()</span></code></a>. The mean is the mixture of both tails at the
+same level, <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">*</span> <span class="pre">lower_cvar</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">alpha)</span> <span class="pre">*</span> <span class="pre">upper_cvar</span></code>, for discrete
+distributions too, since both are integrals of <span class="math notranslate nohighlight">\(Q\)</span>. Each head computes the
+lower tail directly, never as that difference, which would lose the accuracy of
+a small tail.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span> <span class="n">head</span><span class="o">.</span><span class="n">lower_cvar</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+<span class="go">(tensor([-1.6449]), tensor([-2.0627]))</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2441,6 +2630,88 @@ it over event dims and adds the KL; <a class="reference internal" href="#kleros.
 </div>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.SparseGPRegressionNormal.upper_cvar">
+<span class="sig-name descname"><span class="pre">upper_cvar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SparseGPRegressionNormal.upper_cvar" title="Link to this definition">#</a></dt>
+<dd><p>Compute the conditional value at risk of the upper tail per element.</p>
+<p>The mean of <code class="docutils literal notranslate"><span class="pre">Y</span></code> over its upper tail beyond the quantile at <code class="docutils literal notranslate"><span class="pre">level</span></code>,
+<span class="math notranslate nohighlight">\(\mathbb{E}[Y \mid Y \ge Q(\alpha)]\)</span> for a continuous distribution: with
+<code class="docutils literal notranslate"><span class="pre">Y</span></code> a loss, the mean loss in the worst <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">level</span></code> of cases. Also called the
+expected shortfall or the tail value at risk. It is at least the quantile
+<code class="docutils literal notranslate"><span class="pre">quantile(p,</span> <span class="pre">level)</span></code> (the value at risk) and increases with <code class="docutils literal notranslate"><span class="pre">level</span></code>.
+Heads with <code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> compute it in closed form;
+<code class="docutils literal notranslate"><span class="pre">export_onnx(upper_cvar=...)</span></code> serves it.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/risk.html#heads-risk"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>p</strong><span class="classifier">dict of str to Tensor</span></dt><dd><p>Distribution parameters returned by the head.</p>
+</dd>
+<dt><strong>level</strong><span class="classifier">float</span></dt><dd><p>The level <span class="math notranslate nohighlight">\(\alpha\)</span> in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code> of the quantile where the tail
+begins, for example 0.95 for the worst 5 %.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tensor of shape (*batch_shape, *event_shape)</dt><dd><p>The conditional value at risk, in original units.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no closed form (<code class="docutils literal notranslate"><span class="pre">has_cvar</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">level</span></code> is not in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, or the mean of the distribution does not
+exist (<a class="reference internal" href="kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a> with <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>,
+<a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>).</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">level</span></code> is a sequence or a tensor of more than one level.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.lower_cvar" title="kleros.layers.SparseGPRegressionNormal.lower_cvar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lower_cvar</span></code></a></dt><dd><p>The mean of the lower tail, for <code class="docutils literal notranslate"><span class="pre">Y</span></code> a gain.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.quantile" title="kleros.layers.SparseGPRegressionNormal.quantile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantile</span></code></a></dt><dd><p>The value at risk, where the tail begins.</p>
+</dd>
+<dt><a class="reference internal" href="#kleros.layers.SparseGPRegressionNormal.expected_excess" title="kleros.layers.SparseGPRegressionNormal.expected_excess"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expected_excess</span></code></a></dt><dd><p>The excess over a fixed threshold.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>With <span class="math notranslate nohighlight">\(Q\)</span> the quantile function, the definition of Rockafellar and
+Uryasev <a class="reference internal" href="#r4c0b7e37c4c0-1" id="id13">[1]</a> is</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{CVaR}^+_\alpha = \frac{1}{1 - \alpha} \int_\alpha^1 Q(u) \, du
+    = Q(\alpha) + \frac{\mathbb{E}[(Y - Q(\alpha))^+]}{1 - \alpha}\]</div>
+<p>which also holds for discrete distributions, where <span class="math notranslate nohighlight">\(P(Y \ge Q(\alpha))\)</span>
+can exceed <span class="math notranslate nohighlight">\(1 - \alpha\)</span>. A location-scale head computes it as
+<code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">c</span></code> with the constant <code class="docutils literal notranslate"><span class="pre">c</span></code> of the standard distribution, in
+Python, so it is as accurate as <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z</span></code>.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r4c0b7e37c4c0-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">1</a><span class="fn-bracket">]</span></span>
+<p>R. T. Rockafellar and S. Uryasev, “Conditional value-at-risk for general
+loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
+<a class="extlink-doi reference external" href="https://doi.org/10.1016/S0378-4266(02)00271-6">doi:10.1016/S0378-4266(02)00271-6</a></p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">),</span> <span class="n">head</span><span class="o">.</span><span class="n">upper_cvar</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)</span>
+<span class="go">(tensor([1.6449]), tensor([2.0627]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -2500,9 +2771,11 @@ it over event dims and adds the KL; <a class="reference internal" href="#kleros.
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.crps"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.crps()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.default_quantiles"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.default_quantiles()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.default_summaries"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.default_summaries()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.entropy"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.entropy()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.epistemic_stddev"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.epistemic_stddev()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.estimate_ood_reference_"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.estimate_ood_reference_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.estimate_target_stats_"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.estimate_target_stats_()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.expected_excess"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.expected_excess()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.extra_repr"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.extra_repr()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.fit_posterior_"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.fit_posterior_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.forward"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.forward()</span></code></a></li>
@@ -2512,6 +2785,7 @@ it over event dims and adds the KL; <a class="reference internal" href="#kleros.
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.kl"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.kl()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.kl_divergence"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.kl_divergence()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.log_prob"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.log_prob()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.lower_cvar"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.lower_cvar()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.mean"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.mean()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.nll"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.nll()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.noise_stddev"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.noise_stddev()</span></code></a></li>
@@ -2532,6 +2806,7 @@ it over event dims and adds the KL; <a class="reference internal" href="#kleros.
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.to_torch"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.to_torch()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.train_nll"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.train_nll()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.transform_noise"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.transform_noise()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.SparseGPRegressionNormal.upper_cvar"><code class="docutils literal notranslate"><span class="pre">SparseGPRegressionNormal.upper_cvar()</span></code></a></li>
 </ul>
 </li>
 </ul>

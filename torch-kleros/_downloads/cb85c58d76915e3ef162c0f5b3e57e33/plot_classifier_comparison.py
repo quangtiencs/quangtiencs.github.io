@@ -47,6 +47,10 @@ classification heads are implemented for :math:`K \ge 2` categories and therefor
   :class:`~kleros.layers.EnsembleAverageDistribution` over
   :class:`~kleros.layers.IndependentBernoulli`): a single-pass tabular ensemble that
   excels on sharp, axis-aligned boundaries.
+
+A last section recalibrates the plain MLP with temperature scaling
+(``fit_temperature_``), once trained with early stopping and once without it, and
+compares the test NLL and the calibration error before and after.
 """
 
 # %%
@@ -730,6 +734,91 @@ fig_sum.tight_layout()
 plt.show()
 
 # %%
+# Recalibrating with temperature scaling
+# --------------------------------------
+# The Bernoulli and categorical heads have a ``temperature`` that divides their logits,
+# 1 after construction. ``fit_temperature_(raw, y)`` fits it on held-out rows by
+# minimising their NLL, without touching the network: ``raw`` is the output of the
+# network without its head. The members of an ensemble such as ``PLE + TabM`` share one
+# temperature in the same way.
+#
+# The plain MLP is fitted twice on every dataset: with the early stopping used above,
+# and for a fixed 3 000 Adam steps without it, as networks often are. Both fit the
+# temperature on the 200 validation rows. The expected calibration error (ECE) uses 10
+# bins with equal numbers of the 1 000 test points.
+_probe = kleros.layers.IndependentBernoulli()  # reads any P(y = 1 | x) as a Bernoulli head
+
+
+def calibration_error(p1: torch.Tensor, y: torch.Tensor) -> float:
+    """ECE of P(y = 1 | x) over 10 equal-count bins."""
+    logits = torch.logit(p1.clamp(1e-6, 1.0 - 1e-6))
+    result = kleros.metrics.reliability(
+        _probe,
+        {"logits": logits},
+        y,
+        n_bins=10,
+        binning="quantile",
+        generator=torch.Generator().manual_seed(0),
+    )
+    return float(result["ece"])
+
+
+def fit_plain_mlp(
+    ds: Dataset, *, early_stopping: bool
+) -> tuple[kleros.layers.IndependentBernoulli, nn.Module]:
+    """Return the head and the network without it, trained with or without early stopping."""
+    torch.manual_seed(1)
+    head = kleros.layers.IndependentBernoulli()
+    proj = nn.Linear(64, head.input_size)  # created first, as in fit_plain_bernoulli
+    body = nn.Sequential(make_resnet(spectral=False), proj)
+    model = nn.Sequential(body, head)
+    loss_fn = kleros.losses.NLLLoss(head)
+    if early_stopping:
+        train_early_stop(
+            model,
+            lambda: loss_fn(model(ds.x_train), ds.y_train),
+            lambda: head.mean(model(ds.x_val)),
+            ds.y_val,
+        )
+    else:
+        optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
+        for _ in range(3000):
+            optimizer.zero_grad()
+            loss_fn(model(ds.x_train), ds.y_train).backward()
+            optimizer.step()
+        model.eval()
+    return head, body
+
+
+variants = {"early stopping": True, "no early stopping": False}
+print(f"{'dataset':13s} {'plain MLP':18s} {'T':>6s} {'test NLL':>15s} {'test ECE':>15s}")
+for ds in datasets:
+    for variant, early_stopping in variants.items():
+        head, body = fit_plain_mlp(ds, early_stopping=early_stopping)
+        with torch.no_grad():
+            p_before = head.mean(head(body(ds.x_test)))
+            temperature = float(head.fit_temperature_(body(ds.x_val), ds.y_val).temperature)
+            p_after = head.mean(head(body(ds.x_test)))
+        print(
+            f"{ds.name:13s} {variant:18s} {temperature:6.2f} "
+            f"{binary_nll(p_before, ds.y_test):6.3f} -> {binary_nll(p_after, ds.y_test):5.3f} "
+            f"{calibration_error(p_before, ds.y_test):6.3f} -> "
+            f"{calibration_error(p_after, ds.y_test):5.3f}"
+        )
+
+# %%
+# With early stopping on the validation NLL, the plain MLP is already close to
+# calibrated: its temperature stays between 0.7 and 1.6 and the test NLL moves by less
+# than 10 %, in either direction, except on ``Two spirals`` (16 % lower), where it is
+# underconfident and ``T`` below 1 sharpens it. Without early stopping it fits the
+# noise of the training points and grows far too confident: temperatures of 2.6 to 13
+# divide its logits, and its test NLL falls by up to 69 %.
+#
+# Dividing the logits by a positive temperature keeps their sign, so every point keeps
+# its predicted class: the decision boundary, the accuracy and the order of the
+# uncertainty scores do not change, only how confident the probabilities are.
+
+# %%
 # What the comparison shows
 # -------------------------
 # No single classifier wins on every axis; each family trades off in-distribution fit,
@@ -757,3 +846,8 @@ plt.show()
 #   ``Checkerboard`` and top-tier on in-distribution calibration across every task in one
 #   forward pass; its ensemble logit spread flags outer OOD inputs, though like an MLP its
 #   predicted probabilities remain confident far outside the training box.
+# * **Temperature scaling** (``fit_temperature_``) recalibrates a Bernoulli or
+#   categorical head on held-out rows after training. It matters for a network trained
+#   until it is overconfident, here the plain MLP without early stopping, and changes
+#   little on a network early-stopped on the same validation NLL. It never changes the
+#   predicted class of a single head.

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -357,6 +357,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -483,7 +484,11 @@ the interquartile range divided by 1.349 (the standard deviation of normal data)
 90 % of the excess NLL in 25 to 50 steps instead of never, and leaves 0.04 to 0.07 nats
 instead of 8 to 26; for the normal, Student’s t and log-normal heads it changes little.
 Scale-only heads take no <code class="docutils literal notranslate"><span class="pre">robust=</span></code>: they only divide, and the mean keeps their
-standardised mean at 1. <a class="reference internal" href="../api/generated/kleros.layers.IndependentHistogram.html#kleros.layers.IndependentHistogram" title="kleros.layers.IndependentHistogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHistogram</span></code></a> has no
+standardised mean at 1. <a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>, whose mean does not exist,
+uses the harmonic mean, its maximum-likelihood scale (<a class="reference internal" href="heads.html#heads-levy"><span class="std std-ref">Lévy</span></a>).
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a> always uses the median and half the interquartile
+range, with or without <code class="docutils literal notranslate"><span class="pre">robust=True</span></code>, because its mean and variance need not exist
+(<a class="reference internal" href="heads.html#heads-stable"><span class="std std-ref">Stable</span></a>). <a class="reference internal" href="../api/generated/kleros.layers.IndependentHistogram.html#kleros.layers.IndependentHistogram" title="kleros.layers.IndependentHistogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHistogram</span></code></a> has no
 standardisation: there <code class="docutils literal notranslate"><span class="pre">robust=True</span></code> sets <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code> at the 0.5 % and 99.5 %
 quantiles of the targets instead of their range (<a class="reference internal" href="heads.html#heads-histogram"><span class="std std-ref">Histogram</span></a>).</p>
 <p>When rows carry their own scale, such as an exposure or the history of a series, pass

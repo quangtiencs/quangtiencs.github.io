@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentLevy
+=============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentLevy
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

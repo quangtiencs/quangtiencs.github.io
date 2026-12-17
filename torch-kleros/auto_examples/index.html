@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -353,11 +353,12 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_angles.html">Angles across the cut: normal against von Mises</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_bayesian_regression.html">Epistemic uncertainty: a Bayesian last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_beta_regression.html">Beta regression: why the concentration uses a log link</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot_binary_calibration.html">Rare binary events: start at the base rate and check calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_binary_calibration.html">Binary events: start at the base rate, check calibration and recalibrate</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_censored_targets.html">Clipped readings: normal, truncated and censored heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_classifier_comparison.html">Classifier comparison</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_compositions.html">Compositions: Dirichlet against independent beta heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_directions.html">Directions on the sphere: von Mises-Fisher against power spherical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_doctor_visits.html">Doctor visits: zero-inflated Poisson against the published count models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_embedding_retrieval.html">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_exposure.html">Per-row statistics: insurance claims with an exposure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_heavy_tails.html">Outliers: normal, Student’s t and Laplace heads</a></li>
@@ -380,6 +381,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_regression.html">Out-of-distribution scores for regression: a sparse GP last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_spectral_features.html">Distance-aware features with spectral layers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_spline_quantile.html">A shape outside every family: the spline quantile head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_stack_loss.html">Stack loss: how heavy are the tails? Student’s t and skew-t profiles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_survival_times.html">Right-censored times: the censored likelihood against two naive fits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_vae.html">Variational autoencoder with a distribution head</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_variational_classification.html">Out-of-distribution scores: variational classification heads</a></li>
@@ -456,8 +458,8 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 <p><a class="reference internal" href="plot_beta_regression.html"><span class="doc">Beta regression: why the concentration uses a log link</span></a></p>
   <div class="sphx-glr-thumbnail-title">Beta regression: why the concentration uses a log link</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="About 8 % of the targets are 1. A Bernoulli head starting at P(y = 1) = 0.5 spends its first steps only learning the base rate. init_bias_(proj, probs=base_rate) starts it there, so training goes straight to the inputs. A reliability diagram then checks that the predicted probabilities match the observed frequencies."><img alt="" src="../_images/sphx_glr_plot_binary_calibration_thumb.png" />
-<p><a class="reference internal" href="plot_binary_calibration.html"><span class="doc">Rare binary events: start at the base rate and check calibration</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Rare binary events: start at the base rate and check calibration</div>
+<p><a class="reference internal" href="plot_binary_calibration.html"><span class="doc">Binary events: start at the base rate, check calibration and recalibrate</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Binary events: start at the base rate, check calibration and recalibrate</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A sensor saturates: it reports clip(y, 0, 10). Readings at 0 or 10 mean &quot;at or beyond the bound&quot;. A normal head treats them as exact values and bends its estimate of the signal towards the bounds. A truncated head is no fix: it assumes values never reach the bounds, so it can only explain piles of readings at a bound by moving the parent loc far outside. The censored (Tobit) head models the clipping itself and recovers the latent signal."><img alt="" src="../_images/sphx_glr_plot_censored_targets_thumb.png" />
 <p><a class="reference internal" href="plot_censored_targets.html"><span class="doc">Clipped readings: normal, truncated and censored heads</span></a></p>
   <div class="sphx-glr-thumbnail-title">Clipped readings: normal, truncated and censored heads</div>
@@ -470,6 +472,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="Surface normals, 3-D wind and normalised embeddings are unit vectors. Both kleros.layers.VonMisesFisher and kleros.layers.PowerSpherical model them with a mean direction and a concentration, and look alike near the mean direction. They differ opposite it: the von Mises-Fisher density stays positive there, the power spherical density falls to 0. Sensors and estimators of normals often flip a few directions (a normal and its negative describe the same plane), so the training targets here hold 3 % flipped vectors. They cost the von Mises-Fisher head a finite loss, but pull the power spherical head far from the data: use it for latent directions, where its rsample matters, rather than as the likelihood of observed ones."><img alt="" src="../_images/sphx_glr_plot_directions_thumb.png" />
 <p><a class="reference internal" href="plot_directions.html"><span class="doc">Directions on the sphere: von Mises-Fisher against power spherical</span></a></p>
   <div class="sphx-glr-thumbnail-title">Directions on the sphere: von Mises-Fisher against power spherical</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The data are 4,406 people aged 66 or more, covered by Medicare, from the US National Medical Expenditure Survey of 1987-88 (Deb and Trivedi [2]_; the NMES1988 data of the R package AER). The target is the number of visits to a physician&#x27;s office. Its mean is 5.8, but 683 people (15.5 %) never went: more zeros than a Poisson count of that mean allows."><img alt="" src="../_images/sphx_glr_plot_doctor_visits_thumb.png" />
+<p><a class="reference internal" href="plot_doctor_visits.html"><span class="doc">Doctor visits: zero-inflated Poisson against the published count models</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Doctor visits: zero-inflated Poisson against the published count models</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Retrieval compares a query&#x27;s embedding with the normalised embeddings of a catalog, by cosine. A query that shows only part of an item pins its embedding down less well than a complete one, but a plain embedding is a single point and says nothing about it. With kleros.layers.VonMisesFisher the network predicts a distribution over the item&#x27;s embedding: loc, the embedding itself, and a concentration that falls when the query is vague. Its density stays positive opposite loc, so it is the likelihood of observed directions: it is trained with the negative log-likelihood of the catalog embeddings. Here a query shows the top rows of a Fashion-MNIST image, from 2 to all 28, and must find that image among the 10 000 test images. Each query returns a candidate set that should hold the true image 90 % of the time, and three ways of choosing it are compared."><img alt="" src="../_images/sphx_glr_plot_embedding_retrieval_thumb.png" />
 <p><a class="reference internal" href="plot_embedding_retrieval.html"><span class="doc">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</span></a></p>
   <div class="sphx-glr-thumbnail-title">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</div>
@@ -536,6 +541,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="The target has two modes whose distance changes with the input, and the lower mode holds 30 % of the probability. No family with one mode can follow it: a normal head and a Johnson SU head put their median between the modes, where there is no data. The spline quantile head predicts the quantiles themselves, at fixed levels, and joins them with straight lines, so it assumes no family. It is trained with the continuous ranked probability score (CRPS) instead of the likelihood. A mixture of normals, which contains the true distribution here, is the reference."><img alt="" src="../_images/sphx_glr_plot_spline_quantile_thumb.png" />
 <p><a class="reference internal" href="plot_spline_quantile.html"><span class="doc">A shape outside every family: the spline quantile head</span></a></p>
   <div class="sphx-glr-thumbnail-title">A shape outside every family: the spline quantile head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Brownlee&#x27;s stack loss data are 21 days of operation of a plant that oxidises ammonia to nitric acid: the air flow, the temperature of the cooling water, the concentration of the acid, and the percentage of ammonia lost through the stack (``stackloss`` in R). They are a classic test of robust regression, because a few days fit the plane of the others badly."><img alt="" src="../_images/sphx_glr_plot_stack_loss_thumb.png" />
+<p><a class="reference internal" href="plot_stack_loss.html"><span class="doc">Stack loss: how heavy are the tails? Student’s t and skew-t profiles</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Stack loss: how heavy are the tails? Student's t and skew-t profiles</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored."><img alt="" src="../_images/sphx_glr_plot_survival_times_thumb.png" />
 <p><a class="reference internal" href="plot_survival_times.html"><span class="doc">Right-censored times: the censored likelihood against two naive fits</span></a></p>
   <div class="sphx-glr-thumbnail-title">Right-censored times: the censored likelihood against two naive fits</div>

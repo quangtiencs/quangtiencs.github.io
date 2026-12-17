@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**42:34.443** total execution time for 35 files **from all galleries**:
+**42:52.639** total execution time for 37 files **from all galleries**:
 
 .. container::
 
@@ -38,11 +38,11 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_information_bottleneck.py` (``../examples/plot_information_bottleneck.py``)
      - 01:53.890
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_classifier_comparison.py` (``../examples/plot_classifier_comparison.py``)
+     - 01:01.148
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_matryoshka_vae.py` (``../examples/plot_matryoshka_vae.py``)
      - 00:58.630
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_plot_classifier_comparison.py` (``../examples/plot_classifier_comparison.py``)
-     - 00:53.577
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_multivariate.py` (``../examples/plot_multivariate.py``)
      - 00:39.162
@@ -92,6 +92,9 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_embedding_retrieval.py` (``../examples/plot_embedding_retrieval.py``)
      - 00:07.995
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_stack_loss.py` (``../examples/plot_stack_loss.py``)
+     - 00:07.505
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_variational_last_layer.py` (``../examples/plot_variational_last_layer.py``)
      - 00:05.379
      - 0.0
@@ -110,6 +113,9 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_positive_targets.py` (``../examples/plot_positive_targets.py``)
      - 00:03.556
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_binary_calibration.py` (``../examples/plot_binary_calibration.py``)
+     - 00:03.224
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_bayesian_regression.py` (``../examples/plot_bayesian_regression.py``)
      - 00:03.107
      - 0.0
@@ -122,11 +128,11 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_survival_times.py` (``../examples/plot_survival_times.py``)
      - 00:02.044
      - 0.0
-   * - :ref:`sphx_glr_auto_examples_plot_binary_calibration.py` (``../examples/plot_binary_calibration.py``)
-     - 00:01.633
-     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_vae.py` (``../examples/plot_vae.py``)
      - 00:01.565
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_doctor_visits.py` (``../examples/plot_doctor_visits.py``)
+     - 00:01.529
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_exposure.py` (``../examples/plot_exposure.py``)
      - 00:01.277

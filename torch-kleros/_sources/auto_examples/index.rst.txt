@@ -82,7 +82,7 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Rare binary events: start at the base rate and check calibration</div>
+      <div class="sphx-glr-thumbnail-title">Binary events: start at the base rate, check calibration and recalibrate</div>
     </div>
 
 
@@ -151,6 +151,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Directions on the sphere: von Mises-Fisher against power spherical</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are 4,406 people aged 66 or more, covered by Medicare, from the US National Medical Expenditure Survey of 1987-88 (Deb and Trivedi [2]_; the NMES1988 data of the R package AER). The target is the number of visits to a physician&#x27;s office. Its mean is 5.8, but 683 people (15.5 %) never went: more zeros than a Poisson count of that mean allows.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_doctor_visits_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_doctor_visits`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Doctor visits: zero-inflated Poisson against the published count models</div>
     </div>
 
 
@@ -530,6 +547,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Brownlee&#x27;s stack loss data are 21 days of operation of a plant that oxidises ammonia to nitric acid: the air flow, the temperature of the cooling water, the concentration of the acid, and the percentage of ammonia lost through the stack (``stackloss`` in R). They are a classic test of robust regression, because a few days fit the plane of the others badly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_stack_loss_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_stack_loss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stack loss: how heavy are the tails? Student's t and skew-t profiles</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored.">
 
 .. only:: html
@@ -631,6 +665,7 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_classifier_comparison
    /auto_examples/plot_compositions
    /auto_examples/plot_directions
+   /auto_examples/plot_doctor_visits
    /auto_examples/plot_embedding_retrieval
    /auto_examples/plot_exposure
    /auto_examples/plot_heavy_tails
@@ -653,6 +688,7 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_sparse_gp_regression
    /auto_examples/plot_spectral_features
    /auto_examples/plot_spline_quantile
+   /auto_examples/plot_stack_loss
    /auto_examples/plot_survival_times
    /auto_examples/plot_vae
    /auto_examples/plot_variational_classification

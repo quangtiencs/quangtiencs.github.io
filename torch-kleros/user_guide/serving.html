@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -356,6 +356,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -485,7 +486,11 @@ inputs, and each one becomes a named input of the graph:</p>
 <p><code class="docutils literal notranslate"><span class="pre">summaries</span></code> takes <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;stddev&quot;</span></code> where they exist (<code class="docutils literal notranslate"><span class="pre">head.supported_summaries()</span></code>).
 Each quantile level becomes one output named <code class="docutils literal notranslate"><span class="pre">&quot;p&quot;</span></code> plus the level in percent, with <code class="docutils literal notranslate"><span class="pre">_</span></code> as
 decimal point and no exponent: 0.5 gives <code class="docutils literal notranslate"><span class="pre">p50</span></code>, 0.025 gives <code class="docutils literal notranslate"><span class="pre">p2_5</span></code>, 1e-7 gives
-<code class="docutils literal notranslate"><span class="pre">p0_00001</span></code>. <code class="docutils literal notranslate"><span class="pre">include_params=True</span></code> adds <code class="docutils literal notranslate"><span class="pre">&quot;params.&lt;name&gt;&quot;</span></code> outputs.
+<code class="docutils literal notranslate"><span class="pre">p0_00001</span></code>. <code class="docutils literal notranslate"><span class="pre">upper_cvar=</span></code> and <code class="docutils literal notranslate"><span class="pre">lower_cvar=</span></code> take levels too, for heads with
+<code class="docutils literal notranslate"><span class="pre">has_cvar</span></code>, and add the conditional values at risk of each tail (<a class="reference internal" href="risk.html#heads-risk"><span class="std std-ref">Entropy and tail risk</span></a>) with
+the same digits: <code class="docutils literal notranslate"><span class="pre">upper_cvar=(0.95,)</span></code> gives <code class="docutils literal notranslate"><span class="pre">upper_cvar95</span></code>. Heads with
+<code class="docutils literal notranslate"><span class="pre">has_entropy</span></code> also serve the summary <code class="docutils literal notranslate"><span class="pre">&quot;entropy&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">include_params=True</span></code> adds
+<code class="docutils literal notranslate"><span class="pre">&quot;params.&lt;name&gt;&quot;</span></code> outputs.
 With <code class="docutils literal notranslate"><span class="pre">noise_input=True</span></code> the graph takes noise drawn by the caller, shape
 <code class="docutils literal notranslate"><span class="pre">[S,</span> <span class="pre">B...,</span> <span class="pre">*event_shape]</span></code> with a dynamic <code class="docutils literal notranslate"><span class="pre">S</span></code>, and returns <code class="docutils literal notranslate"><span class="pre">&quot;sample&quot;</span></code>.</p>
 </section>

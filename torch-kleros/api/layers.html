@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -382,6 +382,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.Dirichlet.html">kleros.layers.Dirichlet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
@@ -391,6 +392,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentStudentTLearnedDf.html">kleros.layers.IndependentStudentTLearnedDf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentStable.html">kleros.layers.IndependentStable</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentSkewStudentT.html">kleros.layers.IndependentSkewStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentDiscreteLaplace.html">kleros.layers.IndependentDiscreteLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.IndependentRightCensoredWeibull.html">kleros.layers.IndependentRightCensoredWeibull</a></li>
@@ -631,32 +633,38 @@ so files can be split without changing import paths.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentWeibull.html#kleros.layers.IndependentWeibull" title="kleros.layers.IndependentWeibull"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentWeibull</span></code></a></p></td>
 <td><p>Weibull distribution head for positive targets.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a></p></td>
+<td><p>Lévy distribution head for positive, extremely heavy-tailed targets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
 <td><p>Von Mises distribution head for angles, such as wind or wave directions.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.VonMisesFisher.html#kleros.layers.VonMisesFisher" title="kleros.layers.VonMisesFisher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VonMisesFisher</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.VonMisesFisher.html#kleros.layers.VonMisesFisher" title="kleros.layers.VonMisesFisher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VonMisesFisher</span></code></a></p></td>
 <td><p>Von Mises-Fisher distribution head for directions: unit vectors on the sphere.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.PowerSpherical.html#kleros.layers.PowerSpherical" title="kleros.layers.PowerSpherical"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PowerSpherical</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.PowerSpherical.html#kleros.layers.PowerSpherical" title="kleros.layers.PowerSpherical"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PowerSpherical</span></code></a></p></td>
 <td><p>Power spherical distribution head for directions: unit vectors on the sphere.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
 <td><p>Gamma distribution head for positive targets.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
 <td><p>Beta distribution head for proportions in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
 <td><p>Poisson distribution head for counts.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
 <td><p>Negative binomial distribution head for overdispersed counts.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentStudentT.html#kleros.layers.IndependentStudentT" title="kleros.layers.IndependentStudentT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentStudentT</span></code></a></p></td>
 <td><p>Student's t distribution head with fixed degrees of freedom.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a></p></td>
 <td><p>Student's t distribution head whose degrees of freedom are learned.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentStable</span></code></a></p></td>
+<td><p>Alpha-stable distribution head with learned tail index and skewness.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a></p></td>
 <td><p>Skew-Student's t distribution head with fixed degrees of freedom.</p></td>

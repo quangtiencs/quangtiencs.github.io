@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -51,12 +51,12 @@
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Sampling and bound distributions" href="sampling.html" />
+    <link rel="next" title="Entropy and tail risk" href="risk.html" />
     <link rel="prev" title="Training" href="training.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -357,6 +357,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -541,181 +542,189 @@ do not contain it.</p>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">(-log(1</span> <span class="pre">-</span> <span class="pre">q))**(1</span> <span class="pre">/</span> <span class="pre">concentration)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">/</span> <span class="pre">a**2</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">-Phi^-1(q</span> <span class="pre">/</span> <span class="pre">2)</span></code> from <a class="reference external" href="https://docs.python.org/3/library/statistics.html#statistics.NormalDist" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">statistics.NormalDist</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentGamma.html#kleros.layers.IndependentGamma" title="kleros.layers.IndependentGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentGamma</span></code></a></p></td>
 <td><p>Newton</p></td>
 <td><p>in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>; bracket from <code class="docutils literal notranslate"><span class="pre">P(k,</span> <span class="pre">x)</span> <span class="pre">&lt;=</span> <span class="pre">x**k</span> <span class="pre">/</span> <span class="pre">Gamma(k</span> <span class="pre">+</span> <span class="pre">1)</span></code> and Cantelli; special tier</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBeta.html#kleros.layers.IndependentBeta" title="kleros.layers.IndependentBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBeta</span></code></a></p></td>
 <td><p>Halley</p></td>
 <td><p>in <code class="docutils literal notranslate"><span class="pre">logit</span> <span class="pre">y</span></code> down to the smallest subnormal; special tier</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
 <td><p>signed root</p></td>
 <td><p>Newton on <code class="docutils literal notranslate"><span class="pre">G(x)</span> <span class="pre">=</span> <span class="pre">ndtri(q)</span></code>, then two integer bisection steps</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
 <td><p>signed root</p></td>
 <td><p>from the gamma quantile, Newton on <code class="docutils literal notranslate"><span class="pre">G(m)</span> <span class="pre">=</span> <span class="pre">G_gamma(x_q)</span></code>, then two integer bisection steps</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentTruncatedNormal.html#kleros.layers.IndependentTruncatedNormal" title="kleros.layers.IndependentTruncatedNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTruncatedNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentTruncatedNormal.html#kleros.layers.IndependentTruncatedNormal" title="kleros.layers.IndependentTruncatedNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTruncatedNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">ndtri(Phi(alpha)</span> <span class="pre">+</span> <span class="pre">q</span> <span class="pre">Z)</span></code>, ONNX-safe <code class="docutils literal notranslate"><span class="pre">ndtri</span></code>; four Newton steps on a quadrature cdf for narrow intervals</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">clip(loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z,</span> <span class="pre">low,</span> <span class="pre">high)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLaplace.html#kleros.layers.IndependentMixtureLaplace" title="kleros.layers.IndependentMixtureLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLaplace</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLaplace.html#kleros.layers.IndependentMixtureLaplace" title="kleros.layers.IndependentMixtureLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLaplace</span></code></a></p></td>
 <td><p>bisection</p></td>
 <td><p>bracket: smallest and largest component quantile</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogistic.html#kleros.layers.IndependentMixtureLogistic" title="kleros.layers.IndependentMixtureLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogistic</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogistic.html#kleros.layers.IndependentMixtureLogistic" title="kleros.layers.IndependentMixtureLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogistic</span></code></a></p></td>
 <td><p>bisection</p></td>
 <td><p>bracket: smallest and largest component quantile</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a></p></td>
 <td><p>bisection</p></td>
 <td><p>in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code>; bracket from the component quantiles</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a></p></td>
 <td><p>bisection</p></td>
 <td><p>on <code class="docutils literal notranslate"><span class="pre">betainc</span></code>; special tier</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>0 below <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>, else the log-normal <code class="docutils literal notranslate"><span class="pre">ndtri</span></code> form</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleGamma.html#kleros.layers.IndependentHurdleGamma" title="kleros.layers.IndependentHurdleGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleGamma</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleGamma.html#kleros.layers.IndependentHurdleGamma" title="kleros.layers.IndependentHurdleGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleGamma</span></code></a></p></td>
 <td><p>Newton</p></td>
 <td><p>0 below <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">=</span> <span class="pre">0)</span></code>, else the gamma quantile; special tier</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedPoisson.html#kleros.layers.IndependentZeroInflatedPoisson" title="kleros.layers.IndependentZeroInflatedPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedPoisson</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedPoisson.html#kleros.layers.IndependentZeroInflatedPoisson" title="kleros.layers.IndependentZeroInflatedPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedPoisson</span></code></a></p></td>
 <td><p>signed root</p></td>
 <td><p>0 below <code class="docutils literal notranslate"><span class="pre">pi</span></code>, else the Poisson quantile at <code class="docutils literal notranslate"><span class="pre">(q</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedNegativeBinomial.html#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="kleros.layers.IndependentZeroInflatedNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedNegativeBinomial.html#kleros.layers.IndependentZeroInflatedNegativeBinomial" title="kleros.layers.IndependentZeroInflatedNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedNegativeBinomial</span></code></a></p></td>
 <td><p>signed root</p></td>
 <td><p>0 below <code class="docutils literal notranslate"><span class="pre">pi</span></code>, else the negative binomial quantile at <code class="docutils literal notranslate"><span class="pre">(q</span> <span class="pre">-</span> <span class="pre">pi)</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalTriL.html#kleros.layers.MultivariateNormalTriL" title="kleros.layers.MultivariateNormalTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalTriL</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalTriL.html#kleros.layers.MultivariateNormalTriL" title="kleros.layers.MultivariateNormalTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalTriL</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">norm(L_i)</span> <span class="pre">*</span> <span class="pre">ndtri(q)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalLowRank.html#kleros.layers.MultivariateNormalLowRank" title="kleros.layers.MultivariateNormalLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalLowRank</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalLowRank.html#kleros.layers.MultivariateNormalLowRank" title="kleros.layers.MultivariateNormalLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalLowRank</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(norm(W_i)**2</span> <span class="pre">+</span> <span class="pre">d_i**2)</span> <span class="pre">*</span> <span class="pre">ndtri(q)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MixtureMultivariateNormalDiag.html#kleros.layers.MixtureMultivariateNormalDiag" title="kleros.layers.MixtureMultivariateNormalDiag"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureMultivariateNormalDiag</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MixtureMultivariateNormalDiag.html#kleros.layers.MixtureMultivariateNormalDiag" title="kleros.layers.MixtureMultivariateNormalDiag"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureMultivariateNormalDiag</span></code></a></p></td>
 <td><p>bisection</p></td>
 <td><p>marginal, as <a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureNormal.html#kleros.layers.IndependentMixtureNormal" title="kleros.layers.IndependentMixtureNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureNormal</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.EnsembleAverageDistribution.html#kleros.layers.EnsembleAverageDistribution" title="kleros.layers.EnsembleAverageDistribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnsembleAverageDistribution</span></code></a></p></td>
 <td><p>bisection</p></td>
 <td><p>of the members’ average; the view’s tier (<a class="reference internal" href="tabm.html#ensemble-average"><span class="std std-ref">The ensemble’s prediction</span></a>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Dirichlet.html#kleros.layers.Dirichlet" title="kleros.layers.Dirichlet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dirichlet</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Dirichlet.html#kleros.layers.Dirichlet" title="kleros.layers.Dirichlet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dirichlet</span></code></a></p></td>
 <td><p>Halley</p></td>
 <td><p>marginal <code class="docutils literal notranslate"><span class="pre">Beta(a_i,</span> <span class="pre">a_0</span> <span class="pre">-</span> <span class="pre">a_i)</span></code>; special tier</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a></p></td>
 <td><p>Newton</p></td>
 <td><p>centred on the mean direction, in <code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">-</span> <span class="pre">pi,</span> <span class="pre">m</span> <span class="pre">+</span> <span class="pre">pi]</span></code>; closed form above a concentration of 50; erf tier</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionNormal.html#kleros.layers.VariationalRegressionNormal" title="kleros.layers.VariationalRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(noise_scale**2</span> <span class="pre">+</span> <span class="pre">epistemic_scale**2)</span> <span class="pre">*</span> <span class="pre">z</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalRegressionStudentT.html#kleros.layers.VariationalRegressionStudentT" title="kleros.layers.VariationalRegressionStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalRegressionStudentT</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(noise_scale**2</span> <span class="pre">+</span> <span class="pre">epistemic_scale**2)</span> <span class="pre">*</span> <span class="pre">t_q</span></code>, <code class="docutils literal notranslate"><span class="pre">t_q</span></code> for the fixed <code class="docutils literal notranslate"><span class="pre">df</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical" title="kleros.layers.VariationalDiscriminativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalDiscriminativeClassificationCategorical</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalDiscriminativeClassificationCategorical.html#kleros.layers.VariationalDiscriminativeClassificationCategorical" title="kleros.layers.VariationalDiscriminativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalDiscriminativeClassificationCategorical</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalGenerativeClassificationCategorical.html#kleros.layers.VariationalGenerativeClassificationCategorical" title="kleros.layers.VariationalGenerativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalGenerativeClassificationCategorical</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VariationalGenerativeClassificationCategorical.html#kleros.layers.VariationalGenerativeClassificationCategorical" title="kleros.layers.VariationalGenerativeClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalGenerativeClassificationCategorical</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentOrdinalLogistic.html#kleros.layers.IndependentOrdinalLogistic" title="kleros.layers.IndependentOrdinalLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentOrdinalLogistic</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentOrdinalLogistic.html#kleros.layers.IndependentOrdinalLogistic" title="kleros.layers.IndependentOrdinalLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentOrdinalLogistic</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>counts the cutpoints with <code class="docutils literal notranslate"><span class="pre">c_k</span> <span class="pre">-</span> <span class="pre">eta</span> <span class="pre">&lt;</span> <span class="pre">logit(q)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBinomial.html#kleros.layers.IndependentBinomial" title="kleros.layers.IndependentBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBinomial</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBinomial.html#kleros.layers.IndependentBinomial" title="kleros.layers.IndependentBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBinomial</span></code></a></p></td>
 <td><p>signed root</p></td>
 <td><p>Newton on <code class="docutils literal notranslate"><span class="pre">G(x)</span> <span class="pre">=</span> <span class="pre">ndtri(q)</span></code> below the mean (mirrored), then two integer bisection steps</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBetaBinomial.html#kleros.layers.IndependentBetaBinomial" title="kleros.layers.IndependentBetaBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentBetaBinomial.html#kleros.layers.IndependentBetaBinomial" title="kleros.layers.IndependentBetaBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBetaBinomial</span></code></a></p></td>
 <td><p>enumeration</p></td>
 <td><p>counts a table of the cdf at <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">...,</span> <span class="pre">max_total_count</span></code>; NaN above it</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateStudentTTriL.html#kleros.layers.MultivariateStudentTTriL" title="kleros.layers.MultivariateStudentTTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateStudentTTriL</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateStudentTTriL.html#kleros.layers.MultivariateStudentTTriL" title="kleros.layers.MultivariateStudentTTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateStudentTTriL</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">norm(L_i)</span> <span class="pre">*</span> <span class="pre">t_q</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateStudentTLowRank.html#kleros.layers.MultivariateStudentTLowRank" title="kleros.layers.MultivariateStudentTLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateStudentTLowRank</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.MultivariateStudentTLowRank.html#kleros.layers.MultivariateStudentTLowRank" title="kleros.layers.MultivariateStudentTLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateStudentTLowRank</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>marginal, <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(norm(W_i)**2</span> <span class="pre">+</span> <span class="pre">d_i**2)</span> <span class="pre">*</span> <span class="pre">t_q</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.GaussianCopulaLowRank.html#kleros.layers.GaussianCopulaLowRank" title="kleros.layers.GaussianCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianCopulaLowRank</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.GaussianCopulaLowRank.html#kleros.layers.GaussianCopulaLowRank" title="kleros.layers.GaussianCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianCopulaLowRank</span></code></a></p></td>
 <td><p>of the marginal</p></td>
 <td><p>those of its <code class="docutils literal notranslate"><span class="pre">marginal</span></code> head, unchanged</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VonMisesFisher.html#kleros.layers.VonMisesFisher" title="kleros.layers.VonMisesFisher"><code class="xref py py-class docutils literal notranslate"><span class="pre">VonMisesFisher</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.VonMisesFisher.html#kleros.layers.VonMisesFisher" title="kleros.layers.VonMisesFisher"><code class="xref py py-class docutils literal notranslate"><span class="pre">VonMisesFisher</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>directions have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PowerSpherical.html#kleros.layers.PowerSpherical" title="kleros.layers.PowerSpherical"><code class="xref py py-class docutils literal notranslate"><span class="pre">PowerSpherical</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.PowerSpherical.html#kleros.layers.PowerSpherical" title="kleros.layers.PowerSpherical"><code class="xref py py-class docutils literal notranslate"><span class="pre">PowerSpherical</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>directions have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal" title="kleros.layers.SparseGPRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPRegressionNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPRegressionNormal.html#kleros.layers.SparseGPRegressionNormal" title="kleros.layers.SparseGPRegressionNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPRegressionNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">sqrt(noise_scale**2</span> <span class="pre">+</span> <span class="pre">epistemic_scale**2)</span> <span class="pre">*</span> <span class="pre">z</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical" title="kleros.layers.SparseGPClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPClassificationCategorical</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SparseGPClassificationCategorical.html#kleros.layers.SparseGPClassificationCategorical" title="kleros.layers.SparseGPClassificationCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseGPClassificationCategorical</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>labels have no order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.Wishart.html#kleros.layers.Wishart" title="kleros.layers.Wishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wishart</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>SPD matrices have no total order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.InverseWishart.html#kleros.layers.InverseWishart" title="kleros.layers.InverseWishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">InverseWishart</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.InverseWishart.html#kleros.layers.InverseWishart" title="kleros.layers.InverseWishart"><code class="xref py py-class docutils literal notranslate"><span class="pre">InverseWishart</span></code></a></p></td>
 <td><p>none</p></td>
 <td><p>SPD matrices have no total order: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentSkewStudentT.html#kleros.layers.IndependentSkewStudentT" title="kleros.layers.IndependentSkewStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentSkewStudentT</span></code></a></p></td>
 <td><p>Newton</p></td>
 <td><p>four steps in <code class="docutils literal notranslate"><span class="pre">asinh(t)</span></code> on the active half-t tail (eight without its Chebyshev form); special tier</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredWeibull.html#kleros.layers.IndependentRightCensoredWeibull" title="kleros.layers.IndependentRightCensoredWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredWeibull</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredWeibull.html#kleros.layers.IndependentRightCensoredWeibull" title="kleros.layers.IndependentRightCensoredWeibull"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredWeibull</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>of the uncensored time, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">(-log(1</span> <span class="pre">-</span> <span class="pre">q))**(1</span> <span class="pre">/</span> <span class="pre">concentration)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredLogNormal.html#kleros.layers.IndependentRightCensoredLogNormal" title="kleros.layers.IndependentRightCensoredLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredLogNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentRightCensoredLogNormal.html#kleros.layers.IndependentRightCensoredLogNormal" title="kleros.layers.IndependentRightCensoredLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentRightCensoredLogNormal</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>of the uncensored time, <code class="docutils literal notranslate"><span class="pre">exp(loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentDiscreteLaplace.html#kleros.layers.IndependentDiscreteLaplace" title="kleros.layers.IndependentDiscreteLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentDiscreteLaplace</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentDiscreteLaplace.html#kleros.layers.IndependentDiscreteLaplace" title="kleros.layers.IndependentDiscreteLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentDiscreteLaplace</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p>integer <code class="docutils literal notranslate"><span class="pre">min{k</span> <span class="pre">:</span> <span class="pre">F(k)</span> <span class="pre">&gt;=</span> <span class="pre">q}</span></code> from the two geometric tails</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a></p></td>
 <td><p>Halley</p></td>
 <td><p>0 below <code class="docutils literal notranslate"><span class="pre">p_0</span></code>, 1 above <code class="docutils literal notranslate"><span class="pre">p_0</span> <span class="pre">+</span> <span class="pre">p_mid</span></code>, else the beta quantile; special tier</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.StudentTCopulaLowRank.html#kleros.layers.StudentTCopulaLowRank" title="kleros.layers.StudentTCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentTCopulaLowRank</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.StudentTCopulaLowRank.html#kleros.layers.StudentTCopulaLowRank" title="kleros.layers.StudentTCopulaLowRank"><code class="xref py py-class docutils literal notranslate"><span class="pre">StudentTCopulaLowRank</span></code></a></p></td>
 <td><p>of the marginal</p></td>
 <td><p>those of its <code class="docutils literal notranslate"><span class="pre">marginal</span></code> head, unchanged</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStudentTLearnedDf.html#kleros.layers.IndependentStudentTLearnedDf" title="kleros.layers.IndependentStudentTLearnedDf"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStudentTLearnedDf</span></code></a></p></td>
 <td><p>closed form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">t_q</span></code> from a float64 bisection in Python for each element’s <code class="docutils literal notranslate"><span class="pre">df</span></code>; frozen in exports</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a></p></td>
+<td><p>closed form</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">z_q</span></code>, <code class="docutils literal notranslate"><span class="pre">z_q</span></code> from a float64 bisection in Python for <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>; cached, frozen in exports</p></td>
 </tr>
 </tbody>
 </table>
@@ -810,11 +819,11 @@ takes a number of steps.</p>
       </div>
     </a>
     <a class="right-next"
-       href="sampling.html"
+       href="risk.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Sampling and bound distributions</p>
+        <p class="prev-next-title">Entropy and tail risk</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

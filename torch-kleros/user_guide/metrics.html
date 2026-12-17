@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -357,6 +357,7 @@
 <li class="toctree-l1"><a class="reference internal" href="per_row_stats.html">Per-row statistics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quantiles.html">Quantiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="risk.html">Entropy and tail risk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Sampling and bound distributions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="latent.html">Latent variables and VAEs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayesian.html">Bayesian layers</a></li>
@@ -436,14 +437,14 @@
 <em>how</em> its predictive distributions are wrong: too narrow, too wide, biased, with the
 wrong tails, or with the wrong dependence between targets. <a class="reference internal" href="../api/metrics.html#module-kleros.metrics" title="kleros.metrics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">kleros.metrics</span></code></a> answers
 these questions on held-out targets.</p>
-<p>The accepted standard is to <em>maximise sharpness subject to calibration</em> <a class="footnote-reference brackets" href="#id9" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. A model is
+<p>The accepted standard is to <em>maximise sharpness subject to calibration</em> <a class="footnote-reference brackets" href="#id10" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. A model is
 <a class="reference internal" href="../glossary.html#term-calibration"><span class="xref std std-term">calibrated</span></a> when its probabilities match what happens: targets fall below the
 predicted 0.9 quantile 90 % of the time, and events given probability 0.8 happen 80 % of
 the time. <a class="reference internal" href="../glossary.html#term-sharpness"><span class="xref std std-term">Sharpness</span></a> is how concentrated its predictions are. A model that always
 predicts the marginal distribution of <code class="docutils literal notranslate"><span class="pre">y</span></code> is calibrated and useless; among calibrated
 models, the sharper one knows more. Models are compared with <a class="reference internal" href="../glossary.html#term-proper-scoring-rule"><span class="xref std std-term">proper scoring
 rules</span></a>, whose expectation is best for the true distribution, so
-that no model can gain by misreporting <a class="footnote-reference brackets" href="#id10" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+that no model can gain by misreporting <a class="footnote-reference brackets" href="#id11" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
 <section id="when-to-use-which">
 <h2>When to use which<a class="headerlink" href="#when-to-use-which" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -507,20 +508,20 @@ when they are too wide, sloped when they are biased.</p>
 <p>For counts, labels and other distributions with atoms, <span class="math notranslate nohighlight">\(F(y)\)</span> alone is not uniform
 even for the true model: with a Poisson rate of 0.3 most targets are 0 and all of them
 get <span class="math notranslate nohighlight">\(F(0) = 0.74\)</span>. <a class="reference internal" href="../api/generated/kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pit()</span></code></a> then draws <span class="math notranslate nohighlight">\(u\)</span> uniformly
-between <span class="math notranslate nohighlight">\(P(Y &lt; y)\)</span> and <span class="math notranslate nohighlight">\(F(y)\)</span> <a class="footnote-reference brackets" href="#id11" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, using
+between <span class="math notranslate nohighlight">\(P(Y &lt; y)\)</span> and <span class="math notranslate nohighlight">\(F(y)\)</span> <a class="footnote-reference brackets" href="#id12" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, using
 <a class="reference internal" href="../api/generated/kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.cdf_below" title="kleros.layers.DistributionHead.cdf_below"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cdf_below()</span></code></a>. On 20,000 targets of a correct
 Poisson model the Kolmogorov–Smirnov distance to the uniform is 0.74 at rate 0.3 and
 0.07 at rate 30 without this step, and 0.005 with it (design 0025). The same holds for
 the bounds of <a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a>, the zero of the hurdle
 and zero-inflated heads, and 0 and 1 of
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroOneInflatedBeta.html#kleros.layers.IndependentZeroOneInflatedBeta" title="kleros.layers.IndependentZeroOneInflatedBeta"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroOneInflatedBeta</span></code></a>.</p>
-<figure class="align-center" id="id16">
+<figure class="align-center" id="id17">
 <a class="reference external image-reference" href="../auto_examples/plot_overdispersed_counts.html"><img alt="../_images/sphx_glr_plot_overdispersed_counts_001.png" src="../_images/sphx_glr_plot_overdispersed_counts_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">PIT histograms of held-out hourly counts: U-shaped for a Poisson head, whose
 intervals are too narrow, and flat for a negative binomial head
-(<a class="reference internal" href="../auto_examples/plot_overdispersed_counts.html#sphx-glr-auto-examples-plot-overdispersed-counts-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a>).</span><a class="headerlink" href="#id16" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_overdispersed_counts.html#sphx-glr-auto-examples-plot-overdispersed-counts-py"><span class="std std-ref">Overdispersed counts: Poisson against negative binomial, checked with the PIT</span></a>).</span><a class="headerlink" href="#id17" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>A head written by a user whose distribution has atoms must implement <code class="docutils literal notranslate"><span class="pre">_cdf_below</span></code>;
@@ -538,7 +539,7 @@ target the interval holds at least its level, so its coverage may exceed it. For
 direction, and a target is compared with it on the same branch of the circle, so arcs
 that cross the cut at <span class="math notranslate nohighlight">\(\pm\pi\)</span> count correctly.</p>
 <p>Coverage alone rewards wide intervals. <a class="reference internal" href="../api/generated/kleros.metrics.interval_score.html#kleros.metrics.interval_score" title="kleros.metrics.interval_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">interval_score()</span></code></a> scores
-the width and the misses together <a class="footnote-reference brackets" href="#id10" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
+the width and the misses together <a class="footnote-reference brackets" href="#id11" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
 <div class="math notranslate nohighlight">
 \[S(l, u; y) = (u - l) + \frac{2}{\alpha}(l - y)\,\mathbb{1}\{y &lt; l\}
              + \frac{2}{\alpha}(y - u)\,\mathbb{1}\{y &gt; u\},
@@ -550,7 +551,7 @@ or tails, a model gains or loses.</p>
 <section id="vectors-energy-and-variogram-scores">
 <h2>Vectors: energy and variogram scores<a class="headerlink" href="#vectors-energy-and-variogram-scores" title="Link to this heading">#</a></h2>
 <p>The CRPS scores each element on its own, so it cannot tell a model with the right
-correlation between elements from one without. The energy score <a class="footnote-reference brackets" href="#id12" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> scores the joint
+correlation between elements from one without. The energy score <a class="footnote-reference brackets" href="#id13" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> scores the joint
 distribution,</p>
 <div class="math notranslate nohighlight">
 \[\text{ES}(F, y) = \mathbb{E}\|X - y\| - \tfrac{1}{2}\,\mathbb{E}\|X - X'\|,\]</div>
@@ -561,7 +562,7 @@ divided by <span class="math notranslate nohighlight">\(m(m - 1)\)</span>. Divid
 standard deviation of about 0.14 at <span class="math notranslate nohighlight">\(m = 50\)</span> and 0.07 at <span class="math notranslate nohighlight">\(m = 200\)</span>, but
 the mean over many rows is accurate.</p>
 <p>The energy score is known to discriminate poorly between correlations; the variogram
-score was proposed for that reason <a class="footnote-reference brackets" href="#id13" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. It compares the differences
+score was proposed for that reason <a class="footnote-reference brackets" href="#id14" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>. It compares the differences
 <span class="math notranslate nohighlight">\(|y_i - y_j|^p\)</span> between elements with those the model predicts. It does not see a
 shift common to all elements, so use it next to the energy score, not in place of it.</p>
 </section>
@@ -570,15 +571,59 @@ shift common to all elements, so use it next to the energy score, not in place o
 <p><a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">reliability()</span></code></a> groups the predictions into bins by their predicted
 probability (<span class="math notranslate nohighlight">\(P(y = 1)\)</span> for <a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a>, the
 largest class probability otherwise) and returns, per bin, the mean probability and the
-observed frequency: the two axes of a reliability diagram <a class="footnote-reference brackets" href="#id14" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. The expected calibration
+observed frequency: the two axes of a reliability diagram <a class="footnote-reference brackets" href="#id15" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. The expected calibration
 error (ECE) is their mean absolute difference, weighted by the bin counts.</p>
 <p>The binned ECE is biased upwards. With the default 15 equal-width bins, a perfectly
 calibrated classifier gets about 0.02 on 2,000 predictions and 0.01 on 10,000 (design
 0025), the size of the differences that are often reported as miscalibration. <a class="reference internal" href="../api/generated/kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-func docutils literal notranslate"><span class="pre">reliability()</span></code></a> therefore
 returns <code class="docutils literal notranslate"><span class="pre">ece_reference</span></code> with every <code class="docutils literal notranslate"><span class="pre">ece</span></code>: the error of a perfectly calibrated
 classifier with the same predictions, estimated by drawing labels from the predicted
-probabilities <a class="footnote-reference brackets" href="#id15" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>. An <code class="docutils literal notranslate"><span class="pre">ece</span></code> close to <code class="docutils literal notranslate"><span class="pre">ece_reference</span></code> is as calibrated as this sample
+probabilities <a class="footnote-reference brackets" href="#id16" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>. An <code class="docutils literal notranslate"><span class="pre">ece</span></code> close to <code class="docutils literal notranslate"><span class="pre">ece_reference</span></code> is as calibrated as this sample
 can tell.</p>
+</section>
+<section id="recalibrating-a-classifier-temperature-scaling">
+<span id="temperature-scaling"></span><h2>Recalibrating a classifier: temperature scaling<a class="headerlink" href="#recalibrating-a-classifier-temperature-scaling" title="Link to this heading">#</a></h2>
+<p>A network trained long on few rows fits the noise of its training rows, and its logits
+grow: on new rows it is overconfident, and the reliability diagram bends below the
+diagonal at the top. Temperature scaling <a class="footnote-reference brackets" href="#id15" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> keeps the network and divides its logits by
+one number <span class="math notranslate nohighlight">\(T &gt; 0\)</span>, fitted on held-out rows. <span class="math notranslate nohighlight">\(T &gt; 1\)</span> softens the
+probabilities, <span class="math notranslate nohighlight">\(T &lt; 1\)</span> sharpens them, and the most probable class never changes.
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a> and
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a> take <code class="docutils literal notranslate"><span class="pre">temperature=</span></code> (1 by default) and
+fit it with <code class="docutils literal notranslate"><span class="pre">fit_temperature_</span></code>, which takes the raw output of the network, so keep the
+network without its head as a module of its own:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentCategorical</span><span class="p">(</span><span class="n">num_categories</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">body</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">backbone</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">))</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>
+<span class="c1"># ... train model ...</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">head</span><span class="o">.</span><span class="n">fit_temperature_</span><span class="p">(</span><span class="n">body</span><span class="p">(</span><span class="n">x_val</span><span class="p">),</span> <span class="n">y_val</span><span class="p">)</span>   <span class="c1"># held-out rows, not training rows</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="p">)</span>                      <span class="c1"># now at the fitted temperature</span>
+</pre></div>
+</div>
+<p>With <span class="math notranslate nohighlight">\(\ell_i\)</span> the logits of the held-out rows and <span class="math notranslate nohighlight">\(b = 1/T\)</span>, the fit
+minimises the mean NLL of <span class="math notranslate nohighlight">\(b \, \ell_i\)</span>, which is convex in <span class="math notranslate nohighlight">\(b\)</span>, by Newton’s
+method in float64; each step is one pass over the rows. The temperature is a buffer of
+the head: the <code class="docutils literal notranslate"><span class="pre">state_dict</span></code> saves it and the exported graph divides by it. For the
+Bernoulli head it divides <code class="docutils literal notranslate"><span class="pre">logits</span></code> after the link, so it maps every probability
+<span class="math notranslate nohighlight">\(p\)</span> to <span class="math notranslate nohighlight">\(\operatorname{sigmoid}(\operatorname{logit}(p)/T)\)</span> whatever the link.</p>
+<figure class="align-center" id="id18">
+<a class="reference external image-reference" href="../auto_examples/plot_binary_calibration.html"><img alt="../_images/sphx_glr_plot_binary_calibration_002.png" src="../_images/sphx_glr_plot_binary_calibration_002.png" />
+</a>
+<figcaption>
+<p><span class="caption-text">An overfitted network before and after <code class="docutils literal notranslate"><span class="pre">fit_temperature_</span></code>: on balanced classes the
+curve moves close to the diagonal; on rare events it does not
+(<a class="reference internal" href="../auto_examples/plot_binary_calibration.html#sphx-glr-auto-examples-plot-binary-calibration-py"><span class="std std-ref">Binary events: start at the base rate, check calibration and recalibrate</span></a>).</span><a class="headerlink" href="#id18" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The fit minimises the NLL, not the calibration error. One number without an intercept
+cannot correct errors that are not symmetric around equal probabilities: on rare events
+dividing the logits also divides the log-odds of the base rate, and in the gallery the
+ECE doubles while the NLL improves (design 0029). Check the reliability diagram after
+the fit. Fit on rows the network has not seen: on its training rows the fitted
+temperature is too low. <code class="docutils literal notranslate"><span class="pre">fit_temperature_</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when no temperature
+minimises the NLL: when the logits predict no better than equal probabilities, and when
+they separate the held-out targets perfectly.</p>
 </section>
 <section id="costs-and-limits">
 <h2>Costs and limits<a class="headerlink" href="#costs-and-limits" title="Link to this heading">#</a></h2>
@@ -592,6 +637,11 @@ asks for the uncensored rows.</p></li>
 <li><p>The energy and variogram scores measure differences on the real line, so they raise
 for <a class="reference internal" href="../api/generated/kleros.layers.IndependentVonMises.html#kleros.layers.IndependentVonMises" title="kleros.layers.IndependentVonMises"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentVonMises</span></code></a>, whose angles wrap around; score
 angles with the NLL, the PIT, coverage and the interval score.</p></li>
+<li><p>Without a mean the energy score is infinite, and its estimate does not converge: for
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a> its median over rows grows as
+<span class="math notranslate nohighlight">\((4c/\pi) \log m\)</span> with the number of samples <span class="math notranslate nohighlight">\(m\)</span> (about 2.9 times the
+scale per factor of 10), and a few rows with extreme draws dominate its mean. Compare
+such models with the NLL, the PIT and coverage.</p></li>
 <li><p>Calibration is marginal: a model can be calibrated on average and miscalibrated for a
 subgroup. Compute the metrics on subsets of the inputs to see it.</p></li>
 </ul>
@@ -599,44 +649,45 @@ subgroup. Compute the metrics on subsets of the inputs to see it.</p></li>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id9" role="doc-footnote">
+<aside class="footnote brackets" id="id10" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>Gneiting, T., Balabdaoui, F. and Raftery, A. E. (2007). Probabilistic
 forecasts, calibration and sharpness. <em>Journal of the Royal Statistical Society B</em>,
 69(2), 243–268. <a class="extlink-doi reference external" href="https://doi.org/10.1111/j.1467-9868.2007.00587.x">doi:10.1111/j.1467-9868.2007.00587.x</a></p>
 </aside>
-<aside class="footnote brackets" id="id10" role="doc-footnote">
+<aside class="footnote brackets" id="id11" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
 <p>Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules,
 prediction, and estimation. <em>Journal of the American Statistical Association</em>,
 102(477), 359–378. <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>
 </aside>
-<aside class="footnote brackets" id="id11" role="doc-footnote">
+<aside class="footnote brackets" id="id12" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
 <p>Czado, C., Gneiting, T. and Held, L. (2009). Predictive model assessment for
 count data. <em>Biometrics</em>, 65(4), 1254–1261.
 <a class="extlink-doi reference external" href="https://doi.org/10.1111/j.1541-0420.2009.01191.x">doi:10.1111/j.1541-0420.2009.01191.x</a></p>
 </aside>
-<aside class="footnote brackets" id="id12" role="doc-footnote">
+<aside class="footnote brackets" id="id13" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
 <p>Gneiting, T., Stanberry, L. I., Grimit, E. P., Held, L. and Johnson, N. A.
 (2008). Assessing probabilistic forecasts of multivariate quantities. <em>TEST</em>, 17(2),
 211–235. <a class="extlink-doi reference external" href="https://doi.org/10.1007/s11749-008-0114-x">doi:10.1007/s11749-008-0114-x</a></p>
 </aside>
-<aside class="footnote brackets" id="id13" role="doc-footnote">
+<aside class="footnote brackets" id="id14" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">5</a><span class="fn-bracket">]</span></span>
 <p>Scheuerer, M. and Hamill, T. M. (2015). Variogram-based proper scoring rules for
 probabilistic forecasts of multivariate quantities. <em>Monthly Weather Review</em>,
 143(4), 1321–1334. <a class="extlink-doi reference external" href="https://doi.org/10.1175/MWR-D-14-00269.1">doi:10.1175/MWR-D-14-00269.1</a></p>
 </aside>
-<aside class="footnote brackets" id="id14" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">6</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id15" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id9">2</a>)</span>
 <p>Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On calibration of
 modern neural networks. <em>Proceedings of the 34th International Conference on
 Machine Learning</em>, 1321–1330. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1706.04599">arXiv:1706.04599</a></p>
 </aside>
-<aside class="footnote brackets" id="id15" role="doc-footnote">
+<aside class="footnote brackets" id="id16" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">7</a><span class="fn-bracket">]</span></span>
 <p>Bröcker, J. and Smith, L. A. (2007). Increasing the reliability of reliability
 diagrams. <em>Weather and Forecasting</em>, 22(3), 651–661. <a class="extlink-doi reference external" href="https://doi.org/10.1175/WAF993.1">doi:10.1175/WAF993.1</a></p>
@@ -697,6 +748,7 @@ diagrams. <em>Weather and Forecasting</em>, 22(3), 651–661. <a class="extlink-
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intervals-and-quantiles">Intervals and quantiles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors-energy-and-variogram-scores">Vectors: energy and variogram scores</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifiers-reliability-and-the-ece">Classifiers: reliability and the ECE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recalibrating-a-classifier-temperature-scaling">Recalibrating a classifier: temperature scaling</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#costs-and-limits">Costs and limits</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>

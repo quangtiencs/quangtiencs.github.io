@@ -37,6 +37,7 @@ Target                                  Head
 ======================================  ==================================================================================================================================
 real, light tails                       :class:`~kleros.layers.IndependentNormal`, :class:`~kleros.layers.IndependentLogistic`
 real, with outliers                     :class:`~kleros.layers.IndependentStudentT`, :class:`~kleros.layers.IndependentLaplace`, :class:`~kleros.layers.IndependentCauchy`
+real, skewed power tails (sums)         :class:`~kleros.layers.IndependentStable`
 positive, multiplicative errors         :class:`~kleros.layers.IndependentLogNormal`
 several modes per element               :class:`~kleros.layers.IndependentMixtureNormal`, :class:`~kleros.layers.IndependentMixtureLaplace`
 real, a shape that no family fits       :class:`~kleros.layers.IndependentSplineQuantile`
@@ -45,6 +46,7 @@ real, skewed to the right (maxima)      :class:`~kleros.layers.IndependentGumbel
 real, skewed                            :class:`~kleros.layers.IndependentAsymmetricLaplace`, :class:`~kleros.layers.IndependentJohnsonSU`
 binary, 0 or 1                          :class:`~kleros.layers.IndependentBernoulli`
 positive, lifetimes and waiting times   :class:`~kleros.layers.IndependentWeibull`, :class:`~kleros.layers.IndependentGamma`
+positive, no mean (hitting times)       :class:`~kleros.layers.IndependentLevy`
 proportions in (0, 1)                   :class:`~kleros.layers.IndependentBeta`
 counts                                  :class:`~kleros.layers.IndependentPoisson`, :class:`~kleros.layers.IndependentNegativeBinomial`
 classes 0, ..., K - 1                   :class:`~kleros.layers.IndependentCategorical`
@@ -178,6 +180,57 @@ Its tails are so heavy that the mean and the variance do not exist, so ``mean`` 
 summaries matter.
 
 
+.. _heads-stable:
+
+Stable
+------
+
+:class:`~kleros.layers.IndependentStable` models real targets with power tails that may
+be skewed and so heavy that the variance, or even the mean, does not exist: returns,
+impulsive noise, aggregated shocks. Stable distributions are the only possible limits of
+sums of many independent terms, which is why such data often follow one. Besides ``loc``
+and ``scale`` from the network, the head learns two weights of its own, one of each per
+element of the target and shared by every row, as
+:class:`~kleros.layers.IndependentStudentTLearnedDf` learns ``df``: the tail index
+``alpha`` in ``(1/4, 2)``, where the tails decay as ``|y| ** (-1 - alpha)``, and the
+skewness ``beta`` in ``(-1, 1)``, positive for a heavier right tail. ``alpha = 2`` is
+the normal distribution, ``alpha = 1, beta = 0`` the Cauchy, and ``alpha = 1/2,
+beta = 1`` the Lévy, up to a shift of its location (:ref:`heads-levy`).
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentStable(event_shape=1)
+    head.estimate_target_stats_(y_train)  # median and half the interquartile range
+    head.estimate_alpha_beta_(y_train)    # McCulloch's quantile estimates
+    model = torch.nn.Sequential(backbone, torch.nn.Linear(64, head.input_size), head)
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)  # alpha_raw, beta_raw too
+    ...
+    print(head.alpha, head.beta)
+
+The head uses Nolan's S0 parameterisation [6]_, in which ``loc`` and ``scale`` are a
+location and a scale for every ``alpha`` and ``beta``, and the density is continuous
+through ``alpha = 1``. ``scipy.stats.levy_stable`` uses S1 by default, whose location
+differs by ``beta * scale * tan(pi * alpha / 2)``.
+:meth:`~kleros.layers.IndependentStable.estimate_alpha_beta_` reads ``alpha`` and
+``beta`` from ratios of the 5, 25, 50, 75 and 95 % quantiles of the targets [7]_;
+maximum likelihood then refines them with the network. Near ``alpha = 2`` the data say
+almost nothing about ``beta``.
+
+Costs and limits. The density has no closed form: ``log_prob`` and ``cdf`` integrate
+numerically, with 160 nodes in float32 and 320 in float64 per element (about 30 and
+90 µs on one CPU thread), and replace the integral by an expansion near the Cauchy
+distribution. The backward pass keeps about 40 KB per element in float32: a batch of
+50 000 elements needs 2 GB. The log density is accurate to :math:`3 \cdot 10^{-11}` in
+float64 against mpmath, and to :math:`2 \cdot 10^{-7}` in float32 (median;
+:math:`6 \cdot 10^{-5}` at worst, near ``alpha = 1``). ``mean`` and ``stddev`` are not served, as for the Cauchy
+head: the default summaries are ``p50`` and ``p90``. Quantiles come from a float64
+bisection in Python for the current ``alpha`` and ``beta``, cached (0.4 s for a new
+pair, all new pairs in one batch), and have no gradient in them; the exporters freeze
+both. ``sample`` and ``rsample`` use the Chambers–Mallows–Stuck method, with gradients
+in all four distribution parameters. There is no entropy, tail risk, CRPS or KL
+divergence: train with :class:`~kleros.losses.NLLLoss`.
+
+
 .. _heads-asymmetric-laplace:
 
 Asymmetric Laplace
@@ -234,6 +287,41 @@ distribution. It is **scale-only** (see :ref:`standardisation`): ``estimate_targ
 ``target_scale`` to the mean of ``y``, and ``y`` is never shifted, so it stays positive.
 Quantiles are closed form; the mean and standard deviation use ``Gamma(1 + 1/k)`` and a
 series that avoids cancellation for large ``k``.
+
+
+.. _heads-levy:
+
+Lévy
+----
+
+:class:`~kleros.layers.IndependentLevy` models positive targets whose right tail is so
+heavy that the mean does not exist: most values lie near the scale and a few are
+thousands of times larger. It is the distribution of the first time a Brownian motion
+without drift reaches a level (first-passage and hitting times), and of ``scale / Z**2``
+for a standard normal ``Z``. Its one distribution parameter is ``scale``; the location is
+fixed at 0, so the support never depends on the network.
+
+The density decays as ``y ** -1.5``, so no moment of order 1/2 or more exists: ``mean`` and
+``stddev`` raise ``ValueError``, and the head serves quantiles, ``p50`` and ``p90`` by
+default, and the entropy. The quantiles are closed form, ``scale / a**2`` with
+``a = -Phi^-1(q / 2)`` from Python. It is **scale-only** (:ref:`standardisation`), but its
+statistic is the harmonic mean of ``y``, the maximum-likelihood scale: the mean of ``n``
+draws has the distribution of ``n`` times one draw, so it grows with ``n`` instead of
+settling.
+
+.. code-block:: python
+
+    head = kleros.layers.IndependentLevy(event_shape=1)
+    head.estimate_target_stats_(y_train)  # target_scale = harmonic mean of y_train
+    params = head(proj(features))
+    head.quantiles(params, (0.5, 0.9, 0.99))
+    head.lower_cvar(params, 0.1)  # mean of the fastest 10 %
+
+Without a mean, the expected excess and the upper conditional value at risk are infinite
+and raise ``ValueError``; the lower one is finite, since the targets are positive
+(:ref:`heads-risk`). The CRPS is infinite too, because ``1 - F(y)`` decays as
+``y ** -0.5``: train with :class:`~kleros.losses.NLLLoss`. The Lévy distribution is the
+:math:`\alpha`-stable distribution with :math:`\alpha = 1/2` and skewness 1 [6]_.
 
 
 .. _heads-gamma:
@@ -335,6 +423,8 @@ on imbalanced data:
 
 The served summary is ``mean``, the probability. Probabilities are computed as
 ``exp(-softplus(-logits))``, which keeps relative accuracy for rare events in ONNX.
+``temperature=`` divides the logits after the link; ``fit_temperature_`` fits it on
+held-out rows when the trained network is overconfident (:ref:`temperature-scaling`).
 
 .. figure:: /auto_examples/images/sphx_glr_plot_binary_calibration_001.png
    :target: ../auto_examples/plot_binary_calibration.html
@@ -360,8 +450,10 @@ instead:
     kleros.serving.export_onnx(model, x[:8], "classifier.onnx", summaries=("probs", "mode"))
 
 :func:`kleros.metrics.reliability` checks that the predicted probabilities match the
-observed frequencies. When the classes have an order, the ordinal head below needs one
-output where this head needs one per class; on few labels the difference is large
+observed frequencies, and ``fit_temperature_`` recalibrates an overconfident network on
+held-out rows without changing ``mode`` (:ref:`temperature-scaling`). When the classes
+have an order, the ordinal head below needs one output where this head needs one per
+class; on few labels the difference is large
 (:ref:`sphx_glr_auto_examples_plot_ordered_classes.py`).
 
 
@@ -708,6 +800,12 @@ share of zeros in the training data. The moments use the centred form
    Intermittent demand: the zero-inflated head predicts the share of zero days
    (:ref:`sphx_glr_auto_examples_plot_zero_inflated.py`).
 
+With a linear projection, a zero-inflated head is the zero-inflated regression of
+statistics packages: on the doctor visits of the NMES 1988 survey, the heads reproduce
+the published log-likelihoods and coefficients of the Poisson, negative binomial and
+zero-inflated negative binomial regressions
+(:ref:`sphx_glr_auto_examples_plot_doctor_visits.py`).
+
 
 .. _heads-multivariate:
 
@@ -1034,7 +1132,12 @@ closed-form quantiles.
     head = kleros.layers.IndependentSkewStudentT(event_shape=1, df=4.0)
     head.estimate_target_stats_(y_train)
 
-``df`` is fixed: ``mean`` exists for ``df > 1`` and ``stddev`` for ``df > 2``. The
+``df`` is fixed: ``mean`` exists for ``df > 1`` and ``stddev`` for ``df > 2``. To choose
+it, fit the head for a grid of ``df`` and keep the largest log-likelihood
+(:ref:`sphx_glr_auto_examples_plot_stack_loss.py`). The likelihood can also have a mode
+on its boundary, :math:`\gamma \to 0` or :math:`\infty`, where ``loc`` lies above or
+below every target and ``scale`` goes to 0; start from several asymmetries and drop
+such fits. The
 quantiles cost more than those of the Student's t: the level of the active half
 depends on :math:`\gamma`, so it cannot be computed once at export. Four safeguarded
 Newton steps invert the tail of the half-t on its Chebyshev form (eight where ``df`` has
@@ -1188,3 +1291,8 @@ References
    distributional losses. ICML 2018. :arxiv:`1806.04613`
 .. [5] Farebrother, J. et al. (2024). Stop regressing: training value functions via
    classification for scalable deep RL. ICML 2024. :arxiv:`2403.03950`
+.. [6] Nolan, J. P. (2020). Univariate stable distributions: models for heavy tailed
+   data. Springer. :doi:`10.1007/978-3-030-52915-4`
+.. [7] McCulloch, J. H. (1986). Simple consistent estimators of stable distribution
+   parameters. Communications in Statistics. Simulation and Computation, 15(4),
+   1109-1136. :doi:`10.1080/03610918608812563`

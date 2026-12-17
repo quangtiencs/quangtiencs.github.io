@@ -50,7 +50,11 @@ Outputs
 ``summaries`` takes ``"mean"`` and ``"stddev"`` where they exist (``head.supported_summaries()``).
 Each quantile level becomes one output named ``"p"`` plus the level in percent, with ``_`` as
 decimal point and no exponent: 0.5 gives ``p50``, 0.025 gives ``p2_5``, 1e-7 gives
-``p0_00001``. ``include_params=True`` adds ``"params.<name>"`` outputs.
+``p0_00001``. ``upper_cvar=`` and ``lower_cvar=`` take levels too, for heads with
+``has_cvar``, and add the conditional values at risk of each tail (:ref:`heads-risk`) with
+the same digits: ``upper_cvar=(0.95,)`` gives ``upper_cvar95``. Heads with
+``has_entropy`` also serve the summary ``"entropy"``. ``include_params=True`` adds
+``"params.<name>"`` outputs.
 With ``noise_input=True`` the graph takes noise drawn by the caller, shape
 ``[S, B..., *event_shape]`` with a dynamic ``S``, and returns ``"sample"``.
 

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=cbfb3150"></script>
+    <script src="../../_static/documentation_options.js?v=b52c616d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.19.0" />
+  <meta name="docsearch:version" content="0.20.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -383,6 +383,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.Dirichlet.html">kleros.layers.Dirichlet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
@@ -392,6 +393,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentTLearnedDf.html">kleros.layers.IndependentStudentTLearnedDf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStable.html">kleros.layers.IndependentStable</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSkewStudentT.html">kleros.layers.IndependentSkewStudentT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDiscreteLaplace.html">kleros.layers.IndependentDiscreteLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRightCensoredWeibull.html">kleros.layers.IndependentRightCensoredWeibull</a></li>
@@ -593,6 +595,14 @@ score, by 6 % at <span class="math notranslate nohighlight">\(m = 10\)</span> fo
 <span class="math notranslate nohighlight">\(1/\sqrt{m}\)</span>: a relative standard deviation of about 0.14 at
 <span class="math notranslate nohighlight">\(m = 50\)</span> and 0.07 at 200 (design 0025). Event dims are flattened, so a
 matrix target uses the Frobenius norm. The cost per row is <span class="math notranslate nohighlight">\(O(m^2 d)\)</span>.</p>
+<p>The score is infinite where <span class="math notranslate nohighlight">\(\mathbb{E} \|X\|\)</span> is, as for
+<a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>, whose CRPS is infinite too: the estimate
+from samples is then finite but has nothing to estimate. For that head it grows
+with the number of samples, its median over rows as <span class="math notranslate nohighlight">\((4c/\pi) \log m\)</span> with
+<span class="math notranslate nohighlight">\(c\)</span> the scale (the largest of <span class="math notranslate nohighlight">\(m\)</span> draws is of the order of
+<span class="math notranslate nohighlight">\(c m^2\)</span>, and <span class="math notranslate nohighlight">\((1 - F(x))^2 \approx 2c / (\pi x)\)</span>), while a few rows
+with extreme draws dominate its mean: it ranks models by <code class="docutils literal notranslate"><span class="pre">num_samples</span></code> and by
+those rows. Compare such models with the NLL, the PIT and coverage instead.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r180156d4ab5c-1" role="doc-biblioentry">

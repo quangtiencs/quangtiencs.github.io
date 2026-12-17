@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentStable
+===============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentStable
+   :members:
+   :inherited-members: Module
+   :show-inheritance:
