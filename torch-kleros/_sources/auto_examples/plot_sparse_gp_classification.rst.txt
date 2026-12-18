@@ -202,9 +202,9 @@ variational head has no fitted density; its score is its epistemic standard devi
 
  .. code-block:: none
 
-    variational: accuracy 0.990, NLL 0.035; AUROC | outside the data: entropy 0.208, own score 1.000 | between the classes: entropy 0.998, own score 0.864
-         jensen: accuracy 0.990, NLL 0.051; AUROC | outside the data: entropy 0.982, own score 1.000 | between the classes: entropy 0.996, own score 0.985
-          delta: accuracy 0.989, NLL 0.050; AUROC | outside the data: entropy 0.992, own score 1.000 | between the classes: entropy 0.996, own score 0.986
+    variational: accuracy 0.990, NLL 0.035; AUROC | outside the data: entropy 0.209, own score 1.000 | between the classes: entropy 0.998, own score 0.859
+         jensen: accuracy 0.990, NLL 0.051; AUROC | outside the data: entropy 0.980, own score 1.000 | between the classes: entropy 0.996, own score 0.985
+          delta: accuracy 0.990, NLL 0.050; AUROC | outside the data: entropy 0.992, own score 1.000 | between the classes: entropy 0.996, own score 0.986
 
 
 
@@ -241,8 +241,8 @@ from each class.
 
  .. code-block:: none
 
-    jensen: share with ood_rank > 0.99: {'test data': '0.011', 'outside the data': '1.000', 'between the classes': '0.422'}
-     delta: share with ood_rank > 0.99: {'test data': '0.012', 'outside the data': '1.000', 'between the classes': '0.608'}
+    jensen: share with ood_rank > 0.99: {'test data': '0.013', 'outside the data': '1.000', 'between the classes': '0.578'}
+     delta: share with ood_rank > 0.99: {'test data': '0.010', 'outside the data': '1.000', 'between the classes': '0.603'}
 
 
 
@@ -321,7 +321,7 @@ that matters, ``"delta"`` when the entropy is. All outputs export:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.270 seconds)
+   **Total running time of the script:** (0 minutes 12.094 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_sparse_gp_classification.py:

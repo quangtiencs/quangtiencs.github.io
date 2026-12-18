@@ -137,8 +137,8 @@ data. The table reports the test NLL and the share of test targets in each tail 
 
     head          test NLL  below p10  above p90
     Log-normal       8.483      0.112      0.073
-    Gamma            8.442      0.107      0.097
-    Weibull          8.451      0.090      0.091
+    Gamma            8.442      0.107      0.096
+    Weibull          8.452      0.090      0.090
 
 
 
@@ -176,7 +176,7 @@ PIT histograms
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.556 seconds)
+   **Total running time of the script:** (0 minutes 5.733 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_positive_targets.py:

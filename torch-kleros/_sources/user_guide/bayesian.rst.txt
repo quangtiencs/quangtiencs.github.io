@@ -104,9 +104,9 @@ leading dim is the epistemic uncertainty.
    :align: center
 
 In :ref:`sphx_glr_auto_examples_plot_bayesian_regression.py`, a plain head's interval is
-13 wide in a gap of the data and 0.10 beyond it, whatever its ``scale`` extrapolates to;
-with a Bayesian last layer, the epistemic spread of ``loc`` is 0.03 near the data, 0.21 in
-the gap and 0.36 beyond it.
+whatever its ``scale`` extrapolates to: many times too wide in a gap of the data and
+narrower than the noise beyond it. With a Bayesian last layer, the epistemic spread of
+``loc`` is small near the data and grows in the gap and beyond it.
 
 Limits
 ------
@@ -115,9 +115,10 @@ Limits
   the epistemic spread as a lower bound, larger where the data is far than where it is
   between.
 * With few data and many Bayesian weights, the KL term dominates and the posterior stays
-  near the prior: the fit is too wide everywhere. In the gallery example, every layer
-  Bayesian (4 400 weights, 400 points) gives a 90 % interval of 1.2 near the data instead
-  of 0.5. Prefer a Bayesian last layer, fewer units, or KL warm-up.
+  near the prior: the fit is too wide everywhere. The gallery example keeps its other
+  layers plain for that reason: with every layer Bayesian (4 400 weights, 400 points),
+  the interval was far wider than the noise even near the data. Prefer a Bayesian last
+  layer, fewer units, or KL warm-up.
 * Sampling at prediction time costs one forward pass per weight sample; exported graphs
   contain only the posterior mean.
 * Randomness uses the torch global generator; fix it with :func:`torch.manual_seed`.

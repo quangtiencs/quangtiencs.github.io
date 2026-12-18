@@ -170,9 +170,9 @@ for name, (model, head) in models.items():
 # distance from one ellipsoid around all the training features: in the gap it is about
 # three times its value on the data. The GP head's kernel measures the distance to the
 # nearest inducing points, so its score in the gap is tens of times its value on the
-# data, and it reaches 1, the prior, beyond the data, where the interval widens to the
-# prior's. Its test NLL is also lower, because the GP fits the oscillations of the
-# function where the linear last layer smooths them.
+# data, and beyond the data it approaches 1, the prior, where the interval widens to
+# the prior's. What it adds is this score, not a better fit: here the variational head
+# has the lower test NLL (the output above).
 #
 # Compare raw scores within one model only: their scale depends on the learned
 # lengthscale. ``ood_rank`` ranks the score among held-out validation inputs, so its

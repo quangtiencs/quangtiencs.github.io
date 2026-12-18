@@ -170,12 +170,12 @@ plt.show()
 # distance is 0.85. With :class:`~kleros.layers.SpectralLinear` (``coeff=0.95``) every
 # residual block keeps distances within a factor of 0.05 to 1.95, and the correlation is
 # 0.94. Along an ignored direction, a shift of 0.5 (five times the noise) reaches an AUROC
-# of 0.90 instead of 0.85, and a shift of 1 reaches 0.998 instead of 0.98. Large shifts
+# of 0.90 instead of 0.85, and a shift of 1 reaches 0.999 instead of 0.98. Large shifts
 # are caught by both; the gain is on the subtle ones. This is a small fully connected
 # network on a 10-dim input; how large the gain is depends on the task and the network.
 #
-# Spectral layers cost little (here about 1.4 times the training time of the plain
-# network, mostly power iteration on small layers) and nothing in ``eval`` mode beyond one
+# Spectral layers cost little in training (mostly power iteration, which is cheap on
+# small layers) and nothing in ``eval`` mode beyond one
 # matrix-vector product per layer. They give no uncertainty on their own: they keep the
 # features informative for a head whose uncertainty grows with the distance from the
 # training features.

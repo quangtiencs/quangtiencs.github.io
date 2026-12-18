@@ -172,11 +172,11 @@ form is twice the mean pinball loss over a fine grid of levels.
  .. code-block:: none
 
     head                   raw size  quantile error  in 90 %  test CRPS
-    Normal                        2           0.197    0.905     0.5508
+    Normal                        2           0.195    0.913     0.5506
     Johnson SU                    4           0.137    0.941     0.5206
-    Mixture of 3 normals          9           0.017    0.889     0.4970
-    Spline quantile              21           0.016    0.894     0.4969
-    closed-form CRPS of the spline quantile head: 0.4969
+    Mixture of 3 normals          9           0.016    0.893     0.4969
+    Spline quantile              21           0.015    0.895     0.4969
+    closed-form CRPS of the spline quantile head: 0.4968
 
 
 
@@ -228,7 +228,7 @@ upper mode, for every input. A family with one mode puts them between the two.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.664 seconds)
+   **Total running time of the script:** (0 minutes 16.145 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_spline_quantile.py:

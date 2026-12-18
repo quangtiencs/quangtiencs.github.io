@@ -187,7 +187,7 @@ Predicted against observed share of zeros, by the gate input
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.409 seconds)
+   **Total running time of the script:** (0 minutes 8.594 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_zero_inflated.py:

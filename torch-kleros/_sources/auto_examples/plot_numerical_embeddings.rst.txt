@@ -201,9 +201,9 @@ The oracle knows the mean and the noise: its NLL is
  .. code-block:: none
 
     model             test NLL   RMSE
-    MLP                  0.961  0.548
-    LinearReLU           0.294  0.357
-    Periodic             0.348  0.364
+    MLP                  0.986  0.559
+    LinearReLU           0.309  0.355
+    Periodic             0.345  0.380
     PiecewiseLinear      0.228  0.348
 
 
@@ -257,7 +257,7 @@ interval widens with ``x1`` as the noise does.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.009 seconds)
+   **Total running time of the script:** (0 minutes 13.723 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_numerical_embeddings.py:

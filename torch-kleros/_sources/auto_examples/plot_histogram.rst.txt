@@ -182,7 +182,7 @@ warns once with their number.
     Gaussian noise  IndependentHistogram, bounds="auto"                RMSE 0.084
     heavy    noise  IndependentNormal                                  RMSE 0.110
     heavy    noise  IndependentHistogram, bounds="auto"                RMSE 0.159
-    /Users/quangtiencs/Github/torch-kleros/examples/plot_histogram.py:103: UserWarning: 2 of 256 observed targets of this batch lie outside the bounds (-2.695225954055786, 2.3835840225219727) of IndependentHistogram: train_nll clamps them to the nearest bound, and log_prob gives them -inf. Widen bounds if they are not outliers
+    /Users/tienlequang/torch-kleros/examples/plot_histogram.py:103: UserWarning: 2 of 256 observed targets of this batch lie outside the bounds (-2.695225954055786, 2.3835840225219727) of IndependentHistogram: train_nll clamps them to the nearest bound, and log_prob gives them -inf. Widen bounds if they are not outliers
       loss_fn(model(features(x)), y).backward()
     heavy    noise  IndependentHistogram, bounds="auto", robust=True   RMSE 0.083
 
@@ -267,7 +267,7 @@ the histogram head: the spread of the targets, which includes the noise of r.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.033 seconds)
+   **Total running time of the script:** (0 minutes 12.367 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_histogram.py:

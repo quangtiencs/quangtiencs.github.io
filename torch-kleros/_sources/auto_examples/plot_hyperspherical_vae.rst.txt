@@ -186,7 +186,7 @@ better).
 
  .. code-block:: none
 
-    normal on the line       test -ELBO  282.0
+    normal on the line       test -ELBO  284.5
     power spherical on S^1   test -ELBO  276.5
 
 
@@ -276,7 +276,7 @@ boots rotated by nearly the same angle, on either side of a jump, get distant co
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.271 seconds)
+   **Total running time of the script:** (0 minutes 31.200 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_hyperspherical_vae.py:

@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b52c616d"></script>
+    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.20.0" />
+  <meta name="docsearch:version" content="0.21.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -535,9 +535,9 @@ leading dim is the epistemic uncertainty.</p>
 </a>
 </figure>
 <p>In <a class="reference internal" href="../auto_examples/plot_bayesian_regression.html#sphx-glr-auto-examples-plot-bayesian-regression-py"><span class="std std-ref">Epistemic uncertainty: a Bayesian last layer</span></a>, a plain head’s interval is
-13 wide in a gap of the data and 0.10 beyond it, whatever its <code class="docutils literal notranslate"><span class="pre">scale</span></code> extrapolates to;
-with a Bayesian last layer, the epistemic spread of <code class="docutils literal notranslate"><span class="pre">loc</span></code> is 0.03 near the data, 0.21 in
-the gap and 0.36 beyond it.</p>
+whatever its <code class="docutils literal notranslate"><span class="pre">scale</span></code> extrapolates to: many times too wide in a gap of the data and
+narrower than the noise beyond it. With a Bayesian last layer, the epistemic spread of
+<code class="docutils literal notranslate"><span class="pre">loc</span></code> is small near the data and grows in the gap and beyond it.</p>
 </section>
 <section id="limits">
 <h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
@@ -546,9 +546,10 @@ the gap and 0.36 beyond it.</p>
 the epistemic spread as a lower bound, larger where the data is far than where it is
 between.</p></li>
 <li><p>With few data and many Bayesian weights, the KL term dominates and the posterior stays
-near the prior: the fit is too wide everywhere. In the gallery example, every layer
-Bayesian (4 400 weights, 400 points) gives a 90 % interval of 1.2 near the data instead
-of 0.5. Prefer a Bayesian last layer, fewer units, or KL warm-up.</p></li>
+near the prior: the fit is too wide everywhere. The gallery example keeps its other
+layers plain for that reason: with every layer Bayesian (4 400 weights, 400 points),
+the interval was far wider than the noise even near the data. Prefer a Bayesian last
+layer, fewer units, or KL warm-up.</p></li>
 <li><p>Sampling at prediction time costs one forward pass per weight sample; exported graphs
 contain only the posterior mean.</p></li>
 <li><p>Randomness uses the torch global generator; fix it with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.manual_seed.html#torch.manual_seed" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.manual_seed()</span></code></a>.</p></li>
@@ -649,8 +650,8 @@ uncertainty in Bayesian neural networks”, 2019. <a class="extlink-arxiv refere
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -683,7 +684,7 @@ uncertainty in Bayesian neural networks”, 2019. <a class="extlink-arxiv refere
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -259,8 +259,8 @@ over the residents of each one's predicted median lifetime from the test.
 
     fit                         censored NLL  max |S - KM|       median
     Censored likelihood                1.119         0.019       35.8 y
-    Censoring times as deaths          1.939         0.386       10.6 y
-    Deaths only                     4.45e+08         0.618        5.9 y
+    Censoring times as deaths          1.955         0.387       10.6 y
+    Deaths only                         9161         0.618        6.1 y
 
 
 
@@ -302,7 +302,7 @@ treats the end of follow-up as if it were the end of life.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.044 seconds)
+   **Total running time of the script:** (0 minutes 3.158 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_survival_times.py:

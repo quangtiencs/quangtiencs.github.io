@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b52c616d"></script>
+    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.20.0" />
+  <meta name="docsearch:version" content="0.21.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -468,11 +468,12 @@ after <code class="docutils literal notranslate"><span class="pre">nn.Flatten</s
 <p>In <a class="reference internal" href="../auto_examples/plot_numerical_embeddings.html#sphx-glr-auto-examples-plot-numerical-embeddings-py"><span class="std std-ref">Numerical embeddings for tabular regression</span></a>, the same MLP and
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a> head learn a target with a fast sine of one
 feature, a step in another and the square root of a skewed third. With default arguments
-and early stopping, the test NLL is 0.96 for plain features, 0.29 behind
-<a class="reference internal" href="../api/generated/kleros.layers.LinearReLUEmbeddings.html#kleros.layers.LinearReLUEmbeddings" title="kleros.layers.LinearReLUEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearReLUEmbeddings</span></code></a>, 0.35 behind
-<a class="reference internal" href="../api/generated/kleros.layers.PeriodicEmbeddings.html#kleros.layers.PeriodicEmbeddings" title="kleros.layers.PeriodicEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicEmbeddings</span></code></a> and 0.23 behind
-<a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEmbeddings.html#kleros.layers.PiecewiseLinearEmbeddings" title="kleros.layers.PiecewiseLinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEmbeddings</span></code></a>; the oracle reaches 0.13. The plain
-MLP cuts the troughs of the sine and drifts away at the edge of its range.</p>
+and early stopping, the test NLL of plain features is several times that of
+<a class="reference internal" href="../api/generated/kleros.layers.LinearReLUEmbeddings.html#kleros.layers.LinearReLUEmbeddings" title="kleros.layers.LinearReLUEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearReLUEmbeddings</span></code></a>,
+<a class="reference internal" href="../api/generated/kleros.layers.PeriodicEmbeddings.html#kleros.layers.PeriodicEmbeddings" title="kleros.layers.PeriodicEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeriodicEmbeddings</span></code></a> and
+<a class="reference internal" href="../api/generated/kleros.layers.PiecewiseLinearEmbeddings.html#kleros.layers.PiecewiseLinearEmbeddings" title="kleros.layers.PiecewiseLinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">PiecewiseLinearEmbeddings</span></code></a>, of which the last comes closest to
+the oracle, the model that knows the true noise. The plain MLP cuts the troughs of the
+sine and drifts away at the edge of its range.</p>
 </section>
 <section id="the-layers">
 <h2>The layers<a class="headerlink" href="#the-layers" title="Link to this heading">#</a></h2>
@@ -686,8 +687,8 @@ in low dimensional domains”, NeurIPS 2020. <a class="extlink-arxiv reference e
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -720,7 +721,7 @@ in low dimensional domains”, NeurIPS 2020. <a class="extlink-arxiv reference e
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

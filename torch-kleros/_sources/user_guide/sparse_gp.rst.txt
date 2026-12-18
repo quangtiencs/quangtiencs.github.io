@@ -65,9 +65,10 @@ uncertainty does not return to the prior far from the data, and they serve no OO
 
 In :ref:`sphx_glr_auto_examples_plot_sparse_gp_regression.py`, on DUE's toy regression,
 both heads rank every input in a gap between the clusters and beyond them above the test
-inputs. The GP head's score in the gap is about 70 times its median on the data (the
-variational head's epistemic scale, 3 times), it reaches 1 beyond the data, and its test
-NLL is lower (−0.47 against 0.52).
+inputs. The GP head's score in the gap is tens of times its median on the data, where
+the variational head's epistemic scale grows a few times, and beyond the data it
+approaches 1, the prior. What the GP head adds is this score, not a better fit: there
+the variational head has the lower test NLL.
 
 .. _sparse-gp-classification:
 

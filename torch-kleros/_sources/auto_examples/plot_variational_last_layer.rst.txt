@@ -197,10 +197,10 @@ deviation directly.
 
  .. code-block:: none
 
-    milliseconds per training step: {'plain': 0.33, 'BayesianLinear': 0.61, 'variational': 0.82}
-    near the data    90 % width: plain   0.50, BayesianLinear  0.53, variational  0.52; epistemic std: 0.020 and 0.018
-    in the gap       90 % width: plain   0.01, BayesianLinear  1.81, variational  0.63; epistemic std: 0.517 and 0.105
-    beyond the data  90 % width: plain   0.08, BayesianLinear  0.74, variational  0.88; epistemic std: 0.181 and 0.205
+    milliseconds per training step: {'plain': 0.5, 'BayesianLinear': 0.92, 'variational': 1.21}
+    near the data    90 % width: plain   0.50, BayesianLinear  0.53, variational  0.52; epistemic std: 0.020 and 0.019
+    in the gap       90 % width: plain   0.01, BayesianLinear  1.81, variational  0.63; epistemic std: 0.518 and 0.106
+    beyond the data  90 % width: plain   0.10, BayesianLinear  0.74, variational  0.88; epistemic std: 0.181 and 0.206
 
 
 
@@ -217,7 +217,7 @@ only its posterior mean.
 
 Near the data the three models agree on the noise (90 % width 0.50 to 0.53). Away from it
 the plain head's interval is whatever its ``scale`` extrapolates to: 0.01 wide in the gap
-and 0.08 beyond the data, confidently wrong. Both Bayesian last layers widen beyond the
+and 0.10 beyond the data, confidently wrong. Both Bayesian last layers widen beyond the
 data (0.74 and 0.88). In the gap the variational head widens less (0.63) than the sampled
 one (1.81): its epistemic spread measures how far the features are from the training
 features, and this network's features interpolate the gap almost linearly. Distance-aware
@@ -232,7 +232,7 @@ without sampling noise, and the exported graph serves the epistemic uncertainty.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.379 seconds)
+   **Total running time of the script:** (0 minutes 8.062 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_variational_last_layer.py:

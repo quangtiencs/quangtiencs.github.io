@@ -117,9 +117,9 @@ fig.tight_layout()
 plt.show()
 
 # %%
-# Near the data both models give the interval of the noise (width 0.50 and 0.55), and the
+# Near the data both models give the interval of the noise (width 0.51 and 0.55), and the
 # weight samples agree. Away from it, the plain model's interval is whatever its ``scale``
-# extrapolates to: 13 wide in the gap, and 0.10 beyond the data, where it is confidently
+# extrapolates to: 16 wide in the gap, and 0.13 beyond the data, where it is confidently
 # wrong. The Bayesian model's weight samples disagree there instead: the epistemic spread
 # of ``loc`` is 0.03 near the data, 0.21 in the gap and 0.36 beyond it, which marks the
 # predictions that the data does not support. A mean-field posterior is known to

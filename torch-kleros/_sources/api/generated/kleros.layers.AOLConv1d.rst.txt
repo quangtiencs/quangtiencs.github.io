@@ -1,0 +1,9 @@
+﻿kleros.layers.AOLConv1d
+=======================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: AOLConv1d
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

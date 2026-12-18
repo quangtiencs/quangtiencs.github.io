@@ -145,7 +145,7 @@ plt.show()
 #
 # Near the data the three models agree on the noise (90 % width 0.50 to 0.53). Away from it
 # the plain head's interval is whatever its ``scale`` extrapolates to: 0.01 wide in the gap
-# and 0.08 beyond the data, confidently wrong. Both Bayesian last layers widen beyond the
+# and 0.10 beyond the data, confidently wrong. Both Bayesian last layers widen beyond the
 # data (0.74 and 0.88). In the gap the variational head widens less (0.63) than the sampled
 # one (1.81): its epistemic spread measures how far the features are from the training
 # features, and this network's features interpolate the gap almost linearly. Distance-aware

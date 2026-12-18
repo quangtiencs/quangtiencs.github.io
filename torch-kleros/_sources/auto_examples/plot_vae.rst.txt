@@ -162,7 +162,7 @@ decoder's distribution should contain the observed value 90 % of the time.
 
     decoder                      test -ELBO  90% coverage
     Squared error (fixed scale)      15.220         1.000
-    Learned scale                     2.961         0.946
+    Learned scale                     2.971         0.944
 
 
 
@@ -192,7 +192,7 @@ Sampling new data, and the posterior of one code
 
  .. code-block:: none
 
-    generated: (5, 8) posterior 90% interval of z: [[1.0687551498413086, 1.1884655952453613], [0.3499593138694763, 0.48071688413619995]]
+    generated: (5, 8) posterior 90% interval of z: [[1.0694700479507446, 1.1882470846176147], [0.3449881672859192, 0.47578495740890503]]
 
 
 
@@ -236,7 +236,7 @@ scale follows the noise.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.565 seconds)
+   **Total running time of the script:** (0 minutes 2.549 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_vae.py:

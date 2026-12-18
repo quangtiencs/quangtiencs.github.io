@@ -46,9 +46,9 @@ the classifiers, and its graph is a matrix product, a cosine and a sine.
 In :ref:`sphx_glr_auto_examples_plot_random_fourier_features.py`, three last layers
 share one backbone of :ref:`spectral layers <spectral>`. The variational head alone is
 confident in the gap between two clusters; with random Fourier features its epistemic
-standard deviation there is eight times its value on the data, as for the sparse GP
-head, and its test NLL is the lowest of the three (−0.70 against −0.44 for the sparse GP
-and −0.04 for the head alone, over three seeds in design 0012).
+standard deviation there is several times its value on the data, as for the sparse GP
+head, and its test NLL is the lowest of the three, as it was over three seeds in design
+0012.
 
 .. list-table::
    :header-rows: 1

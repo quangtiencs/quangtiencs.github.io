@@ -80,8 +80,10 @@ Bayesian modules
    BayesianConv2d
    BayesianEmbedding
 
-Spectral layers
----------------
+Spectral and almost-orthogonal layers
+-------------------------------------
+
+Drop-in layers whose Lipschitz constant is at most ``coeff``. See :ref:`spectral`.
 
 .. autosummary::
    :toctree: generated
@@ -92,6 +94,9 @@ Spectral layers
    SpectralConv2d
    SpectralBatchNorm1d
    SpectralBatchNorm2d
+   AOLLinear
+   AOLConv1d
+   AOLConv2d
 
 Numerical embeddings
 --------------------

@@ -145,7 +145,7 @@ inputs.
 
     head                mean angular error  median concentration
     von Mises-Fisher                  0.80                  11.8
-    power spherical                  17.53                   5.5
+    power spherical                  17.02                   5.8
 
 
 
@@ -184,7 +184,7 @@ degrees on average here), while the von Mises-Fisher head stays within a degree.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.512 seconds)
+   **Total running time of the script:** (0 minutes 13.884 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_directions.py:

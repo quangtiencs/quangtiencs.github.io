@@ -131,9 +131,9 @@ A calibrated head puts 5 % of the test targets below its 5 % quantile and 5 % ab
  .. code-block:: none
 
     head                  test NLL  below p5  above p95
-    Normal                   1.080     0.000      0.064
-    Asymmetric Laplace       0.590     0.047      0.054
-    Johnson SU               0.571     0.047      0.052
+    Normal                   1.079     0.000      0.062
+    Asymmetric Laplace       0.589     0.054      0.053
+    Johnson SU               0.572     0.045      0.054
 
 
 
@@ -176,7 +176,7 @@ Plot the median and the 90 % interval of each head
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.042 seconds)
+   **Total running time of the script:** (0 minutes 4.496 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_skewed_noise.py:

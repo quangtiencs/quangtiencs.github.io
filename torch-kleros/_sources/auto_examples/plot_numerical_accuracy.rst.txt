@@ -344,8 +344,8 @@ and a few distribution parameters to test.
     head                                 dtype     log_prob       cdf  quantile
     IndependentNormal                    float32    2.3e-06   1.4e-07   0.0e+00
     IndependentNormal                    float64    0.0e+00   1.1e-16   2.8e-17
-    IndependentStudentT(df=3)            float32    1.7e-06   3.0e-07   5.6e-17
-    IndependentStudentT(df=3)            float64    3.6e-15   8.9e-16   1.1e-16
+    IndependentStudentT(df=3)            float32    1.7e-06   5.3e-08   0.0e+00
+    IndependentStudentT(df=3)            float64    3.6e-15   1.3e-15   1.4e-16
     IndependentLaplace                   float32    6.9e-07   4.4e-08   0.0e+00
     IndependentLaplace                   float64    3.6e-15   1.1e-16   1.1e-17
     IndependentLogistic                  float32    1.1e-06   4.2e-08   0.0e+00
@@ -372,7 +372,7 @@ and a few distribution parameters to test.
     IndependentPoisson                   float64    3.4e-12   3.5e-13   0.0e+00
     IndependentNegativeBinomial          float32    7.9e-06   5.7e-06   1.1e-08
     IndependentNegativeBinomial          float64    1.5e-12   2.7e-13   0.0e+00
-    IndependentBinomial                  float32    3.4e-06   1.9e-06   0.0e+00
+    IndependentBinomial                  float32    2.7e-06   1.9e-06   0.0e+00
     IndependentBinomial                  float64    8.3e-13   8.3e-13   0.0e+00
 
 
@@ -457,7 +457,7 @@ What the comparison shows
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.902 seconds)
+   **Total running time of the script:** (0 minutes 1.135 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_numerical_accuracy.py:

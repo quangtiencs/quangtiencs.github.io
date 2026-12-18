@@ -727,39 +727,39 @@ model's own uncertainty score).
     === Noisy moons ===
       Plain MLP (Bernoulli)          | acc 0.919 | NLL 0.181 | OOD(p) 0.08 | OOD(1 − max p) 0.08
       Bayesian MLP (BayesianLinear)  | acc 0.918 | NLL 0.203 | OOD(p) 0.25 | OOD(logit std) 1.00
-      VIB (mixture prior)            | acc 0.917 | NLL 0.212 | OOD(p) 0.17 | OOD(rate bound) 0.91
+      VIB (mixture prior)            | acc 0.919 | NLL 0.211 | OOD(p) 0.18 | OOD(rate bound) 0.89
       Spectral + VBLL disc.          | acc 0.920 | NLL 0.193 | OOD(p) 0.11 | OOD(epistemic std) 1.00
-      Spectral + VBLL gen.           | acc 0.923 | NLL 0.192 | OOD(p) 0.10 | OOD(−feature density) 1.00
+      Spectral + VBLL gen.           | acc 0.918 | NLL 0.194 | OOD(p) 0.10 | OOD(−feature density) 1.00
       RFF + VBLL                     | acc 0.918 | NLL 0.229 | OOD(p) 0.93 | OOD(1 − max p) 0.93
-      Sparse GP                      | acc 0.917 | NLL 0.227 | OOD(p) 0.93 | OOD(entropy) 0.93
-      PLE + TabM (Bernoulli)         | acc 0.922 | NLL 0.184 | OOD(p) 0.13 | OOD(member logit std) 0.97
+      Sparse GP                      | acc 0.918 | NLL 0.227 | OOD(p) 0.93 | OOD(entropy) 0.93
+      PLE + TabM (Bernoulli)         | acc 0.921 | NLL 0.184 | OOD(p) 0.13 | OOD(member logit std) 0.97
 
     === Checkerboard ===
-      Plain MLP (Bernoulli)          | acc 0.905 | NLL 0.343 | OOD(p) 0.16 | OOD(1 − max p) 0.16
+      Plain MLP (Bernoulli)          | acc 0.902 | NLL 0.339 | OOD(p) 0.16 | OOD(1 − max p) 0.16
       Bayesian MLP (BayesianLinear)  | acc 0.892 | NLL 0.337 | OOD(p) 0.44 | OOD(logit std) 1.00
-      VIB (mixture prior)            | acc 0.904 | NLL 0.277 | OOD(p) 0.20 | OOD(rate bound) 0.95
-      Spectral + VBLL disc.          | acc 0.897 | NLL 0.315 | OOD(p) 0.14 | OOD(epistemic std) 1.00
-      Spectral + VBLL gen.           | acc 0.900 | NLL 0.316 | OOD(p) 0.02 | OOD(−feature density) 1.00
+      VIB (mixture prior)            | acc 0.904 | NLL 0.277 | OOD(p) 0.22 | OOD(rate bound) 0.95
+      Spectral + VBLL disc.          | acc 0.900 | NLL 0.317 | OOD(p) 0.11 | OOD(epistemic std) 1.00
+      Spectral + VBLL gen.           | acc 0.899 | NLL 0.309 | OOD(p) 0.02 | OOD(−feature density) 1.00
       RFF + VBLL                     | acc 0.900 | NLL 0.316 | OOD(p) 0.85 | OOD(1 − max p) 0.85
-      Sparse GP                      | acc 0.895 | NLL 0.332 | OOD(p) 0.77 | OOD(entropy) 0.77
+      Sparse GP                      | acc 0.898 | NLL 0.332 | OOD(p) 0.77 | OOD(entropy) 0.77
       PLE + TabM (Bernoulli)         | acc 0.914 | NLL 0.276 | OOD(p) 0.21 | OOD(member logit std) 0.96
 
     === Two spirals ===
       Plain MLP (Bernoulli)          | acc 0.961 | NLL 0.152 | OOD(p) 0.04 | OOD(1 − max p) 0.04
       Bayesian MLP (BayesianLinear)  | acc 0.959 | NLL 0.122 | OOD(p) 0.25 | OOD(logit std) 1.00
-      VIB (mixture prior)            | acc 0.963 | NLL 0.115 | OOD(p) 0.13 | OOD(rate bound) 1.00
-      Spectral + VBLL disc.          | acc 0.968 | NLL 0.103 | OOD(p) 0.07 | OOD(epistemic std) 1.00
-      Spectral + VBLL gen.           | acc 0.964 | NLL 0.114 | OOD(p) 0.05 | OOD(−feature density) 1.00
+      VIB (mixture prior)            | acc 0.961 | NLL 0.116 | OOD(p) 0.13 | OOD(rate bound) 1.00
+      Spectral + VBLL disc.          | acc 0.967 | NLL 0.103 | OOD(p) 0.07 | OOD(epistemic std) 1.00
+      Spectral + VBLL gen.           | acc 0.965 | NLL 0.114 | OOD(p) 0.06 | OOD(−feature density) 1.00
       RFF + VBLL                     | acc 0.967 | NLL 0.180 | OOD(p) 0.96 | OOD(1 − max p) 0.96
-      Sparse GP                      | acc 0.964 | NLL 0.153 | OOD(p) 0.98 | OOD(entropy) 0.98
-      PLE + TabM (Bernoulli)         | acc 0.965 | NLL 0.120 | OOD(p) 0.21 | OOD(member logit std) 1.00
+      Sparse GP                      | acc 0.965 | NLL 0.154 | OOD(p) 0.98 | OOD(entropy) 0.98
+      PLE + TabM (Bernoulli)         | acc 0.966 | NLL 0.120 | OOD(p) 0.20 | OOD(member logit std) 1.00
 
     === Clusters ===
       Plain MLP (Bernoulli)          | acc 0.999 | NLL 0.002 | OOD(p) 0.47 | OOD(1 − max p) 0.47
-      Bayesian MLP (BayesianLinear)  | acc 0.999 | NLL 0.007 | OOD(p) 0.85 | OOD(logit std) 1.00
-      VIB (mixture prior)            | acc 0.999 | NLL 0.001 | OOD(p) 0.52 | OOD(rate bound) 0.95
+      Bayesian MLP (BayesianLinear)  | acc 1.000 | NLL 0.006 | OOD(p) 0.86 | OOD(logit std) 1.00
+      VIB (mixture prior)            | acc 0.999 | NLL 0.002 | OOD(p) 0.47 | OOD(rate bound) 0.94
       Spectral + VBLL disc.          | acc 0.999 | NLL 0.004 | OOD(p) 0.34 | OOD(epistemic std) 1.00
-      Spectral + VBLL gen.           | acc 0.999 | NLL 0.002 | OOD(p) 0.75 | OOD(−feature density) 1.00
+      Spectral + VBLL gen.           | acc 0.999 | NLL 0.002 | OOD(p) 0.77 | OOD(−feature density) 1.00
       RFF + VBLL                     | acc 1.000 | NLL 0.033 | OOD(p) 1.00 | OOD(1 − max p) 1.00
       Sparse GP                      | acc 1.000 | NLL 0.028 | OOD(p) 1.00 | OOD(entropy) 1.00
       PLE + TabM (Bernoulli)         | acc 1.000 | NLL 0.001 | OOD(p) 0.32 | OOD(member logit std) 0.94
@@ -947,11 +947,11 @@ bins with equal numbers of the 1 000 test points.
 
     dataset       plain MLP               T        test NLL        test ECE
     Noisy moons   early stopping       1.15  0.181 -> 0.187  0.036 -> 0.041
-    Noisy moons   no early stopping   10.27  0.734 -> 0.280  0.078 -> 0.053
-    Checkerboard  early stopping       1.58  0.343 -> 0.308  0.035 -> 0.043
-    Checkerboard  no early stopping    4.18  0.593 -> 0.364  0.058 -> 0.066
+    Noisy moons   no early stopping   13.14  0.820 -> 0.269  0.085 -> 0.047
+    Checkerboard  early stopping       1.47  0.339 -> 0.312  0.037 -> 0.046
+    Checkerboard  no early stopping    5.36  0.642 -> 0.344  0.062 -> 0.060
     Two spirals   early stopping       0.69  0.152 -> 0.127  0.057 -> 0.024
-    Two spirals   no early stopping   10.87  0.418 -> 0.144  0.033 -> 0.031
+    Two spirals   no early stopping   12.85  0.436 -> 0.135  0.027 -> 0.024
     Clusters      early stopping       1.58  0.002 -> 0.002  0.001 -> 0.001
     Clusters      no early stopping    2.62  0.003 -> 0.003  0.001 -> 0.001
 
@@ -1009,7 +1009,7 @@ out-of-distribution behaviour and inference cost:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 1.148 seconds)
+   **Total running time of the script:** (1 minutes 23.092 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_classifier_comparison.py:

@@ -145,9 +145,9 @@ whether the two angles of a sample belong together.
  .. code-block:: none
 
     head                  test NLL  share of samples within 0.1
-    Multivariate normal     -0.949                        0.137
-    Per-element mixture     -2.351                        0.303
-    Joint mixture           -4.737                        0.912
+    Multivariate normal     -0.830                        0.134
+    Per-element mixture     -2.530                        0.476
+    Joint mixture           -4.314                        0.849
 
 
 
@@ -197,7 +197,7 @@ Crosses mark the two exact solutions.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 16.238 seconds)
+   **Total running time of the script:** (0 minutes 24.516 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_mixture_density_network.py:

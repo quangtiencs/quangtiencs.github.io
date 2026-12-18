@@ -237,8 +237,8 @@ near the data from inputs in the gap and beyond it.
 
  .. code-block:: none
 
-    variational: test NLL 0.517; median {'near the data': '0.0359', 'in the gap': '0.105', 'beyond the data': '0.437'}; AUROC gap 1.000, beyond 1.000
-    sparse GP: test NLL -0.468; median {'near the data': '0.000551', 'in the gap': '0.0391', 'beyond the data': '0.821'}; AUROC gap 1.000, beyond 1.000
+    variational: test NLL -0.571; median {'near the data': '0.0293', 'in the gap': '0.0983', 'beyond the data': '0.433'}; AUROC gap 1.000, beyond 1.000
+    sparse GP: test NLL -0.506; median {'near the data': '0.000622', 'in the gap': '0.033', 'beyond the data': '0.851'}; AUROC gap 1.000, beyond 1.000
 
 
 
@@ -253,9 +253,9 @@ features. They differ in how far apart. The variational head's epistemic term is
 distance from one ellipsoid around all the training features: in the gap it is about
 three times its value on the data. The GP head's kernel measures the distance to the
 nearest inducing points, so its score in the gap is tens of times its value on the
-data, and it reaches 1, the prior, beyond the data, where the interval widens to the
-prior's. Its test NLL is also lower, because the GP fits the oscillations of the
-function where the linear last layer smooths them.
+data, and beyond the data it approaches 1, the prior, where the interval widens to
+the prior's. What it adds is this score, not a better fit: here the variational head
+has the lower test NLL (the output above).
 
 Compare raw scores within one model only: their scale depends on the learned
 lengthscale. ``ood_rank`` ranks the score among held-out validation inputs, so its
@@ -282,7 +282,7 @@ them.
 
  .. code-block:: none
 
-    share with ood_rank > 0.99: {'near the data': '0.013', 'in the gap': '1.000', 'beyond the data': '1.000'}
+    share with ood_rank > 0.99: {'near the data': '0.013', 'in the gap': '0.989', 'beyond the data': '1.000'}
 
 
 
@@ -296,7 +296,7 @@ repeated passes.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.668 seconds)
+   **Total running time of the script:** (0 minutes 12.791 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_sparse_gp_regression.py:

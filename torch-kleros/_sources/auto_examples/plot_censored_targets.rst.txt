@@ -135,9 +135,9 @@ truncated head's ``loc`` is not an estimate of the signal at all.
  .. code-block:: none
 
     head                |loc - signal|  near the bounds
-    Normal                       0.476            0.727
-    Truncated normal            93.051           88.655
-    Censored normal              0.072            0.083
+    Normal                       0.460            0.699
+    Truncated normal            92.928           88.524
+    Censored normal              0.069            0.080
 
 
 
@@ -178,7 +178,7 @@ Plot the estimated signal of each head
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.192 seconds)
+   **Total running time of the script:** (0 minutes 11.978 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_censored_targets.py:

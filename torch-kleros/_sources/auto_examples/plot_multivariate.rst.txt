@@ -240,8 +240,8 @@ with it: two shared factors plus small hourly noise. The full covariance needs
 
     head                 input_size  test NLL  90% coverage of the daily total
     Independent normal           48     6.926                            0.282
-    Low rank, R = 2              96   -31.967                            0.900
-    Full covariance             324   -31.873                            0.904
+    Low rank, R = 2              96   -31.959                            0.899
+    Full covariance             324   -31.877                            0.903
 
 
 
@@ -283,7 +283,7 @@ The low-rank head recovers the correlation between hours
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 39.162 seconds)
+   **Total running time of the script:** (1 minutes 1.183 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_multivariate.py:

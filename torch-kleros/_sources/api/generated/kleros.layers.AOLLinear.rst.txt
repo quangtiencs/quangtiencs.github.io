@@ -1,0 +1,9 @@
+﻿kleros.layers.AOLLinear
+=======================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: AOLLinear
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

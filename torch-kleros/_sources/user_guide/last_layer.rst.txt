@@ -201,7 +201,7 @@ Out-of-distribution scores
 Each classification head has scores that rank out-of-distribution inputs below the data,
 where the maximum probability of a plain softmax fails (in
 :ref:`sphx_glr_auto_examples_plot_variational_classification.py`, it is exactly 1 on
-most of the data and on every point outside it, an AUROC of 0.51):
+most of the data and on every point outside it, no better than chance):
 
 * the discriminative head's ``epistemic_stddev``, the distance from one ellipsoid around
   the training features. It needs enough features: with 16 features it missed points
@@ -232,8 +232,8 @@ Regression
 
 In :ref:`sphx_glr_auto_examples_plot_variational_last_layer.py`, the variational head
 and a :class:`~kleros.layers.BayesianLinear` last layer agree with a plain head near the
-data and widen beyond it (90 % widths 0.88 and 0.74 against 0.08); the variational head
-does it in one pass.
+data and widen beyond it, where the plain head stays narrow and confidently wrong; the
+variational head does it in one pass.
 
 Costs and limits
 ----------------

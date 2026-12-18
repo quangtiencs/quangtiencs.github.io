@@ -197,9 +197,9 @@ items whose cosine exceeds a radius, chosen in one of three ways:
  .. code-block:: none
 
     candidate set         coverage  mean size  median size
-    one cosine radius        0.895        763          740
-    90% cap of the head      0.800        397           66
-    cap, calibrated          0.896        686          140
+    one cosine radius        0.894        756          730
+    90% cap of the head      0.800        398           65
+    cap, calibrated          0.893        687          140
 
 
 
@@ -305,7 +305,7 @@ coverage allows: its set holds 3 images, and the true one ranks 16th.
 
 
 .. image-sg:: /auto_examples/images/sphx_glr_plot_embedding_retrieval_002.png
-   :alt: query, item, calibrated set: 1583 images; the item ranks 250, calibrated set: 232 images; the item ranks 67, calibrated set: 3 images; the item ranks 16, calibrated set: 1 image; the item ranks 1
+   :alt: query, item, calibrated set: 1585 images; the item ranks 254, calibrated set: 223 images; the item ranks 64, calibrated set: 3 images; the item ranks 19, calibrated set: 1 image; the item ranks 1
    :srcset: /auto_examples/images/sphx_glr_plot_embedding_retrieval_002.png
    :class: sphx-glr-single-img
 
@@ -316,7 +316,7 @@ coverage allows: its set holds 3 images, and the true one ranks 16th.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.995 seconds)
+   **Total running time of the script:** (0 minutes 10.377 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_embedding_retrieval.py:

@@ -60,6 +60,14 @@ These words have one meaning everywhere in the code and the documentation (``SPE
       layer never stretches distances by more than ``coeff``. It has no posterior: not
       a :term:`Bayesian module`. See :ref:`spectral`.
 
+   almost-orthogonal layer
+      A drop-in replacement for ``nn.Linear``, ``nn.Conv1d`` or ``nn.Conv2d`` that
+      rescales each input column (channel) of its weight by a closed form computed from
+      the weight, so that the layer never stretches distances by more than ``coeff``.
+      The bound is a theorem, not an estimate: it holds for every weight and, for a
+      convolution, every input size. It is not a :term:`spectral layer` and has no
+      posterior. See :ref:`spectral-aol`.
+
    last-layer head
       A head that owns the last layer of the network and a posterior over its weights: a
       head and a Bayesian module at once. Its input is the features, not raw, and it

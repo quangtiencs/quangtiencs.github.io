@@ -188,7 +188,7 @@ is the rest. Compositions lie below the diagonal, where the shares sum to at mos
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.541 seconds)
+   **Total running time of the script:** (0 minutes 16.928 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_compositions.py:

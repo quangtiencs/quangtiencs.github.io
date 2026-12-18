@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b52c616d"></script>
+    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.20.0" />
+  <meta name="docsearch:version" content="0.21.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -484,7 +484,7 @@ prior and at large concentrations, also in float32.</p>
 </section>
 <section id="information-bottleneck">
 <h2>Information bottleneck<a class="headerlink" href="#information-bottleneck" title="Link to this heading">#</a></h2>
-<p>A classifier can be given a code too. The variational information bottleneck (VIB) <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>
+<p>A classifier can be given a code too. The variational information bottleneck (VIB) <a class="footnote-reference brackets" href="#id5" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>
 puts a code <span class="math notranslate nohighlight">\(z\)</span> between the network and the classifier, predicts the label from a
 sample of <span class="math notranslate nohighlight">\(q(z \mid x)\)</span>, and adds <span class="math notranslate nohighlight">\(\beta\)</span> times the <strong>rate</strong>
 <span class="math notranslate nohighlight">\(\mathrm{KL}(q(z \mid x) \,\|\, m(z))\)</span>, which bounds how much of the input the code
@@ -493,20 +493,62 @@ keeps. It needs no layer of its own: the code is an
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a> head, and a learned marginal <span class="math notranslate nohighlight">\(m(z)\)</span>
 a <a class="reference internal" href="../api/generated/kleros.layers.MixtureMultivariateNormalDiag.html#kleros.layers.MixtureMultivariateNormalDiag" title="kleros.layers.MixtureMultivariateNormalDiag"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixtureMultivariateNormalDiag</span></code></a> whose raw vector is a parameter
 of the network.</p>
-<p>The rate is also a score of unfamiliar inputs <a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, but only against a learned marginal:
+<p>The rate is also a score of unfamiliar inputs <a class="footnote-reference brackets" href="#id6" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, but only against a learned marginal:
 against <span class="math notranslate nohighlight">\(N(0, I)\)</span> the codes of unfamiliar inputs fall near the origin, where the
 rate is low. Against a mixture with weights <span class="math notranslate nohighlight">\(w_k\)</span> and components <span class="math notranslate nohighlight">\(m_k\)</span>, the
 closed-form bound <span class="math notranslate nohighlight">\(-\log \sum_k w_k e^{-\mathrm{KL}(q \,\|\, m_k)}\)</span> is a
 deterministic score that an exported graph can serve, and it separates unfamiliar inputs
 better than a sampled estimate of the rate. Predict with the mean code: averaging the
 predictions of sampled codes is worse calibrated.</p>
-<figure class="align-center" id="id5">
+<figure class="align-center" id="id9">
 <a class="reference external image-reference" href="../auto_examples/plot_information_bottleneck.html"><img alt="../_images/sphx_glr_plot_information_bottleneck_001.png" src="../_images/sphx_glr_plot_information_bottleneck_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">The rate against a learned mixture separates unseen images about as well as the
 feature density of the generative head; against <span class="math notranslate nohighlight">\(N(0, I)\)</span> it points the
-wrong way (<a class="reference internal" href="../auto_examples/plot_information_bottleneck.html#sphx-glr-auto-examples-plot-information-bottleneck-py"><span class="std std-ref">Keep only what predicts the label: a variational information bottleneck</span></a>).</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+wrong way (<a class="reference internal" href="../auto_examples/plot_information_bottleneck.html#sphx-glr-auto-examples-plot-information-bottleneck-py"><span class="std std-ref">Keep only what predicts the label: a variational information bottleneck</span></a>).</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="identifiable-codes">
+<h2>Identifiable codes<a class="headerlink" href="#identifiable-codes" title="Link to this heading">#</a></h2>
+<p>With the prior <span class="math notranslate nohighlight">\(N(0, I)\)</span>, any rotation of the code fits the data as well as the
+code itself, so the coordinates of a VAE’s code are mixtures of the factors that
+generated the data. The identifiable VAE (iVAE) <a class="footnote-reference brackets" href="#id7" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> conditions the prior on an
+observed auxiliary variable <span class="math notranslate nohighlight">\(u\)</span>, such as a segment, a room or a window of time:
+<span class="math notranslate nohighlight">\(p(z \mid u) = \prod_i N(z_i; \mu_i(u), \sigma_i^2(u))\)</span>. When the means and
+variances change with <span class="math notranslate nohighlight">\(u\)</span> in enough different ways, the factors are recovered up
+to a permutation and a transformation of each coordinate. It needs no layer of its own:
+the encoder sees <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(u\)</span> and ends in
+<a class="reference internal" href="../api/generated/kleros.layers.MultivariateNormalTriL.html#kleros.layers.MultivariateNormalTriL" title="kleros.layers.MultivariateNormalTriL"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultivariateNormalTriL</span></code></a>, the prior is an
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentNormal.html#kleros.layers.IndependentNormal" title="kleros.layers.IndependentNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNormal</span></code></a> head on an <code class="docutils literal notranslate"><span class="pre">nn.Embedding</span></code> of <span class="math notranslate nohighlight">\(u\)</span>, and
+its <code class="docutils literal notranslate"><span class="pre">scale</span></code> becomes the diagonal of the prior’s <code class="docutils literal notranslate"><span class="pre">scale_tril</span></code>, so that
+<code class="docutils literal notranslate"><span class="pre">kl_divergence</span></code> compares two parameter sets of the same head.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">latent</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">MultivariateNormalTriL</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">prior_head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">prior</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">n_segments</span><span class="p">,</span> <span class="n">prior_head</span><span class="o">.</span><span class="n">input_size</span><span class="p">),</span> <span class="n">prior_head</span><span class="p">)</span>
+
+<span class="n">q</span> <span class="o">=</span> <span class="n">encoder</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">one_hot</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">n_segments</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()],</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">prior</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"loc"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="s2">"loc"</span><span class="p">],</span> <span class="s2">"scale_tril"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">diag_embed</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">])}</span>
+<span class="n">kl</span> <span class="o">=</span> <span class="n">latent</span><span class="o">.</span><span class="n">kl_divergence</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A diagonal posterior also rewards a decoder whose directions are orthogonal <a class="footnote-reference brackets" href="#id8" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>; on
+the gallery’s toy data, over three seeds, it recovered the factors less well than a
+full posterior. The decoder’s noise is fixed at the noise of the data, as in the paper:
+with a learned scale, one of the three seeds failed to recover them. The ELBO has
+local optima.
+Where the distributions of <span class="math notranslate nohighlight">\(z\)</span> under different values of <span class="math notranslate nohighlight">\(u\)</span> barely
+overlap, the code of each value can be flipped or swapped on its own at almost no cost
+in likelihood, so the factors are not pinned down there.</p>
+<figure class="align-center" id="id10">
+<a class="reference external image-reference" href="../auto_examples/plot_identifiable_vae.html"><img alt="../_images/sphx_glr_plot_identifiable_vae_001.png" src="../_images/sphx_glr_plot_identifiable_vae_001.png" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sources in ten segments, their nonlinear mixture, and the codes of an iVAE and a
+VAE: the iVAE gives back the sources, the VAE a rotated and bent copy
+(<a class="reference internal" href="../auto_examples/plot_identifiable_vae.html#sphx-glr-auto-examples-plot-identifiable-vae-py"><span class="std std-ref">Identifiable VAE: recovering the true factors with an auxiliary variable</span></a>).</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -521,28 +563,38 @@ so they can enter a loss. Quantiles of counts are whole numbers and have no grad
 <a class="reference internal" href="../api/generated/kleros.serving.export_pt2.html#kleros.serving.export_pt2" title="kleros.serving.export_pt2"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.export_pt2()</span></code></a>: the encoder serves the posterior’s mean and quantiles, the
 decoder generates data from codes that the caller draws from the prior.</p></li>
 </ul>
-<figure class="align-center" id="id6">
+<figure class="align-center" id="id11">
 <a class="reference external image-reference" href="../auto_examples/plot_vae.html"><img alt="../_images/sphx_glr_plot_vae_001.png" src="../_images/sphx_glr_plot_vae_001.png" />
 </a>
 <figcaption>
 <p><span class="caption-text">A decoder with a learned scale covers 90 % of the data where the noise is small and where
 it is large; the squared-error decoder is too wide everywhere
-(<a class="reference internal" href="../auto_examples/plot_vae.html#sphx-glr-auto-examples-plot-vae-py"><span class="std std-ref">Variational autoencoder with a distribution head</span></a>).</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+(<a class="reference internal" href="../auto_examples/plot_vae.html#sphx-glr-auto-examples-plot-vae-py"><span class="std std-ref">Variational autoencoder with a distribution head</span></a>).</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id3" role="doc-footnote">
+<aside class="footnote brackets" id="id5" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>Alemi, A. A., Fischer, I., Dillon, J. V. and Murphy, K. (2017). Deep variational
 information bottleneck. ICLR. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1612.00410">arXiv:1612.00410</a></p>
 </aside>
-<aside class="footnote brackets" id="id4" role="doc-footnote">
+<aside class="footnote brackets" id="id6" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
 <p>Alemi, A. A., Fischer, I. and Dillon, J. V. (2018). Uncertainty in the
 variational information bottleneck. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1807.00906">arXiv:1807.00906</a></p>
+</aside>
+<aside class="footnote brackets" id="id7" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Khemakhem, I., Kingma, D. P., Monti, R. P. and Hyvärinen, A. (2020). Variational
+autoencoders and nonlinear ICA: a unifying framework. AISTATS. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1907.04809">arXiv:1907.04809</a></p>
+</aside>
+<aside class="footnote brackets" id="id8" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p>Rolínek, M., Zietlow, D. and Martius, G. (2019). Variational autoencoders pursue
+PCA directions (by accident). CVPR. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1812.06775">arXiv:1812.06775</a></p>
 </aside>
 </aside>
 </section>
@@ -598,6 +650,7 @@ variational information bottleneck. <a class="extlink-arxiv reference external" 
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standardisation">Standardisation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-heads">Which heads</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#information-bottleneck">Information bottleneck</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identifiable-codes">Identifiable codes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
@@ -625,8 +678,8 @@ variational information bottleneck. <a class="extlink-arxiv reference external" 
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -659,7 +712,7 @@ variational information bottleneck. <a class="extlink-arxiv reference external" 
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

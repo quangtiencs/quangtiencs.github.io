@@ -172,7 +172,7 @@ Training curves and a reliability diagram
 
  .. code-block:: none
 
-    ECE 0.0026, perfectly calibrated on this sample 0.0032
+    ECE 0.0026, perfectly calibrated on this sample 0.0031
 
 
 
@@ -249,8 +249,8 @@ balanced one, with no offset and a larger gain.
 
  .. code-block:: none
 
-    offset +0, base rate 0.50: T = 1.61, test NLL 0.3904 -> 0.3636, ECE 0.0443 -> 0.0170 (perfectly calibrated: 0.0056)
-    offset -4, base rate 0.08: T = 2.29, test NLL 0.2725 -> 0.2406, ECE 0.0339 -> 0.0626 (perfectly calibrated: 0.0039)
+    offset +0, base rate 0.50: T = 1.60, test NLL 0.3890 -> 0.3631, ECE 0.0435 -> 0.0167 (perfectly calibrated: 0.0055)
+    offset -4, base rate 0.08: T = 2.35, test NLL 0.2742 -> 0.2357, ECE 0.0270 -> 0.0538 (perfectly calibrated: 0.0038)
 
 
 
@@ -302,7 +302,7 @@ reliability diagram after the fit, never only the NLL.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.224 seconds)
+   **Total running time of the script:** (0 minutes 4.004 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_binary_calibration.py:

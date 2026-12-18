@@ -20,6 +20,176 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A change of an input too small for a person to notice can flip the prediction of a classifier. Such changes are found by an attack, a search for the change that hurts the prediction most. When an attack finds none, that is reassuring, but it proves nothing: a stronger attack might succeed. This example shows how to get a guarantee instead: for each input, a radius within which no change at all, found or not, can flip the prediction.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_certified_robustness_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_certified_robustness`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Certified robustness with almost-orthogonal layers</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are 4,406 people aged 66 or more, covered by Medicare, from the US National Medical Expenditure Survey of 1987-88 (Deb and Trivedi [2]_; the NMES1988 data of the R package AER). The target is the number of visits to a physician&#x27;s office. Its mean is 5.8, but 683 people (15.5 %) never went: more zeros than a Poisson count of that mean allows.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_doctor_visits_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_doctor_visits`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Doctor visits: zero-inflated Poisson against the published count models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) learns a code z for each sample x, but not the code: with the prior N(0, I), any rotation of the code, followed by a decoder that undoes it, fits the data equally well. The coordinates of the code are then mixtures of the factors that generated the data, and no amount of data fixes this.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_identifiable_vae_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_identifiable_vae`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Identifiable VAE: recovering the true factors with an auxiliary variable</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_survival_times_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_survival_times`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Right-censored times: the censored likelihood against two naive fits</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A classifier that says &quot;I am not sure&quot; can mean two things. The input may lie between two classes, where the labels themselves overlap: the uncertainty is aleatoric, and more data would not remove it. Or the input may be unlike anything in the training data: the uncertainty is epistemic, and the prediction should not be trusted at all. SparseGPClassificationCategorical serves the two separately, from one deterministic forward pass: the predictive entropy, high for both, and the feature_log_density of the features, low only for unfamiliar inputs.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_sparse_gp_classification_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_sparse_gp_classification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Unfamiliar or ambiguous? A sparse GP classifier</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are 6,497 wines, each with eleven measurements from a laboratory (acidity, sugar, sulphates, alcohol, ...) and a sensory quality grade from 3 to 9, the median of at least three assessors (Cortez et al., 2009; UCI Machine Learning Repository, CC BY 4.0). The grades are ordered and very unequal: grades 5 and 6 hold three wines out of four, grade 9 only five.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_ordered_classes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_ordered_classes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Ordered classes from few labels: ordinal against categorical and normal heads</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A fair comparison of Kleros&#x27;s classifiers across four 2-D binary classification tasks, modelled on scikit-learn&#x27;s classifier comparison. Every model uses its idiomatic Kleros architecture, trains with torch.optim.Adam, stops early on the validation negative log likelihood (NLL), and is evaluated on 1 000 held-out in-distribution test points plus 1 000 out-of-distribution (OOD) points sampled in a ring outside the data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_classifier_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_classifier_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier comparison</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The data are the hourly rentals of a bike-sharing system over two years, 17,379 hours, with the hour, the day, the season and the weather (Fanaee-T and Gama, 2013; UCI Machine Learning Repository, CC BY 4.0). Counts vary far more than a Poisson model allows: the variance is 174 times the mean, and the hour and the weather explain only part of it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_overdispersed_counts_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_overdispersed_counts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial, checked with the PIT</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Brownlee&#x27;s stack loss data are 21 days of operation of a plant that oxidises ammonia to nitric acid: the air flow, the temperature of the cooling water, the concentration of the acid, and the percentage of ammonia lost through the stack (``stackloss`` in R). They are a classic test of robust regression, because a few days fit the plane of the others badly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_stack_loss_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_stack_loss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stack loss: how heavy are the tails? Student's t and skew-t profiles</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Retrieval compares a query&#x27;s embedding with the normalised embeddings of a catalog, by cosine. A query that shows only part of an item pins its embedding down less well than a complete one, but a plain embedding is a single point and says nothing about it. With kleros.layers.VonMisesFisher the network predicts a distribution over the item&#x27;s embedding: loc, the embedding itself, and a concentration that falls when the query is vague. Its density stays positive opposite loc, so it is the likelihood of observed directions: it is trained with the negative log-likelihood of the catalog embeddings. Here a query shows the top rows of a Fashion-MNIST image, from 2 to all 28, and must find that image among the 10 000 test images. Each query returns a candidate set that should hold the true image 90 % of the time, and three ways of choosing it are compared.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_embedding_retrieval_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_embedding_retrieval`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="An angle has no ends: 179 degrees is next to -179 degrees. The data are hourly readings of a weather station from 2009 to 2016, 70,000 hours (Max Planck Institute for Biogeochemistry, Jena; CC BY 4.0). The task is the wind direction one hour ahead, from the direction, speed, pressure, temperature and humidity now and the time of day and year. Written as an angle in (-\pi, \pi], the most frequent directions, from the south-west, lie right at the cut.">
 
 .. only:: html
@@ -105,23 +275,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A fair comparison of Kleros&#x27;s classifiers across four 2-D binary classification tasks, modelled on scikit-learn&#x27;s classifier comparison. Every model uses its idiomatic Kleros architecture, trains with torch.optim.Adam, stops early on the validation negative log likelihood (NLL), and is evaluated on 1 000 held-out in-distribution test points plus 1 000 out-of-distribution (OOD) points sampled in a ring outside the data.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_classifier_comparison_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_classifier_comparison`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Classifier comparison</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="The land of a region splits into forest, farmland and urban area: three positive shares that sum to 1. Independent beta heads, one per share, can describe each share on its own, but their samples do not sum to 1, and they miss that the shares compete: more forest means less of the rest. Any statement about several shares at once, such as the gap between forest and farmland, comes out wrong. kleros.layers.Dirichlet models the shares jointly, on the simplex.">
 
 .. only:: html
@@ -151,40 +304,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Directions on the sphere: von Mises-Fisher against power spherical</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The data are 4,406 people aged 66 or more, covered by Medicare, from the US National Medical Expenditure Survey of 1987-88 (Deb and Trivedi [2]_; the NMES1988 data of the R package AER). The target is the number of visits to a physician&#x27;s office. Its mean is 5.8, but 683 people (15.5 %) never went: more zeros than a Poisson count of that mean allows.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_doctor_visits_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_doctor_visits`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Doctor visits: zero-inflated Poisson against the published count models</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Retrieval compares a query&#x27;s embedding with the normalised embeddings of a catalog, by cosine. A query that shows only part of an item pins its embedding down less well than a complete one, but a plain embedding is a single point and says nothing about it. With kleros.layers.VonMisesFisher the network predicts a distribution over the item&#x27;s embedding: loc, the embedding itself, and a concentration that falls when the query is vague. Its density stays positive opposite loc, so it is the likelihood of observed directions: it is trained with the negative log-likelihood of the catalog embeddings. Here a query shows the top rows of a Fashion-MNIST image, from 2 to all 28, and must find that image among the 10 000 test images. Each query returns a candidate set that should hold the true image 90 % of the time, and three ways of choosing it are compared.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_embedding_retrieval_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_embedding_retrieval`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Uncertain embeddings: retrieval sets from a von Mises-Fisher head</div>
     </div>
 
 
@@ -377,40 +496,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="The data are 6,497 wines, each with eleven measurements from a laboratory (acidity, sugar, sulphates, alcohol, ...) and a sensory quality grade from 3 to 9, the median of at least three assessors (Cortez et al., 2009; UCI Machine Learning Repository, CC BY 4.0). The grades are ordered and very unequal: grades 5 and 6 hold three wines out of four, grade 9 only five.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_ordered_classes_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_ordered_classes`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Ordered classes from few labels: ordinal against categorical and normal heads</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The data are the hourly rentals of a bike-sharing system over two years, 17,379 hours, with the hour, the day, the season and the weather (Fanaee-T and Gama, 2013; UCI Machine Learning Repository, CC BY 4.0). Counts vary far more than a Poisson model allows: the variance is 174 times the mean, and the hour and the weather explain only part of it.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_overdispersed_counts_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_overdispersed_counts`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Overdispersed counts: Poisson against negative binomial, checked with the PIT</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Insurance-like amounts: positive, right-skewed, in the thousands, with a spread that grows with the level. Three heads for positive targets compete. The gamma and Weibull heads are scale-only: estimate_target_stats_ divides by the mean amount and never shifts y, so the network works with numbers of order one while y stays positive.">
 
 .. only:: html
@@ -479,23 +564,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A classifier that says &quot;I am not sure&quot; can mean two things. The input may lie between two classes, where the labels themselves overlap: the uncertainty is aleatoric, and more data would not remove it. Or the input may be unlike anything in the training data: the uncertainty is epistemic, and the prediction should not be trusted at all. SparseGPClassificationCategorical serves the two separately, from one deterministic forward pass: the predictive entropy, high for both, and the feature_log_density of the features, low only for unfamiliar inputs.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_sparse_gp_classification_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_sparse_gp_classification`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Unfamiliar or ambiguous? A sparse GP classifier</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="A regression model is asked about inputs it has never seen: between two clusters of training data, or far beyond them. Its prediction there is a guess, and a downstream user needs to know. SparseGPRegressionNormal replaces the last layer by a Gaussian process on the features. Its epistemic uncertainty grows with the distance from the training features in every direction, and it serves an ood_score in [0, 1] from the same forward pass: 0 on the data, 1 where only the prior remains.">
 
 .. only:: html
@@ -542,40 +610,6 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">A shape outside every family: the spline quantile head</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="Brownlee&#x27;s stack loss data are 21 days of operation of a plant that oxidises ammonia to nitric acid: the air flow, the temperature of the cooling water, the concentration of the acid, and the percentage of ammonia lost through the stack (``stackloss`` in R). They are a classic test of robust regression, because a few days fit the plane of the others badly.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_stack_loss_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_stack_loss`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Stack loss: how heavy are the tails? Student's t and skew-t profiles</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored.">
-
-.. only:: html
-
-  .. image:: /auto_examples/images/thumb/sphx_glr_plot_survival_times_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/plot_survival_times`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Right-censored times: the censored likelihood against two naive fits</div>
     </div>
 
 
@@ -657,16 +691,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. toctree::
    :hidden:
 
+   /auto_examples/plot_certified_robustness
+   /auto_examples/plot_doctor_visits
+   /auto_examples/plot_identifiable_vae
+   /auto_examples/plot_survival_times
+   /auto_examples/plot_sparse_gp_classification
+   /auto_examples/plot_ordered_classes
+   /auto_examples/plot_classifier_comparison
+   /auto_examples/plot_overdispersed_counts
+   /auto_examples/plot_stack_loss
+   /auto_examples/plot_embedding_retrieval
    /auto_examples/plot_angles
    /auto_examples/plot_bayesian_regression
    /auto_examples/plot_beta_regression
    /auto_examples/plot_binary_calibration
    /auto_examples/plot_censored_targets
-   /auto_examples/plot_classifier_comparison
    /auto_examples/plot_compositions
    /auto_examples/plot_directions
-   /auto_examples/plot_doctor_visits
-   /auto_examples/plot_embedding_retrieval
    /auto_examples/plot_exposure
    /auto_examples/plot_heavy_tails
    /auto_examples/plot_histogram
@@ -678,18 +719,13 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_numerical_accuracy
    /auto_examples/plot_numerical_embeddings
    /auto_examples/plot_onnx_export
-   /auto_examples/plot_ordered_classes
-   /auto_examples/plot_overdispersed_counts
    /auto_examples/plot_positive_targets
    /auto_examples/plot_random_fourier_features
    /auto_examples/plot_serving_formats
    /auto_examples/plot_skewed_noise
-   /auto_examples/plot_sparse_gp_classification
    /auto_examples/plot_sparse_gp_regression
    /auto_examples/plot_spectral_features
    /auto_examples/plot_spline_quantile
-   /auto_examples/plot_stack_loss
-   /auto_examples/plot_survival_times
    /auto_examples/plot_vae
    /auto_examples/plot_variational_classification
    /auto_examples/plot_variational_last_layer

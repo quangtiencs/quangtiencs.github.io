@@ -219,9 +219,9 @@ At 500 labels the NLL is also kept per grade.
 
  .. code-block:: none
 
-      250 wines: Ordinal 1.66, Categorical 5.52, Normal 3.75
-      500 wines: Ordinal 1.36, Categorical 2.77, Normal 2.78
-     1000 wines: Ordinal 1.16, Categorical 1.42, Normal 1.74
+      250 wines: Ordinal 1.66, Categorical 5.52, Normal 3.52
+      500 wines: Ordinal 1.36, Categorical 2.77, Normal 2.71
+     1000 wines: Ordinal 1.16, Categorical 1.42, Normal 1.73
      2000 wines: Ordinal 1.08, Categorical 1.13, Normal 1.24
      4872 wines: Ordinal 1.05, Categorical 1.04, Normal 1.06
 
@@ -279,7 +279,7 @@ rare grades borrow strength from their neighbours.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.561 seconds)
+   **Total running time of the script:** (0 minutes 36.982 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_ordered_classes.py:

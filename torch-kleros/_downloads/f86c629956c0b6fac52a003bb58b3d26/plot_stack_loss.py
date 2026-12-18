@@ -225,6 +225,7 @@ with torch.no_grad():
         f"skew-t asymmetry at nu = {best['skew-t']:.2f}: {float(skew_params['asymmetry'][0]):.3f}"
     )
     print(f"skew-t minus Student's t log-likelihood: {skew_ll - t_ll:.3f}")
+    print(f"Student's t minus normal log-likelihood: {t_ll - normal_ll:.3f}")
     print(f"learned df: nu = {float(learned.df):.3f}, log-likelihood {learned_ll:.3f}")
     print(f"{'coefficient':12} {'normal':>8} {'t':>8} {'skew-t':>8}")
     labels = ["intercept", "air flow", "water temp", "acid conc"]
@@ -245,7 +246,7 @@ with torch.no_grad():
 # skew-t adds 0.05 to Student's t with one more distribution parameter, an asymmetry
 # of 1.11: these data show heavy tails rather than skewness. Above
 # :math:`\nu \approx 10` the best interior skew-t fit switches to a second mode,
-# left-skewed with an asymmetry near 0.64, which makes the kink in its profile.
+# skewed to the left (an asymmetry below 1), which makes the kink in its profile.
 # ``IndependentStudentTLearnedDf`` runs into its floor of :math:`\nu = 2`, where its
 # log-likelihood is the profile's.
 #

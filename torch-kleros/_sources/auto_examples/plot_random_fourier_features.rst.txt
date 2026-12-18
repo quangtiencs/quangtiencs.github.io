@@ -90,9 +90,9 @@ of outputs.
 
  .. code-block:: none
 
-       16 outputs: largest error 0.278
-      128 outputs: largest error 0.058
-     1024 outputs: largest error 0.027
+       16 outputs: largest error 0.254
+      128 outputs: largest error 0.178
+     1024 outputs: largest error 0.046
 
 
 
@@ -297,10 +297,10 @@ standard deviation near the data, in the gap and beyond the data.
 
  .. code-block:: none
 
-    variational: test NLL 0.52; epistemic stddev near the data 0.04, in the gap 0.10, beyond the data 0.44; gap / data 3
-    random Fourier features: test NLL -0.69; epistemic stddev near the data 0.05, in the gap 0.39, beyond the data 1.68; gap / data 8
-    sparse GP: test NLL -0.47; epistemic stddev near the data 0.08, in the gap 0.63, beyond the data 2.90; gap / data 8
-    lengthscale after training: 5.4
+    variational: test NLL -0.57; epistemic stddev near the data 0.03, in the gap 0.10, beyond the data 0.43; gap / data 3
+    random Fourier features: test NLL -0.69; epistemic stddev near the data 0.06, in the gap 0.45, beyond the data 1.85; gap / data 8
+    sparse GP: test NLL -0.51; epistemic stddev near the data 0.08, in the gap 0.58, beyond the data 2.95; gap / data 7
+    lengthscale after training: 5.3
     trained weights of the layer: ['lengthscale_rho']
 
 
@@ -334,7 +334,7 @@ and nothing is drawn at prediction time.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.665 seconds)
+   **Total running time of the script:** (0 minutes 19.883 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_random_fourier_features.py:

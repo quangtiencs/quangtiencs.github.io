@@ -241,7 +241,7 @@ features, which is its score for unfamiliar inputs.
 
  .. code-block:: none
 
-    /Users/quangtiencs/Github/torch-kleros/examples/plot_information_bottleneck.py:164: UserWarning: VariationalDiscriminativeClassificationCategorical(in_features=512, event_shape=(), num_categories=10): prior_scale=0.0442 gives a prior predictive spread of 0.0547 target spreads on this batch, where about 1 is expected; prior_scale=None (1/sqrt(in_features)) assumes features of order 1 per dimension. Pass prior_scale≈0.808, or rescale the features (design 0002, E1)
+    /Users/tienlequang/torch-kleros/examples/plot_information_bottleneck.py:164: UserWarning: VariationalDiscriminativeClassificationCategorical(in_features=512, event_shape=(), num_categories=10): prior_scale=0.0442 gives a prior predictive spread of 0.0547 target spreads on this batch, where about 1 is expected; prior_scale=None (1/sqrt(in_features)) assumes features of order 1 per dimension. Pass prior_scale≈0.808, or rescale the features (design 0002, E1)
       fit(lambda x, y: disc_loss(disc_model(x), y), disc_model.parameters())
 
 
@@ -313,13 +313,13 @@ prediction is one deterministic pass, which is what an exported graph serves.
  .. code-block:: none
 
     model                        accuracy     NLL     ECE
-    plain softmax                  0.9757  0.0820  0.0084
+    plain softmax                  0.9766  0.0766  0.0092
     discriminative head            0.9765  0.0778  0.0040
     generative head                0.9798  0.0711  0.0056
-    VIB, N(0, I), mean code        0.9788  0.0750  0.0046
-    VIB, N(0, I), 12 codes         0.9779  0.2043  0.1243
-    VIB, mixture, mean code        0.9791  0.0796  0.0042
-    VIB, mixture, 12 codes         0.9781  0.1142  0.0426
+    VIB, N(0, I), mean code        0.9783  0.0785  0.0046
+    VIB, N(0, I), 12 codes         0.9775  0.2006  0.1186
+    VIB, mixture, mean code        0.9776  0.0848  0.0055
+    VIB, mixture, 12 codes         0.9773  0.1155  0.0394
 
 
 
@@ -380,13 +380,13 @@ the wrong way.
  .. code-block:: none
 
     score                                   AUROC
-    plain softmax, max prob                 0.845
+    plain softmax, max prob                 0.857
     discriminative head, -epistemic std     0.831
     generative head, feature density        0.937
-    VIB, N(0, I), -rate                     0.270
-    VIB, mixture, -rate at the mean code    0.665
-    VIB, mixture, -rate of 12 codes         0.933
-    VIB, mixture, -rate bound               0.945
+    VIB, N(0, I), -rate                     0.259
+    VIB, mixture, -rate at the mean code    0.604
+    VIB, mixture, -rate of 12 codes         0.920
+    VIB, mixture, -rate bound               0.939
 
 
 
@@ -470,7 +470,7 @@ What the comparison shows
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 53.890 seconds)
+   **Total running time of the script:** (1 minutes 12.920 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_information_bottleneck.py:

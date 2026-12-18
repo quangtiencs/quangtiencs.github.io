@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b52c616d"></script>
+    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.20.0" />
+  <meta name="docsearch:version" content="0.21.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -414,6 +414,9 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.SpectralConv2d.html">kleros.layers.SpectralConv2d</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.SpectralBatchNorm1d.html">kleros.layers.SpectralBatchNorm1d</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.SpectralBatchNorm2d.html">kleros.layers.SpectralBatchNorm2d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.AOLLinear.html">kleros.layers.AOLLinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.AOLConv1d.html">kleros.layers.AOLConv1d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.AOLConv2d.html">kleros.layers.AOLConv2d</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.LinearEmbeddings.html">kleros.layers.LinearEmbeddings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.LinearReLUEmbeddings.html">kleros.layers.LinearReLUEmbeddings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/kleros.layers.PeriodicEmbeddings.html">kleros.layers.PeriodicEmbeddings</a></li>
@@ -726,8 +729,9 @@ so files can be split without changing import paths.</p>
 </table>
 </div>
 </section>
-<section id="spectral-layers">
-<h2>Spectral layers<a class="headerlink" href="#spectral-layers" title="Link to this heading">#</a></h2>
+<section id="spectral-and-almost-orthogonal-layers">
+<h2>Spectral and almost-orthogonal layers<a class="headerlink" href="#spectral-and-almost-orthogonal-layers" title="Link to this heading">#</a></h2>
+<p>Drop-in layers whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>. See <a class="reference internal" href="../user_guide/spectral.html#spectral"><span class="std std-ref">Spectral layers</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralLinear.html#kleros.layers.SpectralLinear" title="kleros.layers.SpectralLinear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralLinear</span></code></a></p></td>
@@ -744,6 +748,15 @@ so files can be split without changing import paths.</p>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.SpectralBatchNorm2d.html#kleros.layers.SpectralBatchNorm2d" title="kleros.layers.SpectralBatchNorm2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpectralBatchNorm2d</span></code></a></p></td>
 <td><p>Batch normalisation of images whose <code class="docutils literal notranslate"><span class="pre">eval</span></code>-mode slope is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.AOLLinear.html#kleros.layers.AOLLinear" title="kleros.layers.AOLLinear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AOLLinear</span></code></a></p></td>
+<td><p>Linear layer whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>, by a closed form.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/kleros.layers.AOLConv1d.html#kleros.layers.AOLConv1d" title="kleros.layers.AOLConv1d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AOLConv1d</span></code></a></p></td>
+<td><p>1-D convolution whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>, by a closed form.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/kleros.layers.AOLConv2d.html#kleros.layers.AOLConv2d" title="kleros.layers.AOLConv2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AOLConv2d</span></code></a></p></td>
+<td><p>2-D convolution whose Lipschitz constant is at most <code class="docutils literal notranslate"><span class="pre">coeff</span></code>, by a closed form.</p></td>
 </tr>
 </tbody>
 </table>
@@ -916,7 +929,7 @@ integrates over the posterior of their weights. See <a class="reference internal
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution-heads">Distribution heads</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bayesian-modules">Bayesian modules</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-layers">Spectral layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-and-almost-orthogonal-layers">Spectral and almost-orthogonal layers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-embeddings">Numerical embeddings</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#random-features">Random features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ensemble-layers">Ensemble layers</a></li>
@@ -948,8 +961,8 @@ integrates over the posterior of their weights. See <a class="reference internal
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -982,7 +995,7 @@ integrates over the posterior of their weights. See <a class="reference internal
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

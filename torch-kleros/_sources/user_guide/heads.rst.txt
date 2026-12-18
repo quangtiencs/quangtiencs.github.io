@@ -397,7 +397,8 @@ standardised as for the Poisson head. Its cdf is the ONNX-safe incomplete beta f
    :align: center
 
    Hourly rentals of a bike-sharing system: the PIT of held-out hours is U-shaped under
-   the Poisson head, whose 90 % intervals cover 58 % of them, and flat under the negative
+   the Poisson head, whose nominal 90 % intervals cover little more than half of them,
+   and flat under the negative
    binomial head (:ref:`sphx_glr_auto_examples_plot_overdispersed_counts.py`).
 
 .. _heads-bernoulli:
@@ -489,7 +490,8 @@ likelihood (:ref:`training-crps`).
    :align: center
 
    Wine quality grades: with all 4,872 labels the three heads are close; with 250, the
-   ordinal head's test NLL is 1.7 against 5.5 (categorical) and 3.8 (normal). Per grade,
+   ordinal head's test NLL is far below those of the categorical and normal heads. Per
+   grade,
    at 500 labels, the gap is largest on the rare grades
    (:ref:`sphx_glr_auto_examples_plot_ordered_classes.py`).
 

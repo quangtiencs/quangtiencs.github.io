@@ -42,11 +42,12 @@ after ``nn.Flatten``.
 In :ref:`sphx_glr_auto_examples_plot_numerical_embeddings.py`, the same MLP and
 :class:`~kleros.layers.IndependentNormal` head learn a target with a fast sine of one
 feature, a step in another and the square root of a skewed third. With default arguments
-and early stopping, the test NLL is 0.96 for plain features, 0.29 behind
-:class:`~kleros.layers.LinearReLUEmbeddings`, 0.35 behind
-:class:`~kleros.layers.PeriodicEmbeddings` and 0.23 behind
-:class:`~kleros.layers.PiecewiseLinearEmbeddings`; the oracle reaches 0.13. The plain
-MLP cuts the troughs of the sine and drifts away at the edge of its range.
+and early stopping, the test NLL of plain features is several times that of
+:class:`~kleros.layers.LinearReLUEmbeddings`,
+:class:`~kleros.layers.PeriodicEmbeddings` and
+:class:`~kleros.layers.PiecewiseLinearEmbeddings`, of which the last comes closest to
+the oracle, the model that knows the true noise. The plain MLP cuts the troughs of the
+sine and drifts away at the edge of its range.
 
 The layers
 ----------
