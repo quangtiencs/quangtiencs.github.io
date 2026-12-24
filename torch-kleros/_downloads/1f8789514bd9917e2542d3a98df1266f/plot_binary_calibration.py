@@ -7,10 +7,12 @@ first steps only learning the base rate. ``init_bias_(proj, probs=base_rate)`` s
 there, so training goes straight to the inputs. A reliability diagram then checks that the
 predicted probabilities match the observed frequencies.
 
-A network trained too long on too few rows is overconfident instead. Temperature scaling
-(Guo et al., 2017) divides its logits by one number fitted on held-out rows,
-``head.fit_temperature_``, and fixes that when the classes are balanced; on rare events,
-where the errors are not symmetric around ``P(y = 1) = 0.5``, it cannot.
+A network trained too long on too few rows is overconfident instead.
+``head.fit_calibration_`` recalibrates it on held-out rows. Temperature scaling (Guo et
+al., 2017), its default, divides the logits by one number, and fixes that when the
+classes are balanced; on rare events, where the errors are not symmetric around
+``P(y = 1) = 0.5``, it cannot. Platt scaling (Platt, 1999), ``method="platt"``, adds an
+intercept to the scale, which moves the base rate as well.
 """
 
 # %%
@@ -97,14 +99,15 @@ fig.tight_layout()
 plt.show()
 
 # %%
-# Overconfident after overfitting: temperature scaling
-# ----------------------------------------------------
+# Overconfident after overfitting: temperature and Platt scaling
+# --------------------------------------------------------------
 # The same network, now trained for 1,500 full-batch steps on 1,000 rows only, fits
-# the noise of its training rows and becomes overconfident. Temperature scaling keeps
-# the network and divides the logits by one temperature ``T``, fitted to minimise the
-# NLL of 5,000 held-out rows. ``fit_temperature_`` takes the raw output of the network,
-# here of ``body``, the model without its head. Two tasks: the rare events above, and a
-# balanced one, with no offset and a larger gain.
+# the noise of its training rows and becomes overconfident. Both maps keep the network
+# and are fitted to minimise the NLL of 5,000 held-out rows: temperature scaling divides
+# the logits ``l`` by one temperature ``T``, Platt scaling maps them to ``a l + b``.
+# ``fit_calibration_`` takes the raw output of the network, here of ``body``, the model
+# without its head, so each fit starts from the same logits. Two tasks: the rare events
+# above, and a balanced one, with no offset and a larger gain.
 
 
 def overfit(offset: float, gain: float) -> dict[str, dict[str, torch.Tensor]]:
@@ -122,33 +125,33 @@ def overfit(offset: float, gain: float) -> dict[str, dict[str, torch.Tensor]]:
         optimizer.step()
     x_val, y_val = make_data(5_000, offset, gain)
     x_eval, y_eval = make_data(20_000, offset, gain)
+    out = {}
+    print(f"offset {offset:+.0f}, base rate {y_eval.mean():.2f}")
     with torch.no_grad():
-        # Before and after the fit; the network is the same, only the temperature changes.
-        before = kleros.metrics.reliability(
-            head,
-            head(body(x_eval)),
-            y_eval,
-            n_bins=10,
-            binning="quantile",
-            generator=torch.Generator().manual_seed(0),
-        )
-        nll_before = loss_fn(head(body(x_eval)), y_eval)
-        head.fit_temperature_(body(x_val), y_val)
-        after = kleros.metrics.reliability(
-            head,
-            head(body(x_eval)),
-            y_eval,
-            n_bins=10,
-            binning="quantile",
-            generator=torch.Generator().manual_seed(0),
-        )
-        nll_after = loss_fn(head(body(x_eval)), y_eval)
-    print(
-        f"offset {offset:+.0f}, base rate {y_eval.mean():.2f}: T = {float(head.temperature):.2f}, "
-        f"test NLL {nll_before:.4f} -> {nll_after:.4f}, ECE {before['ece']:.4f} -> "
-        f"{after['ece']:.4f} (perfectly calibrated: {after['ece_reference']:.4f})"
-    )
-    return {"before": before, "after": after}
+        # The network is the same throughout; only the buffers of the head change.
+        for when in ("before", "temperature", "platt"):
+            if when != "before":
+                head.fit_calibration_(body(x_val), y_val, method=when)
+            params = head(body(x_eval))
+            out[when] = kleros.metrics.reliability(
+                head,
+                params,
+                y_eval,
+                n_bins=10,
+                binning="quantile",
+                generator=torch.Generator().manual_seed(0),
+            )
+            fitted = {
+                "before": "",
+                "temperature": f" T = {float(head.temperature):.2f}",
+                "platt": f" a = {float(head.logit_scale):.2f}, b = {float(head.logit_bias):+.2f}",
+            }[when]
+            print(
+                f"  {when:11}{fitted:26} test NLL {loss_fn(params, y_eval):.4f}, "
+                f"ECE {out[when]['ece']:.4f} (perfectly calibrated: "
+                f"{out[when]['ece_reference']:.4f})"
+            )
+    return out
 
 
 tasks = {"balanced classes": (0.0, 1.5), "rare events (8 %)": (-4.0, 1.0)}
@@ -156,23 +159,25 @@ results = {name: overfit(*args) for name, args in tasks.items()}
 
 # %%
 # On the balanced task the fitted temperature is above 1: it softens the probabilities,
-# and the reliability curve moves close to the diagonal. On rare events the test NLL
-# improves, but the calibration error grows. Dividing the logits by ``T`` also divides
-# their offset, the log-odds of the base rate, so the small probabilities rise while
-# those at the top stay too high: one number without an intercept cannot correct errors
-# that are not symmetric around 0.5. The fit minimises the NLL, not the calibration
-# error, and even on balanced classes it need not lower the latter, so check the
-# reliability diagram after the fit, never only the NLL.
+# and the reliability curve moves close to the diagonal. Platt scaling finds almost the
+# same map, with an intercept near 0, and scores about the same. On rare events the
+# temperature improves the test NLL, but the calibration error grows: dividing the logits
+# by ``T`` also divides their offset, the log-odds of the base rate, so the small
+# probabilities rise while those at the top stay too high. Platt scaling moves the
+# offset separately, with its intercept ``b``: its test NLL is the lowest of the three,
+# and its calibration error far below that of the temperature, though still above that
+# of the network before the fit. Both fits minimise the NLL, not the calibration error,
+# so check the reliability diagram after a fit, never only the NLL.
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
 for ax, (name, r) in zip(axes, results.items(), strict=True):
     top = float(max(r["before"]["confidence"].max(), r["before"]["frequency"].max()))
     ax.plot([0, top], [0, top], color="0.6", linestyle="--", label="perfect calibration")
-    for when, marker in (("before", "o"), ("after", "s")):
+    for when, marker in (("before", "o"), ("temperature", "s"), ("platt", "^")):
         ax.plot(
             r[when]["confidence"],
             r[when]["frequency"],
             marker=marker,
-            label=f"{when} fit_temperature_, ECE {r[when]['ece']:.3f}",
+            label=f"{when}, ECE {r[when]['ece']:.3f}",
         )
     ax.set_title(name)
     ax.set_xlabel("predicted P(y = 1), deciles")

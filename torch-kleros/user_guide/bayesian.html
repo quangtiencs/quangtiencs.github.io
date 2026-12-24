@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -474,16 +474,16 @@ data the prior then dominates and the fit becomes too wide everywhere (see Limit
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.BayesianLinear.html#kleros.layers.BayesianLinear" title="kleros.layers.BayesianLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianLinear</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.BayesianConv1d.html#kleros.layers.BayesianConv1d" title="kleros.layers.BayesianConv1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianConv1d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html#torch.nn.Conv1d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv1d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html#torch.nn.Conv1d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv1d</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.BayesianConv2d.html#kleros.layers.BayesianConv2d" title="kleros.layers.BayesianConv2d"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianConv2d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv2d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv2d</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.BayesianEmbedding.html#kleros.layers.BayesianEmbedding" title="kleros.layers.BayesianEmbedding"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianEmbedding</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -503,7 +503,7 @@ draws independent noise for every sample of the batch, and gives lower-variance 
 than sampled weights. In a convolution the outputs at different positions of one sample
 share weights; drawing them independently keeps the distribution of each output but not
 their joint distribution, so there the loss is not an unbiased estimate of the ELBO. The variance is computed in at least float32, also under
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/amp.html#torch.autocast" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.autocast</span></code></a>, because <code class="docutils literal notranslate"><span class="pre">x**2</span></code> overflows float16.</p>
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/amp.html#torch.autocast" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.autocast</span></code></a>, because <code class="docutils literal notranslate"><span class="pre">x**2</span></code> overflows float16.</p>
 </section>
 <section id="training-the-elbo">
 <h2>Training: the ELBO<a class="headerlink" href="#training-the-elbo" title="Link to this heading">#</a></h2>
@@ -552,7 +552,7 @@ the interval was far wider than the noise even near the data. Prefer a Bayesian 
 layer, fewer units, or KL warm-up.</p></li>
 <li><p>Sampling at prediction time costs one forward pass per weight sample; exported graphs
 contain only the posterior mean.</p></li>
-<li><p>Randomness uses the torch global generator; fix it with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.manual_seed.html#torch.manual_seed" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.manual_seed()</span></code></a>.</p></li>
+<li><p>Randomness uses the torch global generator; fix it with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.manual_seed.html#torch.manual_seed" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.manual_seed()</span></code></a>.</p></li>
 </ul>
 </section>
 <section id="references">

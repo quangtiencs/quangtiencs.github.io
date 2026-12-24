@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -360,6 +360,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentAsymmetricLaplace.html">kleros.layers.IndependentAsymmetricLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentJohnsonSU.html">kleros.layers.IndependentJohnsonSU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html">kleros.layers.IndependentSplineQuantile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRationalQuadraticSpline.html">kleros.layers.IndependentRationalQuadraticSpline</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHistogram.html">kleros.layers.IndependentHistogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBernoulli.html">kleros.layers.IndependentBernoulli</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCategorical.html">kleros.layers.IndependentCategorical</a></li>
@@ -370,6 +371,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCensoredNormal.html">kleros.layers.IndependentCensoredNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleLogNormal.html">kleros.layers.IndependentHurdleLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleGamma.html">kleros.layers.IndependentHurdleGamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentTweedie.html">kleros.layers.IndependentTweedie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedPoisson.html">kleros.layers.IndependentZeroInflatedPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedNegativeBinomial.html">kleros.layers.IndependentZeroInflatedNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateNormalTriL.html">kleros.layers.MultivariateNormalTriL</a></li>
@@ -384,11 +386,14 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogLogistic.html">kleros.layers.IndependentLogLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDagum.html">kleros.layers.IndependentDagum</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentGamma.html">kleros.layers.IndependentGamma</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBeta.html">kleros.layers.IndependentBeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentKumaraswamy.html">kleros.layers.IndependentKumaraswamy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentPoisson.html">kleros.layers.IndependentPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
@@ -626,6 +631,11 @@ training does not begin orders of magnitude away.</p>
 parameter sets of this head: with <span class="math notranslate nohighlight">\(M = L_1^{-1} L_2\)</span>,
 <span class="math notranslate nohighlight">\(\frac{\nu}{2} (\sum_i \varphi(M_{ii}^2) + \sum_{i &gt; j} M_{ij}^2)\)</span>, a sum of
 non-negative terms.</p>
+<p><a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.entropy" title="kleros.layers.DistributionHead.entropy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">entropy()</span></code></a> is
+<span class="math notranslate nohighlight">\(\frac{p + 1}{2} \log|S| - \frac{p (p + 1)}{2} \log 2 + \log \Gamma_p(\nu/2)
+- \frac{\nu + p + 1}{2} \psi_p(\nu/2) + \frac{\nu p}{2}\)</span> with
+<span class="math notranslate nohighlight">\(S = LL^\top\)</span>, the Wishart’s with the Jacobian <span class="math notranslate nohighlight">\(|X|^{-(p + 1)}\)</span> of the
+inverse; it exists for every <code class="docutils literal notranslate"><span class="pre">df</span></code>.</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r99a5a76a6a1e-1" role="doc-biblioentry">
@@ -676,6 +686,13 @@ noise as an input instead (<code class="docutils literal notranslate"><span clas
 <dd class="field-even"><dl class="simple">
 <dt>Tensor or dict of str to Tensor</dt><dd><p>Noise of shape <code class="docutils literal notranslate"><span class="pre">(*sample_shape,</span> <span class="pre">*batch_shape,</span> <span class="pre">*event_shape)</span></code>, or a dict of
 such tensors for multi-part noise.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>For <a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has no quantiles to
+turn noise into draws; its <a class="reference internal" href="#kleros.layers.InverseWishart.sample" title="kleros.layers.InverseWishart.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> draws directly.</p>
 </dd>
 </dl>
 </dd>
@@ -733,6 +750,38 @@ Inside compiled or exported code, call the head methods directly.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(torch.Size([4, 1]), torch.Size([4, 1]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="kleros.layers.InverseWishart.calibration_methods">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">calibration_methods</span></span><a class="headerlink" href="#kleros.layers.InverseWishart.calibration_methods" title="Link to this definition">#</a></dt>
+<dd><p>Return the maps that <a class="reference internal" href="#kleros.layers.InverseWishart.fit_calibration_" title="kleros.layers.InverseWishart.fit_calibration_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_calibration_()</span></code></a> fits, the default first.</p>
+<p><code class="docutils literal notranslate"><span class="pre">(&quot;sigma&quot;,)</span></code> for a head with a location and a scale role, <code class="docutils literal notranslate"><span class="pre">(&quot;temperature&quot;,</span>
+<span class="pre">&quot;platt&quot;)</span></code> for <a class="reference internal" href="kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a>, <code class="docutils literal notranslate"><span class="pre">(&quot;temperature&quot;,</span> <span class="pre">&quot;vector&quot;)</span></code> for
+<a class="reference internal" href="kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">()</span></code> for every other head.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple of str</dt><dd><p>The names accepted by <code class="docutils literal notranslate"><span class="pre">fit_calibration_(method=...)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.InverseWishart.fit_calibration_" title="kleros.layers.InverseWishart.fit_calibration_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_calibration_</span></code></a></dt><dd><p>Fit one of these maps on held-out data.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span><span class="o">.</span><span class="n">calibration_methods</span>
+<span class="go">('sigma',)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentGamma</span><span class="p">()</span><span class="o">.</span><span class="n">calibration_methods</span>
+<span class="go">()</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1075,7 +1124,10 @@ Masked entries and NaNs are ignored. The head’s own target transform (for exam
 <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">y</span></code> for the log-normal head) is applied first. Scale-only heads (a scale role
 but no location, for positive targets and counts) set <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> to the mean of
 <code class="docutils literal notranslate"><span class="pre">y</span></code> instead and have no <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>; <a class="reference internal" href="kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>,
-whose mean does not exist, to the harmonic mean, its maximum-likelihood scale.</p>
+whose mean does not exist, to the harmonic mean, its maximum-likelihood scale, and
+<a class="reference internal" href="kleros.layers.IndependentLogLogistic.html#kleros.layers.IndependentLogLogistic" title="kleros.layers.IndependentLogLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogLogistic</span></code></a> and
+<a class="reference internal" href="kleros.layers.IndependentDagum.html#kleros.layers.IndependentDagum" title="kleros.layers.IndependentDagum"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentDagum</span></code></a>, whose mean may not exist, to the
+geometric mean, which always does.</p>
 <p>Read more in the <a class="reference internal" href="../../user_guide/standardisation.html#standardisation"><span class="std std-ref">User Guide</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1089,7 +1141,8 @@ deviation of a normal sample) instead of the mean and standard deviation. A
 few extreme targets then cannot set the scale for the bulk of the data, as
 they do for heavy-tailed or very skewed targets. Affine heads only: scale-only
 heads divide by a scale and never shift <code class="docutils literal notranslate"><span class="pre">y</span></code>, and their statistic (the mean,
-or the harmonic mean of the Lévy head) keeps their standardised scale at 1.</p>
+or the harmonic or geometric mean of the Lévy, log-logistic and Dagum heads) keeps
+their standardised scale at 1.</p>
 </dd>
 </dl>
 </dd>
@@ -1199,6 +1252,147 @@ distribution.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.InverseWishart.fit_calibration_">
+<span class="sig-name descname"><span class="pre">fit_calibration_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_loc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">known</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.InverseWishart.fit_calibration_" title="Link to this definition">#</a></dt>
+<dd><p>Recalibrate the head on held-out data, keeping the network fixed.</p>
+<p>A network that fits its training rows closely is overconfident on new rows: its
+probabilities are too close to 0 and 1, its scales too small. This method fits a
+small map from the predictions to recalibrated predictions, minimising the NLL of
+held-out targets, and stores it in buffers of the head, so that <code class="docutils literal notranslate"><span class="pre">forward</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">state_dict</span></code> and the exported graphs all apply it. The fit takes the raw output
+of the network, so it does not depend on the current calibration, and fitting
+twice gives the same values.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/metrics.html#calibration-after-training"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>raw</strong><span class="classifier">Tensor of shape (*N, input_size)</span></dt><dd><p>Output of the projection that feeds the head, on held-out rows, never on the
+training rows, where the network is overconfident by construction.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*N, *event_shape)</span></dt><dd><p>Targets of the same rows. NaN marks an unobserved entry.</p>
+</dd>
+<dt><strong>mask</strong><span class="classifier">Tensor of shape (*N,) or (*N, *event_shape), dtype=bool, default=None</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> marks observed entries. <code class="docutils literal notranslate"><span class="pre">None</span></code> means all observed.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str, default=None</span></dt><dd><p>The map, one of <a class="reference internal" href="#kleros.layers.InverseWishart.calibration_methods" title="kleros.layers.InverseWishart.calibration_methods"><code class="xref py py-attr docutils literal notranslate"><span class="pre">calibration_methods</span></code></a>; <code class="docutils literal notranslate"><span class="pre">None</span></code> means the first:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;sigma&quot;</span></code> (heads with a location and a scale role): every distribution
+parameter of role scale times a factor <span class="math notranslate nohighlight">\(s &gt; 0\)</span> per element (per
+vector for a joint head), in the buffer <code class="docutils literal notranslate"><span class="pre">calibration_scale</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;temperature&quot;</span></code> (Bernoulli and categorical heads): the logits divided by
+one <span class="math notranslate nohighlight">\(T &gt; 0\)</span>, in the buffer <code class="docutils literal notranslate"><span class="pre">temperature</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;platt&quot;</span></code> (Bernoulli head): <span class="math notranslate nohighlight">\(a \ell + b\)</span> per element, in the buffers
+<code class="docutils literal notranslate"><span class="pre">logit_scale</span></code> and <code class="docutils literal notranslate"><span class="pre">logit_bias</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;vector&quot;</span></code> (categorical head): <span class="math notranslate nohighlight">\(a_k \ell_k + b_k\)</span> per element and
+class, in the same buffers.</p></li>
+</ul>
+<p>A fit resets the buffers of the other maps to the identity.</p>
+</dd>
+<dt><strong>target_loc, target_scale</strong><span class="classifier">Tensor of shape (*N, *event_shape), default=None</span></dt><dd><p><a class="reference internal" href="../../glossary.html#term-per-row-statistics"><span class="xref std std-term">Per-row statistics</span></a> of the rows, as in
+<a class="reference internal" href="#kleros.layers.InverseWishart.forward" title="kleros.layers.InverseWishart.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd>
+<dt><strong>**known</strong><span class="classifier">Tensor of shape (*N, *spec.shape)</span></dt><dd><p>Known distribution parameters of the rows, as in <a class="reference internal" href="#kleros.layers.InverseWishart.forward" title="kleros.layers.InverseWishart.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Self</dt><dd><p>The head, with its calibration buffers set.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no calibration map (<a class="reference internal" href="#kleros.layers.InverseWishart.calibration_methods" title="kleros.layers.InverseWishart.calibration_methods"><code class="xref py py-attr docutils literal notranslate"><span class="pre">calibration_methods</span></code></a> is empty).</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">mask</span></code> is not bool, or <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>, <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> or <code class="docutils literal notranslate"><span class="pre">known</span></code> is
+not accepted by <a class="reference internal" href="#kleros.layers.InverseWishart.forward" title="kleros.layers.InverseWishart.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">method</span></code> is not one of <a class="reference internal" href="#kleros.layers.InverseWishart.calibration_methods" title="kleros.layers.InverseWishart.calibration_methods"><code class="xref py py-attr docutils literal notranslate"><span class="pre">calibration_methods</span></code></a>; <code class="docutils literal notranslate"><span class="pre">raw</span></code> or <code class="docutils literal notranslate"><span class="pre">y</span></code> has
+the wrong shape; <code class="docutils literal notranslate"><span class="pre">raw</span></code> is not finite on an observed row; an observed target is
+outside the support; no entry is observed. For <code class="docutils literal notranslate"><span class="pre">&quot;sigma&quot;</span></code>: an element without
+an observed target, or a best factor at an end of <span class="math notranslate nohighlight">\([10^{-3}, 10^3]\)</span>. For
+the classifiers: the logits predict no better than equal probabilities, or the
+opposite of the targets; they separate the targets; a Platt element whose
+observed targets are all equal; a class that no observed target of an element
+takes (vector scaling).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.metrics.reliability</span></code></a></dt><dd><p>Check the calibration of a classifier.</p>
+</dd>
+<dt><a class="reference internal" href="kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.metrics.pit</span></code></a></dt><dd><p>Check the calibration of a regression head.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Every fit minimises the mean NLL of the observed entries in float64 on the CPU,
+whatever the device of the head, since MPS has no float64. A head with a tensor
+on another device fits a copy of itself on the CPU and writes the fitted buffers
+back, in their device and dtype; <code class="docutils literal notranslate"><span class="pre">raw</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> may be on any device.</p>
+<p><strong>Temperature</strong> <a class="reference internal" href="#r755395919a05-1" id="id7">[1]</a>: <span class="math notranslate nohighlight">\(\ell / T\)</span>, with <span class="math notranslate nohighlight">\(\ell\)</span> the logits at temperature
+1 (after the link of the Bernoulli head). The NLL is convex in <span class="math notranslate nohighlight">\(1 / T\)</span>;
+Newton’s method, safeguarded by bisection, finds its minimum. It never changes the
+most probable class.</p>
+<p><strong>Platt</strong> <a class="reference internal" href="#r755395919a05-2" id="id8">[2]</a> <strong>and vector scaling</strong> <a class="reference internal" href="#r755395919a05-1" id="id9">[1]</a>: <span class="math notranslate nohighlight">\(a \ell + b\)</span>, with one
+<span class="math notranslate nohighlight">\((a, b)\)</span> per element of the Bernoulli head and per element and class of the
+categorical head. The NLL is convex in <span class="math notranslate nohighlight">\((a, b)\)</span> (a logistic regression on
+the fixed feature <span class="math notranslate nohighlight">\(\ell\)</span>); Newton’s method with a backtracking line search
+finds its minimum, for every element at once. The intercept moves the base rate,
+which a temperature cannot. Vector scaling may change the most probable class.</p>
+<p><strong>Sigma</strong> <a class="reference internal" href="#r755395919a05-3" id="id10">[3]</a>: every distribution parameter of role scale times <span class="math notranslate nohighlight">\(s\)</span>, the
+location unchanged. For a location-scale family this scales the predictive
+distribution around its location; a mixture widens each component around its own
+location; the log-normal heads scale log <code class="docutils literal notranslate"><span class="pre">y</span></code>. The NLL is not convex in
+<span class="math notranslate nohighlight">\(\log s\)</span> in general, so a grid of 112 points over <span class="math notranslate nohighlight">\([10^{-3}, 10^3]\)</span>,
+111 equal steps of about 1/8 in <span class="math notranslate nohighlight">\(\log s\)</span>, finds the best point, which
+golden-section search refines until the interval is below <span class="math notranslate nohighlight">\(10^{-10}\)</span>; on a
+flat minimum the rounding of the NLL limits the factor to about <span class="math notranslate nohighlight">\(10^{-8}\)</span>
+relative. Each evaluation is one pass of <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> over the held-out rows,
+about 160 in all.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r755395919a05-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id9">2</a>)</span>
+<p>Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On calibration
+of modern neural networks. In Proceedings of the 34th International Conference
+on Machine Learning, 1321-1330. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1706.04599">arXiv:1706.04599</a></p>
+</div>
+<div class="citation" id="r755395919a05-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">2</a><span class="fn-bracket">]</span></span>
+<p>Platt, J. C. (1999). Probabilistic outputs for support vector machines and
+comparisons to regularized likelihood methods. In Advances in Large Margin
+Classifiers, 61-74. MIT Press.</p>
+</div>
+<div class="citation" id="r755395919a05-3" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">3</a><span class="fn-bracket">]</span></span>
+<p>Laves, M.-H., Ihler, S., Fast, J. F., Kahrs, L. A. and Ortmaier, T. (2020).
+Well-calibrated regression uncertainty in medical imaging with deep learning.
+In Proceedings of the Third Conference on Medical Imaging with Deep Learning,
+PMLR 121, 393-412.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>A regression head that predicts too small a scale:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="p">(</span><span class="n">raw</span><span class="p">[:</span><span class="mi">1</span><span class="p">])[</span><span class="s2">"scale"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">tensor([0.6900])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g</span><span class="p">)</span>  <span class="c1"># the true scale is 2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">fit_calibration_</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">y</span><span class="p">)(</span><span class="n">raw</span><span class="p">[:</span><span class="mi">1</span><span class="p">])[</span><span class="s2">"scale"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">tensor([2.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.InverseWishart.forward">
 <span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_loc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">known</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.InverseWishart.forward" title="Link to this definition">#</a></dt>
 <dd><p>Map raw network outputs to distribution parameters in original units.</p>
@@ -1278,7 +1472,10 @@ value has the wrong shape.</p>
 <span class="sig-name descname"><span class="pre">init_bias_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.InverseWishart.init_bias_" title="Link to this definition">#</a></dt>
 <dd><p>Set the bias of <code class="docutils literal notranslate"><span class="pre">proj</span></code> so that the head starts at given values.</p>
 <p>Each value goes through the inverse of its role (to standardised units), then the
-inverse of its constraint. Distribution parameters not passed keep their bias.</p>
+inverse of its constraint. Distribution parameters not passed keep their bias. The
+inverse includes the current calibration (<code class="docutils literal notranslate"><span class="pre">calibration_scale</span></code>, or the
+temperature and the Platt or vector scaling of a label head), so that the head
+starts at the values passed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -1736,6 +1933,9 @@ For a joint head, one value per vector, of shape
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">q</span></code> is not in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
 </dd>
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order, and for
+<a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has a cdf but no quantiles.</p>
+</dd>
 </dl>
 </dd>
 </dl>
@@ -1782,7 +1982,8 @@ and how accurate they are.</p>
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If a level is outside <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, levels repeat, or <code class="docutils literal notranslate"><span class="pre">qs</span></code> is empty.</p>
 </dd>
-<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order.</p>
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order, and for
+<a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has a cdf but no quantiles.</p>
 </dd>
 </dl>
 </dd>
@@ -1896,9 +2097,10 @@ NaNs never reach the loss. The default is the <code class="docutils literal notr
 <span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.InverseWishart.sample" title="Link to this definition">#</a></dt>
 <dd><p>Draw samples without gradient.</p>
 <p>Equal to <code class="docutils literal notranslate"><span class="pre">transform_noise(p,</span> <span class="pre">base_noise(p,</span> <span class="pre">sample_shape,</span> <span class="pre">generator))</span></code> under
-<code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>. Every head has it. Heads with implicit reparameterisation (the
-head’s Notes say so) draw directly instead; their draws agree with
-<code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> in distribution, not draw by draw.</p>
+<code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>. Every head has it; <a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>,
+which has no <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>, draws directly. Heads with implicit
+reparameterisation (the head’s Notes say so) draw directly instead; their draws
+agree with <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> in distribution, not draw by draw.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -1980,11 +2182,12 @@ head’s Notes say so) draw directly instead; their draws agree with
 <dt class="sig sig-object py" id="kleros.layers.InverseWishart.supported_summaries">
 <span class="sig-name descname"><span class="pre">supported_summaries</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.InverseWishart.supported_summaries" title="Link to this definition">#</a></dt>
 <dd><p>Return the summaries that exist for this <code class="docutils literal notranslate"><span class="pre">df</span></code> and matrix size <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
-<p>The mean exists for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">1</span></code> and the standard deviation for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">3</span></code>.</p>
+<p>The mean exists for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">1</span></code> and the standard deviation for <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&gt;</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">3</span></code>;
+the entropy for every <code class="docutils literal notranslate"><span class="pre">df</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>tuple of str</dt><dd><p>A subset of <code class="docutils literal notranslate"><span class="pre">(&quot;mean&quot;,</span> <span class="pre">&quot;stddev&quot;)</span></code>.</p>
+<dt>tuple of str</dt><dd><p>A subset of <code class="docutils literal notranslate"><span class="pre">(&quot;mean&quot;,</span> <span class="pre">&quot;stddev&quot;)</span></code>, then <code class="docutils literal notranslate"><span class="pre">&quot;entropy&quot;</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -1999,7 +2202,7 @@ head’s Notes say so) draw directly instead; their draws agree with
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">InverseWishart</span><span class="p">(</span><span class="n">event_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">df</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span><span class="o">.</span><span class="n">supported_summaries</span><span class="p">()</span>
-<span class="go">('mean',)</span>
+<span class="go">('mean', 'entropy')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2116,6 +2319,9 @@ For a joint head, one value per vector, of shape
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If the noise has the wrong parts or shapes.</p>
 </dd>
+<dt>NotImplementedError</dt><dd><p>For <a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has no quantiles to
+turn noise into draws; its <a class="reference internal" href="#kleros.layers.InverseWishart.sample" title="kleros.layers.InverseWishart.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> draws directly.</p>
+</dd>
 </dl>
 </dd>
 </dl>
@@ -2191,7 +2397,7 @@ exist (<a class="reference internal" href="kleros.layers.IndependentStudentT.htm
 </div>
 <p class="rubric">Notes</p>
 <p>With <span class="math notranslate nohighlight">\(Q\)</span> the quantile function, the definition of Rockafellar and
-Uryasev <a class="reference internal" href="#r2db626ce74ae-1" id="id7">[1]</a> is</p>
+Uryasev <a class="reference internal" href="#r2db626ce74ae-1" id="id14">[1]</a> is</p>
 <div class="math notranslate nohighlight">
 \[\mathrm{CVaR}^+_\alpha = \frac{1}{1 - \alpha} \int_\alpha^1 Q(u) \, du
     = Q(\alpha) + \frac{\mathbb{E}[(Y - Q(\alpha))^+]}{1 - \alpha}\]</div>
@@ -2202,7 +2408,7 @@ Python, so it is as accurate as <code class="docutils literal notranslate"><span
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r2db626ce74ae-1" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id14">1</a><span class="fn-bracket">]</span></span>
 <p>R. T. Rockafellar and S. Uryasev, “Conditional value-at-risk for general
 loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
 <a class="extlink-doi reference external" href="https://doi.org/10.1016/S0378-4266(02)00271-6">doi:10.1016/S0378-4266(02)00271-6</a></p>
@@ -2273,6 +2479,7 @@ loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart"><code class="docutils literal notranslate"><span class="pre">InverseWishart</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.base_noise"><code class="docutils literal notranslate"><span class="pre">InverseWishart.base_noise()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.bind"><code class="docutils literal notranslate"><span class="pre">InverseWishart.bind()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.calibration_methods"><code class="docutils literal notranslate"><span class="pre">InverseWishart.calibration_methods</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.cdf"><code class="docutils literal notranslate"><span class="pre">InverseWishart.cdf()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.cdf_below"><code class="docutils literal notranslate"><span class="pre">InverseWishart.cdf_below()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.crps"><code class="docutils literal notranslate"><span class="pre">InverseWishart.crps()</span></code></a></li>
@@ -2282,6 +2489,7 @@ loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.estimate_target_stats_"><code class="docutils literal notranslate"><span class="pre">InverseWishart.estimate_target_stats_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.expected_excess"><code class="docutils literal notranslate"><span class="pre">InverseWishart.expected_excess()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.extra_repr"><code class="docutils literal notranslate"><span class="pre">InverseWishart.extra_repr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.fit_calibration_"><code class="docutils literal notranslate"><span class="pre">InverseWishart.fit_calibration_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.forward"><code class="docutils literal notranslate"><span class="pre">InverseWishart.forward()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.init_bias_"><code class="docutils literal notranslate"><span class="pre">InverseWishart.init_bias_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.InverseWishart.input_size"><code class="docutils literal notranslate"><span class="pre">InverseWishart.input_size</span></code></a></li>

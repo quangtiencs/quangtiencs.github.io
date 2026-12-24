@@ -49,7 +49,7 @@ classification heads are implemented for :math:`K \ge 2` categories and therefor
   excels on sharp, axis-aligned boundaries.
 
 A last section recalibrates the plain MLP with temperature scaling
-(``fit_temperature_``), once trained with early stopping and once without it, and
+(``fit_calibration_``), once trained with early stopping and once without it, and
 compares the test NLL and the calibration error before and after.
 """
 
@@ -737,7 +737,7 @@ plt.show()
 # Recalibrating with temperature scaling
 # --------------------------------------
 # The Bernoulli and categorical heads have a ``temperature`` that divides their logits,
-# 1 after construction. ``fit_temperature_(raw, y)`` fits it on held-out rows by
+# 1 after construction. ``fit_calibration_(raw, y)`` fits it on held-out rows by
 # minimising their NLL, without touching the network: ``raw`` is the output of the
 # network without its head. The members of an ensemble such as ``PLE + TabM`` share one
 # temperature in the same way.
@@ -797,7 +797,7 @@ for ds in datasets:
         head, body = fit_plain_mlp(ds, early_stopping=early_stopping)
         with torch.no_grad():
             p_before = head.mean(head(body(ds.x_test)))
-            temperature = float(head.fit_temperature_(body(ds.x_val), ds.y_val).temperature)
+            temperature = float(head.fit_calibration_(body(ds.x_val), ds.y_val).temperature)
             p_after = head.mean(head(body(ds.x_test)))
         print(
             f"{ds.name:13s} {variant:18s} {temperature:6.2f} "
@@ -846,7 +846,7 @@ for ds in datasets:
 #   ``Checkerboard`` and top-tier on in-distribution calibration across every task in one
 #   forward pass; its ensemble logit spread flags outer OOD inputs, though like an MLP its
 #   predicted probabilities remain confident far outside the training box.
-# * **Temperature scaling** (``fit_temperature_``) recalibrates a Bernoulli or
+# * **Temperature scaling** (``fit_calibration_``) recalibrates a Bernoulli or
 #   categorical head on held-out rows after training. It matters for a network trained
 #   until it is overconfident, here the plain MLP without early stopping, and changes
 #   little on a network early-stopped on the same validation NLL. It never changes the

@@ -148,19 +148,17 @@ classifier with the same predictions, estimated by drawing labels from the predi
 probabilities [7]_. An ``ece`` close to ``ece_reference`` is as calibrated as this sample
 can tell.
 
-.. _temperature-scaling:
+.. _calibration-after-training:
 
-Recalibrating a classifier: temperature scaling
------------------------------------------------
+Recalibrating after training
+----------------------------
 
-A network trained long on few rows fits the noise of its training rows, and its logits
-grow: on new rows it is overconfident, and the reliability diagram bends below the
-diagonal at the top. Temperature scaling [6]_ keeps the network and divides its logits by
-one number :math:`T > 0`, fitted on held-out rows. :math:`T > 1` softens the
-probabilities, :math:`T < 1` sharpens them, and the most probable class never changes.
-:class:`~kleros.layers.IndependentBernoulli` and
-:class:`~kleros.layers.IndependentCategorical` take ``temperature=`` (1 by default) and
-fit it with ``fit_temperature_``, which takes the raw output of the network, so keep the
+A network trained long on few rows fits the noise of its training rows. A classifier's
+logits grow: on new rows it is overconfident, and the reliability diagram bends below the
+diagonal at the top. A regression head learns too small a scale: its intervals hold fewer
+new targets than their level, and its PIT piles up at 0 and 1. ``head.fit_calibration_``
+keeps the network and fits a small map from its predictions to recalibrated ones, by
+minimising the NLL of held-out rows. It takes the raw output of the network, so keep the
 network without its head as a module of its own:
 
 .. code-block:: python
@@ -170,32 +168,90 @@ network without its head as a module of its own:
     model = nn.Sequential(body, head)
     # ... train model ...
     with torch.no_grad():
-        head.fit_temperature_(body(x_val), y_val)   # held-out rows, not training rows
-        params = model(x_test)                      # now at the fitted temperature
+        head.fit_calibration_(body(x_val), y_val)   # held-out rows, not training rows
+        params = model(x_test)                      # now recalibrated
 
-With :math:`\ell_i` the logits of the held-out rows and :math:`b = 1/T`, the fit
-minimises the mean NLL of :math:`b \, \ell_i`, which is convex in :math:`b`, by Newton's
-method in float64; each step is one pass over the rows. The temperature is a buffer of
-the head: the ``state_dict`` saves it and the exported graph divides by it. For the
-Bernoulli head it divides ``logits`` after the link, so it maps every probability
-:math:`p` to :math:`\operatorname{sigmoid}(\operatorname{logit}(p)/T)` whatever the link.
+``method=`` chooses the map among ``head.calibration_methods``; the first is the default.
+The map lives in buffers of the head: the ``state_dict`` saves them and the exported
+graphs apply them. A fit resets the buffers of the other maps, and since it starts from
+the raw output, fitting twice gives the same values.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 30 52
+
+   * - ``method``
+     - Heads
+     - Map
+   * - ``"temperature"``
+     - :class:`~kleros.layers.IndependentBernoulli`,
+       :class:`~kleros.layers.IndependentCategorical` (default)
+     - The logits divided by one :math:`T > 0` [6]_. Never changes the most probable
+       class.
+   * - ``"platt"``
+     - :class:`~kleros.layers.IndependentBernoulli`
+     - :math:`a \ell + b` per element [8]_: the intercept moves the base rate.
+   * - ``"vector"``
+     - :class:`~kleros.layers.IndependentCategorical`
+     - :math:`a_k \ell_k + b_k` per element and class [6]_. May change the most probable
+       class.
+   * - ``"sigma"``
+     - every head with a location and a scale role (default)
+     - Every distribution parameter of role scale times :math:`s > 0`, one per element,
+       one per vector for a joint head [9]_. The location does not change.
+
+The temperature has one number, convex in :math:`1/T`, which Newton's method finds in
+float64. Platt and vector scaling are a logistic and a multinomial regression on the
+fixed logits, also convex, fitted by Newton's method for every element at once. For the
+Bernoulli head every map acts on ``logits`` after the link, so the temperature maps every
+probability :math:`p` to :math:`\operatorname{sigmoid}(\operatorname{logit}(p)/T)`
+whatever the link. σ-scaling multiplies the scales that the standardisation already
+multiplies by ``target_scale``: a mixture widens each component around its own location,
+and the log-normal heads scale log ``y``. Its NLL need not be convex in :math:`\log s`,
+so a grid over :math:`[10^{-3}, 10^3]` and golden-section search find the minimum, about
+160 passes of ``log_prob`` over the held-out rows. Heads whose scale also moves their
+mean (gamma, Poisson, Weibull and the other scale-only heads) have no map, nor do the
+other heads; ``fit_calibration_`` raises ``NotImplementedError`` for them.
+
+Every fit runs in float64 on the CPU, whatever the device of the head: a head on a GPU
+fits a copy of itself on the CPU and gets the fitted buffers back on its own device. So
+the fit works on MPS too, which has no float64, and gives the same values on every
+device. Its cost is that of its passes over the held-out rows, so it follows the cost of
+``log_prob``: the :class:`~kleros.layers.IndependentStable` head, whose density is a
+numerical integral, is much slower to fit than the others.
 
 .. figure:: /auto_examples/images/sphx_glr_plot_binary_calibration_002.png
    :target: ../auto_examples/plot_binary_calibration.html
    :align: center
 
-   An overfitted network before and after ``fit_temperature_``: on balanced classes the
-   curve moves close to the diagonal; on rare events it does not
+   An overfitted network before and after temperature and Platt scaling: on balanced
+   classes both curves move close to the diagonal; on rare events the temperature makes
+   the calibration worse, Platt scaling much less so
    (:ref:`sphx_glr_auto_examples_plot_binary_calibration.py`).
 
-The fit minimises the NLL, not the calibration error. One number without an intercept
+.. figure:: /auto_examples/images/sphx_glr_plot_regression_calibration_001.png
+   :target: ../auto_examples/plot_regression_calibration.html
+   :align: center
+
+   An overfitted normal head before and after σ-scaling, and the same network stopped
+   early (:ref:`sphx_glr_auto_examples_plot_regression_calibration.py`).
+
+The fits minimise the NLL, not a calibration error. A temperature without an intercept
 cannot correct errors that are not symmetric around equal probabilities: on rare events
 dividing the logits also divides the log-odds of the base rate, and in the gallery the
-ECE doubles while the NLL improves (design 0029). Check the reliability diagram after
-the fit. Fit on rows the network has not seen: on its training rows the fitted
-temperature is too low. ``fit_temperature_`` raises ``ValueError`` when no temperature
-minimises the NLL: when the logits predict no better than equal probabilities, and when
-they separate the held-out targets perfectly.
+calibration error grows while the NLL improves (design 0029). Platt scaling, which
+moves the base rate with its intercept, reaches a lower NLL and a far lower error than
+the temperature there, yet not the error of the network before the fit. One factor
+:math:`s` cannot fix a scale that is too small in some places and right in others, nor
+errors more heavy-tailed than the head: in the gallery σ-scaling brings the wide
+intervals close to their level but leaves the narrow ones too wide, and the network
+stopped early stays far ahead on the NLL. Check the reliability diagram or the coverage
+after a fit, never only the NLL. Fit on rows the network has not seen: on its training
+rows the fitted maps stay overconfident. ``fit_calibration_`` raises ``ValueError`` when
+no map minimises the NLL: when the logits predict no better than equal probabilities, or
+the opposite of the targets; when they separate the held-out targets perfectly; when a
+Platt element has only one class among its targets, or a class of vector scaling none;
+and when the best factor :math:`s` lies at an end of its grid.
 
 Costs and limits
 ----------------
@@ -240,3 +296,10 @@ References
    Machine Learning*, 1321--1330. :arxiv:`1706.04599`
 .. [7] Bröcker, J. and Smith, L. A. (2007). Increasing the reliability of reliability
    diagrams. *Weather and Forecasting*, 22(3), 651--661. :doi:`10.1175/WAF993.1`
+.. [8] Platt, J. C. (1999). Probabilistic outputs for support vector machines and
+   comparisons to regularized likelihood methods. *Advances in Large Margin
+   Classifiers*, 61--74. MIT Press.
+.. [9] Laves, M.-H., Ihler, S., Fast, J. F., Kahrs, L. A. and Ortmaier, T. (2020).
+   Well-calibrated regression uncertainty in medical imaging with deep learning.
+   *Proceedings of the Third Conference on Medical Imaging with Deep Learning*, PMLR
+   121, 393--412.

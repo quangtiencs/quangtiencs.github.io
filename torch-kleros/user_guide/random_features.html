@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -609,7 +609,7 @@ slightly worse bound. Behind a trained backbone the usual training is enough.</p
 <li><p><strong>A prior is needed.</strong> Least squares on <span class="math notranslate nohighlight">\(R\)</span> random features of <span class="math notranslate nohighlight">\(n\)</span> rows
 has a test error that peaks at <span class="math notranslate nohighlight">\(R = n\)</span> <a class="footnote-reference brackets" href="#id12" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>: an RMSE of 30.6 against 1.17 for
 the Bayesian fit, with 200 rows in design 0012. Variational heads have the prior; a
-plain <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> on the features needs weight decay.</p></li>
+plain <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> on the features needs weight decay.</p></li>
 <li><p><strong>Size.</strong> A few hundred outputs suffice behind a backbone (128 and 512 give the same
 test NLL in design 0012). The head’s dense covariance holds <span class="math notranslate nohighlight">\(R^2 / 2\)</span> weights;
 use <code class="docutils literal notranslate"><span class="pre">covariance=&quot;diagonal&quot;</span></code> for thousands of outputs.</p></li>

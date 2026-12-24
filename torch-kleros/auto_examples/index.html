@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -354,6 +354,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_doctor_visits.html">Doctor visits: zero-inflated Poisson against the published count models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_identifiable_vae.html">Identifiable VAE: recovering the true factors with an auxiliary variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_survival_times.html">Right-censored times: the censored likelihood against two naive fits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_gene_functions.html">Gene functions of yeast: a joint label head on real multi-label data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_classification.html">Unfamiliar or ambiguous? A sparse GP classifier</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_ordered_classes.html">Ordered classes from few labels: ordinal against categorical and normal heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_classifier_comparison.html">Classifier comparison</a></li>
@@ -364,14 +365,17 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_bayesian_regression.html">Epistemic uncertainty: a Bayesian last layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_beta_regression.html">Beta regression: why the concentration uses a log link</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_binary_calibration.html">Binary events: start at the base rate, check calibration and recalibrate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_bounded_integers.html">Scores out of 100: a discretized logistic mixture against label and count heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_censored_targets.html">Clipped readings: normal, truncated and censored heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_compositions.html">Compositions: Dirichlet against independent beta heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_directions.html">Directions on the sphere: von Mises-Fisher against power spherical</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_exposure.html">Per-row statistics: insurance claims with an exposure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_heavy_tails.html">Outliers: normal, Student’s t and Laplace heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_histogram.html">Targets that move: a histogram head against a normal head</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_histogram_tails.html">Heavy tails: quantile edges and Pareto tails for a histogram head</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_hyperspherical_vae.html">Embeddings on the sphere: a hyperspherical variational autoencoder</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_information_bottleneck.html">Keep only what predicts the label: a variational information bottleneck</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_joint_labels.html">Tags that go together: an any-order joint head against independent labels</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_matryoshka_vae.html">Codes that can be cut: a nested VAE of handwritten digits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_mixture_density_network.html">Mixture density network: inverse kinematics of a robot arm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_multivariate.html">Correlated targets: independent against multivariate normal</a></li>
@@ -380,6 +384,7 @@
 <li class="toctree-l1"><a class="reference internal" href="plot_onnx_export.html">Export a head to ONNX and serve it with onnxruntime</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_positive_targets.html">Positive targets: log-normal, gamma and Weibull heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_random_fourier_features.html">Random Fourier features: a Gaussian process from a linear last layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_regression_calibration.html">Overconfident regression: recalibrate the scale with σ-scaling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_serving_formats.html">Serving formats: ONNX, torch.export and AOTInductor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_skewed_noise.html">Skewed noise: normal, asymmetric Laplace and Johnson SU heads</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_sparse_gp_regression.html">Out-of-distribution scores for regression: a sparse GP last layer</a></li>
@@ -462,6 +467,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="The data are 7,871 residents of a county aged 50 or more, followed from a blood test for up to 14 years (Dispenzieri et al., 2012; the flchain data of the R package survival). For each we know the age, sex, the year of the test, two serum free light chain values, creatinine, and either the time until death or the time until follow-up ended alive. 72 % were still alive at the end: their time of death is only known to exceed the follow-up time. That target is right-censored."><img alt="" src="../_images/sphx_glr_plot_survival_times_thumb.png" />
 <p><a class="reference internal" href="plot_survival_times.html"><span class="doc">Right-censored times: the censored likelihood against two naive fits</span></a></p>
   <div class="sphx-glr-thumbnail-title">Right-censored times: the censored likelihood against two naive fits</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The yeast data of Elisseeff and Weston [1]_ hold 2,417 genes of Saccharomyces cerevisiae. Each gene is described by 103 features, from micro-array expression data and phylogenetic profiles, and belongs to some of 14 functional classes, the top level of a hierarchy of gene functions. A gene has four classes on average, and the classes go together: a gene that works in one stage of a process often works in the next. This is the classic test of classifier chains (Read et al. [2]_), which predict the labels one after another, each given the ones before."><img alt="" src="../_images/sphx_glr_plot_gene_functions_thumb.png" />
+<p><a class="reference internal" href="plot_gene_functions.html"><span class="doc">Gene functions of yeast: a joint label head on real multi-label data</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gene functions of yeast: a joint label head on real multi-label data</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A classifier that says &quot;I am not sure&quot; can mean two things. The input may lie between two classes, where the labels themselves overlap: the uncertainty is aleatoric, and more data would not remove it. Or the input may be unlike anything in the training data: the uncertainty is epistemic, and the prediction should not be trusted at all. SparseGPClassificationCategorical serves the two separately, from one deterministic forward pass: the predictive entropy, high for both, and the feature_log_density of the features, low only for unfamiliar inputs."><img alt="" src="../_images/sphx_glr_plot_sparse_gp_classification_thumb.png" />
 <p><a class="reference internal" href="plot_sparse_gp_classification.html"><span class="doc">Unfamiliar or ambiguous? A sparse GP classifier</span></a></p>
   <div class="sphx-glr-thumbnail-title">Unfamiliar or ambiguous? A sparse GP classifier</div>
@@ -492,6 +500,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="About 8 % of the targets are 1. A Bernoulli head starting at P(y = 1) = 0.5 spends its first steps only learning the base rate. init_bias_(proj, probs=base_rate) starts it there, so training goes straight to the inputs. A reliability diagram then checks that the predicted probabilities match the observed frequencies."><img alt="" src="../_images/sphx_glr_plot_binary_calibration_thumb.png" />
 <p><a class="reference internal" href="plot_binary_calibration.html"><span class="doc">Binary events: start at the base rate, check calibration and recalibrate</span></a></p>
   <div class="sphx-glr-thumbnail-title">Binary events: start at the base rate, check calibration and recalibrate</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An exam is marked out of 100. Two kinds of students sit it: those who have mastered the material score in the high eighties and often hit the ceiling of 100, the others spread around the fifties. Which kind a student is depends on two features, and only through a probability, so for many students the predicted score has two modes. The score is a whole number between 0 and 100, and the distance between scores means something: 99 is close to 100, far from 40."><img alt="" src="../_images/sphx_glr_plot_bounded_integers_thumb.png" />
+<p><a class="reference internal" href="plot_bounded_integers.html"><span class="doc">Scores out of 100: a discretized logistic mixture against label and count heads</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scores out of 100: a discretized logistic mixture against label and count heads</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A sensor saturates: it reports clip(y, 0, 10). Readings at 0 or 10 mean &quot;at or beyond the bound&quot;. A normal head treats them as exact values and bends its estimate of the signal towards the bounds. A truncated head is no fix: it assumes values never reach the bounds, so it can only explain piles of readings at a bound by moving the parent loc far outside. The censored (Tobit) head models the clipping itself and recovers the latent signal."><img alt="" src="../_images/sphx_glr_plot_censored_targets_thumb.png" />
 <p><a class="reference internal" href="plot_censored_targets.html"><span class="doc">Clipped readings: normal, truncated and censored heads</span></a></p>
   <div class="sphx-glr-thumbnail-title">Clipped readings: normal, truncated and censored heads</div>
@@ -510,12 +521,18 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="Some targets are computed from the model&#x27;s own predictions, so they move as the model learns, and they carry noise. Here the model learns the solution of the fixed-point equation"><img alt="" src="../_images/sphx_glr_plot_histogram_thumb.png" />
 <p><a class="reference internal" href="plot_histogram.html"><span class="doc">Targets that move: a histogram head against a normal head</span></a></p>
   <div class="sphx-glr-thumbnail-title">Targets that move: a histogram head against a normal head</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The noise is Student&#x27;s t with 2 degrees of freedom: its variance is infinite, and a few targets lie hundreds of noise scales from the signal. A histogram head with equal bins cannot serve such targets well. With bounds=&quot;auto&quot; the bins span the most extreme training targets, so almost all of them fall in a few bins. With robust=True the bins are narrow, but the rare test targets beyond the bounds get zero density. Building the head with spacing=&quot;quantile&quot;, tails=&quot;gpd&quot; puts the inner edges at quantiles of the training targets, where the data are, and replaces the outer two bins with generalised Pareto tails fitted to the training targets beyond them, so every target has a density. The spline quantile head, which assumes no family either and is trained with the CRPS, is the reference: on this task the two score about the same, and its tails are the more accurate."><img alt="" src="../_images/sphx_glr_plot_histogram_tails_thumb.png" />
+<p><a class="reference internal" href="plot_histogram_tails.html"><span class="doc">Heavy tails: quantile edges and Pareto tails for a histogram head</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Heavy tails: quantile edges and Pareto tails for a histogram head</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) learns an embedding: the encoder maps each image to a distribution over a code z. The usual code lives in \mathbb{R}^d with a normal prior. Data with a periodic structure, such as the angle of a rotated object, has no natural place in it: a code on a line must cut the circle of angles open somewhere, and images on either side of the cut get distant codes. A hyperspherical VAE puts the code on the sphere instead: the encoder ends in kleros.layers.PowerSpherical, whose rsample gives reparameterised codes, and kl_divergence_uniform is the KL term against the uniform prior on the sphere, in closed form. Here the images are the ankle boots of Fashion-MNIST, each rotated by a random angle, and a code on the circle S^1 is compared with a normal code on the line: both have one degree of freedom."><img alt="" src="../_images/sphx_glr_plot_hyperspherical_vae_thumb.png" />
 <p><a class="reference internal" href="plot_hyperspherical_vae.html"><span class="doc">Embeddings on the sphere: a hyperspherical variational autoencoder</span></a></p>
   <div class="sphx-glr-thumbnail-title">Embeddings on the sphere: a hyperspherical variational autoencoder</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A classifier&#x27;s features can carry anything about the input that helps fit the training labels. The information bottleneck asks for features z that keep what predicts the label y and forget the rest of the input x: it trades I(z; y) against I(z; x). The variational information bottleneck (VIB) [1]_ makes this a loss. The encoder gives a distribution q(z \mid x), a classifier predicts y from a sample of it, and the rate R(x) = \mathrm{KL}(q(z \mid x) \,\|\, m(z)), an upper bound on I(z; x), is added with a weight \beta:"><img alt="" src="../_images/sphx_glr_plot_information_bottleneck_thumb.png" />
 <p><a class="reference internal" href="plot_information_bottleneck.html"><span class="doc">Keep only what predicts the label: a variational information bottleneck</span></a></p>
   <div class="sphx-glr-thumbnail-title">Keep only what predicts the label: a variational information bottleneck</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Every item carries six yes-or-no tags. An item has one of three hidden styles, and each style switches on its own set of tags; a tag disagrees with its style now and then. The style depends on two features, but only through a probability, so for many items the model cannot tell the style from the features alone, and the tags are correlated given the features: if one tag of a style is on, the others of that style probably are too."><img alt="" src="../_images/sphx_glr_plot_joint_labels_thumb.png" />
+<p><a class="reference internal" href="plot_joint_labels.html"><span class="doc">Tags that go together: an any-order joint head against independent labels</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Tags that go together: an any-order joint head against independent labels</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) compresses each image into a code z of d numbers, from which its decoder gives a distribution over the pixels. How many numbers to keep per image is often decided later, when the codes are stored or sent: a plain VAE then has to be retrained for each size, because cutting its code to its first m numbers removes information that the decoder needs and spreads over every coordinate."><img alt="" src="../_images/sphx_glr_plot_matryoshka_vae_thumb.png" />
 <p><a class="reference internal" href="plot_matryoshka_vae.html"><span class="doc">Codes that can be cut: a nested VAE of handwritten digits</span></a></p>
   <div class="sphx-glr-thumbnail-title">Codes that can be cut: a nested VAE of handwritten digits</div>
@@ -540,6 +557,9 @@ script runs as is: <code class="docutils literal notranslate"><span class="pre">
 </div><div class="sphx-glr-thumbcontainer" tooltip="A Bayesian linear last layer knows how far an input is from the training features along the directions those features span. Between two clusters of data the features of a network interpolate, so the layer stays confident there. A Gaussian process does not: its uncertainty depends on the distance to the training data itself."><img alt="" src="../_images/sphx_glr_plot_random_fourier_features_thumb.png" />
 <p><a class="reference internal" href="plot_random_fourier_features.html"><span class="doc">Random Fourier features: a Gaussian process from a linear last layer</span></a></p>
   <div class="sphx-glr-thumbnail-title">Random Fourier features: a Gaussian process from a linear last layer</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A network that fits a few training rows too closely also learns too small a scale: its predicted intervals are too narrow on new rows, and fewer targets fall inside them than their level says. head.fit_calibration_ fits one factor per target on held-out rows, σ-scaling (Laves et al., 2020), and multiplies every scale of the head by it, without touching the network. This example trains a normal head until it overfits, then compares it before and after σ-scaling, and with the same network stopped early on the held-out rows."><img alt="" src="../_images/sphx_glr_plot_regression_calibration_thumb.png" />
+<p><a class="reference internal" href="plot_regression_calibration.html"><span class="doc">Overconfident regression: recalibrate the scale with σ-scaling</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Overconfident regression: recalibrate the scale with σ-scaling</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A trained model can be served as an ONNX graph (kleros.serving.export_onnx), as a PyTorch program (kleros.serving.export_pt2), or as a program compiled ahead of time by AOTInductor (``export_pt2(aoti=True)``). All three compute the same named outputs from the inputs. This example checks that they agree with the eager model and compares their latency for a gamma head, whose quantiles invert the incomplete gamma function by Newton&#x27;s method."><img alt="" src="../_images/sphx_glr_plot_serving_formats_thumb.png" />
 <p><a class="reference internal" href="plot_serving_formats.html"><span class="doc">Serving formats: ONNX, torch.export and AOTInductor</span></a></p>
   <div class="sphx-glr-thumbnail-title">Serving formats: ONNX, torch.export and AOTInductor</div>

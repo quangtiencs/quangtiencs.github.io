@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -473,7 +473,7 @@ that computes the served quantities directly:</p>
 </div>
 <p>The model is exported in <code class="docutils literal notranslate"><span class="pre">eval()</span></code> mode under <code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>, and its previous modes
 are restored. Dim 0 of every input is dynamic; each example input needs a batch size of at
-least 2, because <a class="reference external" href="https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/export/api_reference.html#torch.export.export" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.export.export()</span></code></a> specialises size-1 dims.</p>
+least 2, because <a class="reference external" href="https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/export/api_reference.html#torch.export.export" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.export.export()</span></code></a> specialises size-1 dims.</p>
 <p>A model with <a class="reference internal" href="../glossary.html#term-per-row-statistics"><span class="xref std std-term">per-row statistics</span></a> (see <a class="reference internal" href="per_row_stats.html#per-row-stats"><span class="std std-ref">Per-row statistics</span></a>) takes them as more
 inputs, and each one becomes a named input of the graph:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_onnx</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="n">exposure</span><span class="p">[:</span><span class="mi">8</span><span class="p">]),</span> <span class="s2">"claims.onnx"</span><span class="p">,</span>
@@ -492,7 +492,9 @@ the same digits: <code class="docutils literal notranslate"><span class="pre">up
 <code class="docutils literal notranslate"><span class="pre">has_entropy</span></code> also serve the summary <code class="docutils literal notranslate"><span class="pre">&quot;entropy&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">include_params=True</span></code> adds
 <code class="docutils literal notranslate"><span class="pre">&quot;params.&lt;name&gt;&quot;</span></code> outputs.
 With <code class="docutils literal notranslate"><span class="pre">noise_input=True</span></code> the graph takes noise drawn by the caller, shape
-<code class="docutils literal notranslate"><span class="pre">[S,</span> <span class="pre">B...,</span> <span class="pre">*event_shape]</span></code> with a dynamic <code class="docutils literal notranslate"><span class="pre">S</span></code>, and returns <code class="docutils literal notranslate"><span class="pre">&quot;sample&quot;</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">[S,</span> <span class="pre">B...,</span> <span class="pre">*event_shape]</span></code> with a dynamic <code class="docutils literal notranslate"><span class="pre">S</span></code>, and returns <code class="docutils literal notranslate"><span class="pre">&quot;sample&quot;</span></code>. The Tweedie
+head has no quantiles and no noise to transform, so it serves neither
+(<a class="reference internal" href="heads.html#heads-tweedie"><span class="std std-ref">Tweedie</span></a>).</p>
 </section>
 <section id="metadata">
 <h3>Metadata<a class="headerlink" href="#metadata" title="Link to this heading">#</a></h3>
@@ -512,7 +514,7 @@ with each quantile’s exact float level. Read it with <code class="docutils lit
 <section id="pytorch-programs">
 <span id="serving-pt2"></span><h2>PyTorch programs<a class="headerlink" href="#pytorch-programs" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../api/generated/kleros.serving.export_pt2.html#kleros.serving.export_pt2" title="kleros.serving.export_pt2"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.export_pt2()</span></code></a> exports the same served module with
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/export/api_reference.html#torch.export.export" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.export.export()</span></code></a>, and <a class="reference internal" href="../api/generated/kleros.serving.load_pt2.html#kleros.serving.load_pt2" title="kleros.serving.load_pt2"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.load_pt2()</span></code></a> loads it as a
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/export/api_reference.html#torch.export.export" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.export.export()</span></code></a>, and <a class="reference internal" href="../api/generated/kleros.serving.load_pt2.html#kleros.serving.load_pt2" title="kleros.serving.load_pt2"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.load_pt2()</span></code></a> loads it as a
 <a class="reference internal" href="../api/generated/kleros.serving.ServedProgram.html#kleros.serving.ServedProgram" title="kleros.serving.ServedProgram"><code class="xref py py-class docutils literal notranslate"><span class="pre">ServedProgram</span></code></a>, which takes and returns tensors by name, like an
 ONNX session:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_pt2</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"model.pt2"</span><span class="p">,</span> <span class="n">quantiles</span><span class="o">=</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))</span>

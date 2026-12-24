@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentKumaraswamy
+====================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentKumaraswamy
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

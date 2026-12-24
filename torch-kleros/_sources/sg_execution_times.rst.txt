@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**13:36.802** total execution time for 39 files **from all galleries**:
+**14:46.369** total execution time for 44 files **from all galleries**:
 
 .. container::
 
@@ -36,7 +36,7 @@ Computation times
      - 01:49.094
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_classifier_comparison.py` (``../examples/plot_classifier_comparison.py``)
-     - 01:23.092
+     - 01:23.814
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_information_bottleneck.py` (``../examples/plot_information_bottleneck.py``)
      - 01:12.920
@@ -55,6 +55,9 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_serving_formats.py` (``../examples/plot_serving_formats.py``)
      - 00:34.274
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_bounded_integers.py` (``../examples/plot_bounded_integers.py``)
+     - 00:32.715
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_hyperspherical_vae.py` (``../examples/plot_hyperspherical_vae.py``)
      - 00:31.200
@@ -95,11 +98,17 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_stack_loss.py` (``../examples/plot_stack_loss.py``)
      - 00:11.617
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_histogram_tails.py` (``../examples/plot_histogram_tails.py``)
+     - 00:10.795
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_beta_regression.py` (``../examples/plot_beta_regression.py``)
      - 00:10.571
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_embedding_retrieval.py` (``../examples/plot_embedding_retrieval.py``)
      - 00:10.377
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_joint_labels.py` (``../examples/plot_joint_labels.py``)
+     - 00:09.246
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_zero_inflated.py` (``../examples/plot_zero_inflated.py``)
      - 00:08.594
@@ -110,8 +119,14 @@ Computation times
    * - :ref:`sphx_glr_auto_examples_plot_overdispersed_counts.py` (``../examples/plot_overdispersed_counts.py``)
      - 00:07.944
      - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_gene_functions.py` (``../examples/plot_gene_functions.py``)
+     - 00:07.466
+     - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_variational_classification.py` (``../examples/plot_variational_classification.py``)
      - 00:06.896
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_regression_calibration.py` (``../examples/plot_regression_calibration.py``)
+     - 00:06.371
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_angles.py` (``../examples/plot_angles.py``)
      - 00:05.898
@@ -126,7 +141,10 @@ Computation times
      - 00:04.496
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_binary_calibration.py` (``../examples/plot_binary_calibration.py``)
-     - 00:04.004
+     - 00:03.970
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_plot_numerical_accuracy.py` (``../examples/plot_numerical_accuracy.py``)
+     - 00:03.420
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_heavy_tails.py` (``../examples/plot_heavy_tails.py``)
      - 00:03.245
@@ -142,9 +160,6 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_onnx_export.py` (``../examples/plot_onnx_export.py``)
      - 00:01.628
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_plot_numerical_accuracy.py` (``../examples/plot_numerical_accuracy.py``)
-     - 00:01.135
      - 0.0
    * - :ref:`sphx_glr_auto_examples_plot_doctor_visits.py` (``../examples/plot_doctor_visits.py``)
      - 00:00.808

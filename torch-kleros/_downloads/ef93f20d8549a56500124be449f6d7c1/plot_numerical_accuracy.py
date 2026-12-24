@@ -54,45 +54,64 @@ def beta_args() -> tuple[np.ndarray, ...]:
     return a, b, x
 
 
-def special_errors(dtype: torch.dtype) -> dict[str, float]:
+def special_points(dtype: torch.dtype) -> dict[str, tuple[np.ndarray, np.ndarray, str]]:
+    """Kleros and SciPy on each function's grid, and how the table measures the error.
+
+    ``"abs"`` is ``|Kleros - SciPy|``, ``"rel"`` is ``|Kleros / SciPy - 1|``, and the
+    logarithm of the Bessel function takes ``|Kleros - SciPy| / max(|SciPy|, 1)``.
+    """
     t = lambda v: torch.as_tensor(v, dtype=dtype)  # noqa: E731
     out = {}
     (x,) = rounded(dtype, np.geomspace(1e-4, 1e5, 2000))
-    out["lgamma (rel.)"] = np.abs(_math.lgamma(t(x)).double().numpy() / special.gammaln(x) - 1)[
-        np.abs(special.gammaln(x)) > 0.1
-    ].max()
+    keep = np.abs(special.gammaln(x)) > 0.1
+    ref = special.gammaln(x)[keep]
+    out["lgamma (rel.)"] = (_math.lgamma(t(x)).double().numpy()[keep], ref, "rel")
     (z,) = rounded(dtype, np.linspace(-30, 8, 2000))
-    out["ndtr (abs.)"] = np.abs(_math.ndtr(t(z)).double().numpy() - special.ndtr(z)).max()
+    out["ndtr (abs.)"] = (_math.ndtr(t(z)).double().numpy(), special.ndtr(z), "abs")
     (z,) = rounded(dtype, np.linspace(-300, 5, 2000))
-    lp = special.log_ndtr(z)
-    out["log_ndtr (rel.)"] = np.abs(_math.log_ndtr_safe(t(z)).double().numpy() / lp - 1).max()
+    ref = special.log_ndtr(z)
+    out["log_ndtr (rel.)"] = (_math.log_ndtr_safe(t(z)).double().numpy(), ref, "rel")
     (p,) = rounded(dtype, np.geomspace(1e-30, 0.5, 2000))
     ref = special.ndtri(p)
     got = _math.ndtri(t(p), t(1 - p)).double().numpy()
     keep = np.abs(ref) > 1e-3  # ndtri(0.5) = 0 has no relative error
-    out["ndtri (rel.)"] = np.abs(got[keep] / ref[keep] - 1).max()
+    out["ndtri (rel.)"] = (got[keep], ref[keep], "rel")
     a, x = rounded(dtype, *gamma_args())
-    got = _math.gammainc(t(a), t(x)).double().numpy()
-    out["gammainc (abs.)"] = np.abs(got - special.gammainc(a, x)).max()
+    ref = special.gammainc(a, x)
+    out["gammainc (abs.)"] = (_math.gammainc(t(a), t(x)).double().numpy(), ref, "abs")
     a, b, x = rounded(dtype, *beta_args())
+    ref = special.betainc(a, b, x)
     got = _math.betainc(t(a), t(b), t(x), t(1 - x)).double().numpy()
-    out["betainc (abs.)"] = np.abs(got - special.betainc(a, b, x)).max()
+    out["betainc (abs.)"] = (got, ref, "abs")
     (k,) = rounded(dtype, np.geomspace(1e-3, 1e4, 1000))
-    worst = 0.0
+    got, ref = [], []
     for nu in (0.0, 0.5, 4.5, 50.0):
-        ref = np.log(special.ive(nu, k)) - nu * np.log(k)
-        got = _math.log_bessel_iv_scaled(nu, t(k)).double().numpy()
-        worst = max(worst, (np.abs(got - ref) / np.maximum(np.abs(ref), 1)).max())
-    out["log Bessel I (rel.)"] = worst
+        ref.append(np.log(special.ive(nu, k)) - nu * np.log(k))
+        got.append(_math.log_bessel_iv_scaled(nu, t(k)).double().numpy())
+    out["log Bessel I (rel.)"] = (np.concatenate(got), np.concatenate(ref), "bessel")
     (x,) = rounded(
         dtype, np.concatenate([-np.geomspace(1e-8, 30, 500), np.geomspace(1e-8, 30, 500)])
     )
-    out["expm1 (rel.)"] = np.abs(_math.expm1(t(x)).double().numpy() / np.expm1(x) - 1).max()
+    ref = np.expm1(x)
+    out["expm1 (rel.)"] = (_math.expm1(t(x)).double().numpy(), ref, "rel")
     return out
 
 
+def table_error(got: np.ndarray, ref: np.ndarray, kind: str) -> float:
+    if kind == "rel":
+        return np.abs(got / ref - 1).max()
+    if kind == "bessel":
+        return (np.abs(got - ref) / np.maximum(np.abs(ref), 1)).max()
+    return np.abs(got - ref).max()
+
+
+def special_errors(points: dict[str, tuple[np.ndarray, np.ndarray, str]]) -> dict[str, float]:
+    return {name: table_error(*point) for name, point in points.items()}
+
+
 with torch.no_grad():
-    special_table = {name: special_errors(dtype) for name, dtype in DTYPES.items()}
+    special_grid = {name: special_points(dtype) for name, dtype in DTYPES.items()}
+special_table = {name: special_errors(points) for name, points in special_grid.items()}
 
 print(f"{'function':22} {'float32':>9} {'float64':>9}")
 for fn in special_table["float32"]:
@@ -338,3 +357,223 @@ plt.show()
 #   :math:`10^{-5}` in level, well inside the :math:`10^{-4}` of the "special" tier.
 # * Quantiles of counts match SciPy here; where a level lies closer to a jump of the cdf
 #   than the cdf's own error, one can be one off, by a level error of that size.
+
+# %%
+# The special functions, point by point
+# -------------------------------------
+# The table above keeps the worst point of each grid, and its grids keep the shapes at
+# most 200. The next figure shows every point of one slice per method, one argument
+# varying and the others fixed, over the whole domain that ``CATALOG.md`` states, and
+# with a row for each branch the table leaves out: Temme's expansion of the incomplete
+# gamma function from :math:`a = 300`, Paulson's approximation of the incomplete beta
+# function from :math:`ab/(a + b) = 1000`, and a large order of the Bessel function.
+# ``gammainc(30, x)`` runs far into the upper tail, where the catalog places the worst
+# float32 error of the series; ``betainc(1600, 2700, x)`` lies just above the switch to
+# Paulson's approximation, where the catalog places its worst float64 error.
+#
+# Kleros is in the first column and SciPy in the second, both on the same axes; the
+# curves are drawn from float32, the precision of a served graph. The dotted vertical
+# lines mark the switch points between two formulas along the slice. The third column
+# shows the absolute differences :math:`|\text{Kleros} - \text{SciPy}|`, in the units of
+# the function, as one box per dtype: the box spans the middle half of the points, the
+# line in it is the median, and the whiskers reach 1.5 times the box beyond it. The
+# dashed lines mark the machine epsilon of each dtype, as in the first figure.
+# Differences of exactly 0 are drawn at :math:`10^{-17}`. Inside these ranges SciPy
+# agrees with mpmath at 40 digits to better than :math:`10^{-12}` relative to the value
+# (checked once, not here, since the example does not need mpmath).
+
+
+def fixed(*values):
+    """The inputs of a slice: ``values`` broadcast to its argument, then the argument."""
+    return lambda x: (*(torch.full_like(x, v) for v in values), x)
+
+
+def scipy_ndtri(p, q):
+    return np.where(p < q, special.ndtri(p), -special.ndtri(q))
+
+
+def scipy_log_bessel(nu):
+    return lambda k: np.log(special.ive(nu, k)) - nu * np.log(k)
+
+
+def two_sided(low, high, n=200):
+    """``n`` points from ``-high`` to ``-low`` and ``n`` from ``low`` to ``high``."""
+    return np.concatenate([-np.geomspace(high, low, n), np.geomspace(low, high, n)])
+
+
+ACKLAM = math.log(0.02425 / (1 - 0.02425))  # log odds of the switch of ndtri
+# name: grid, inputs from the argument, Kleros, SciPy, x scale, switch points
+SLICES = {
+    "lgamma(x)": (
+        np.geomspace(1e-3, 1e5, 400),
+        fixed(),
+        _math.lgamma,
+        special.gammaln,
+        "log",
+        (),
+    ),
+    "ndtr(z)": (np.linspace(-30, 8, 400), fixed(), _math.ndtr, special.ndtr, "linear", (-1.5,)),
+    "log_ndtr(z)": (
+        np.linspace(-300, 5, 400),
+        fixed(),
+        _math.log_ndtr_safe,
+        special.log_ndtr,
+        "linear",
+        (-1.5,),
+    ),
+    "ndtri, log(p / (1 - p))": (
+        np.linspace(-69, 69, 400),
+        lambda x: (torch.sigmoid(x), torch.sigmoid(-x)),
+        _math.ndtri,
+        scipy_ndtri,
+        "linear",
+        (ACKLAM, -ACKLAM),
+    ),
+    "gammainc(30, x)": (
+        np.linspace(0, 250, 400),
+        fixed(30.0),
+        _math.gammainc,
+        special.gammainc,
+        "linear",
+        (),
+    ),
+    "gammainc(500, x)": (
+        np.linspace(1, 1400, 400),
+        fixed(500.0),
+        _math.gammainc,
+        special.gammainc,
+        "linear",
+        (),
+    ),
+    "betainc(2, 5, x)": (
+        np.linspace(0, 1, 400),
+        lambda x: (torch.full_like(x, 2.0), torch.full_like(x, 5.0), x, 1 - x),
+        _math.betainc,
+        lambda a, b, x, y: special.betainc(a, b, x),
+        "linear",
+        (0.5,),
+    ),
+    "betainc(1600, 2700, x)": (
+        np.linspace(0.33, 0.42, 400),
+        lambda x: (torch.full_like(x, 1600.0), torch.full_like(x, 2700.0), x, 1 - x),
+        _math.betainc,
+        lambda a, b, x, y: special.betainc(a, b, x),
+        "linear",
+        (),
+    ),
+    "log Bessel I, ν = 0.5": (
+        np.geomspace(1e-3, 1e6, 400),
+        fixed(),
+        lambda k: _math.log_bessel_iv_scaled(0.5, k),
+        scipy_log_bessel(0.5),
+        "log",
+        (math.sqrt(15**2 - 0.5**2),),
+    ),
+    "log Bessel I, ν = 50": (
+        np.geomspace(1e-3, 1e6, 400),
+        fixed(),
+        lambda k: _math.log_bessel_iv_scaled(50.0, k),
+        scipy_log_bessel(50.0),
+        "log",
+        (),
+    ),
+    "expm1(x)": (two_sided(1e-8, 15), fixed(), _math.expm1, np.expm1, "symlog", (-0.1, 0.1)),
+}
+
+
+def slice_values(grid, inputs, kleros_fn, scipy_fn, dtype):
+    """The argument in ``dtype``, SciPy in float64 and Kleros in ``dtype``, same inputs."""
+    x = torch.as_tensor(grid, dtype=dtype)
+    args = inputs(x)
+    with torch.no_grad():
+        got = kleros_fn(*args).double().numpy()
+    return x.double().numpy(), scipy_fn(*(v.double().numpy() for v in args)), got
+
+
+slices = {
+    name: {d: slice_values(*spec[:4], dt) for d, dt in DTYPES.items()}
+    for name, spec in SLICES.items()
+}
+header = f"{'median f32':>10} {'max f32':>9} {'median f64':>10} {'max f64':>9}"
+print(f"{'|Kleros - SciPy|':24} {header}")
+for name, by_dtype in slices.items():
+    diffs = {d: np.abs(got - ref) for d, (_, ref, got) in by_dtype.items()}
+    print(
+        f"{name:24} {np.median(diffs['float32']):10.1e} {diffs['float32'].max():9.1e}"
+        f" {np.median(diffs['float64']):10.1e} {diffs['float64'].max():9.1e}"
+    )
+
+fig, axes = plt.subplots(
+    len(SLICES),
+    3,
+    figsize=(11, 1.9 * len(SLICES)),
+    gridspec_kw={"width_ratios": [1, 1, 1.2]},
+    layout="constrained",
+)
+for row, (name, by_dtype) in zip(axes, slices.items(), strict=True):
+    *_, xscale, switches = SLICES[name]
+    x, ref, got = by_dtype["float32"]
+    row[0].plot(x, got, color="C0", lw=1.8)
+    row[1].plot(x, ref, color="0.3", lw=1.8)
+    row[1].sharex(row[0])
+    row[1].sharey(row[0])
+    for ax in row[:2]:
+        if xscale == "symlog":  # linear inside the Taylor series, logarithmic outside
+            ax.set_xscale("symlog", linthresh=0.1)
+            ax.set_yscale("symlog", linthresh=0.1)
+            ax.set_xticks([-10, -0.1, 0, 0.1, 10], ["-10", "-0.1", "0", "0.1", "10"])
+            ax.set_yticks([-1, 0, 1e2, 1e4, 1e6], ["-1", "0", "1e2", "1e4", "1e6"])
+            ax.minorticks_off()
+            ax.set_ylim(-1.3, None)
+        else:
+            ax.set_xscale(xscale)
+        for switch in switches:
+            ax.axvline(switch, color="0.5", ls=":", lw=1)
+        ax.grid(alpha=0.3)
+    row[0].set_ylabel(name, fontsize=8)
+    diffs = [np.maximum(np.abs(g - r), FLOOR) for _, r, g in by_dtype.values()]
+    box = row[2].boxplot(
+        diffs,
+        orientation="horizontal",
+        widths=0.6,
+        patch_artist=True,
+        medianprops={"color": "black"},
+        flierprops={"marker": ".", "markersize": 2},
+    )
+    for patch, d in zip(box["boxes"], DTYPES, strict=True):
+        patch.set_facecolor(COLORS[d])
+        patch.set_alpha(0.6)
+    for d in DTYPES:
+        row[2].axvline(EPS[d], color=COLORS[d], ls="--", lw=0.8)
+    row[2].set_yticks([1, 2], list(DTYPES), fontsize=8)
+    row[2].invert_yaxis()
+    row[2].set_xscale("log")
+    row[2].set_xlim(FLOOR / 3, 10)
+    row[2].grid(axis="x", alpha=0.3)
+axes[0, 0].set_title("Kleros, float32", fontsize=10)
+axes[0, 1].set_title("SciPy, float64", fontsize=10)
+axes[0, 2].set_title("|Kleros - SciPy|", fontsize=10)
+plt.show()
+
+# %%
+# Kleros and SciPy draw the same curve in every row, on both sides of every switch
+# point. Two float64 rows show the error of an approximation rather than of rounding.
+# The logarithm of the Bessel function for :math:`\nu = 0.5` reaches 5.3e-10 just above
+# its switch, where the Debye expansion, sized for float32, is at its coarsest. The
+# incomplete beta function at :math:`a = 1600, b = 2700` is the only row where float64
+# is no better than float32, its two boxes at the same place and a worst difference of
+# 1.5e-06: Paulson's approximation, whose error does not depend on the dtype and shrinks
+# as :math:`ab/(a + b)` grows. Both stay below the bound that ``CATALOG.md`` states for
+# their branch, and so does every other row. Temme's expansion of the incomplete gamma
+# function at :math:`a = 500` stays within a few float64 roundings. The float64
+# differences of ``lgamma`` (1.2e-10) and ``log_ndtr`` (1.5e-11) look large only
+# because their values are: they are as large as SciPy's own distance from mpmath there.
+#
+# In float32 the largest absolute differences belong to the same functions, whose values
+# are large on their slices: ``lgamma`` (8.5e-02, where it exceeds a million), ``expm1``
+# (1.3e-01, where it exceeds three million) and ``log_ndtr`` (4.3e-03, where it falls to
+# :math:`-45\,000`), a few float32 roundings of the value each, which is why the table
+# measures them in relative error. ``gammainc(30, x)`` reaches its float32 worst,
+# 1.5e-05, far in the upper tail, more than twenty standard deviations above the mean,
+# where the prefactor and the log of the sum cancel in the exponent; its median is tiny
+# because most of the slice lies where the function is 0 or 1 to a float64 rounding.

@@ -39,7 +39,9 @@ binomial heads find it from a signed root (below), the discrete Laplace head in 
 form, and the beta-binomial head by counting a table of its cdf. The copulas return the
 quantiles of their marginal head. Labels, directions and SPD matrices have no order, so
 their ``quantiles`` raises
-``NotImplementedError``. The table lists the strategy of every head.
+``NotImplementedError``; so does the Tweedie head's, whose cdf is a series that a root
+finder would repeat at every step (:ref:`heads-tweedie`). The table lists the strategy of
+every head.
 
 Both root finders unroll their steps, so exported graphs have a fixed size. Gradients
 do not pass through the loop, whose comparisons have no derivative. They follow the
@@ -69,12 +71,15 @@ Head                                                                        Stra
 :class:`~kleros.layers.IndependentAsymmetricLaplace`                        closed form        piecewise in ``q`` around ``p0 = k**2 / (1 + k**2)``
 :class:`~kleros.layers.IndependentJohnsonSU`                                closed form        ``loc + scale * sinh((z - skewness) / tailweight)``
 :class:`~kleros.layers.IndependentSplineQuantile`                           closed form        linear between the knots, a logarithm in the tails; the piece is found in Python
-:class:`~kleros.layers.IndependentHistogram`                                closed form        the first bin whose cumulative mass reaches ``q``, then linear within it
+:class:`~kleros.layers.IndependentHistogram`                                closed form        the first bin whose cumulative mass reaches ``q``, then linear within it; a tail inverts its survival function
 :class:`~kleros.layers.IndependentBernoulli`                                closed form        ``1`` if ``q > 1 - p`` else ``0``; no default levels
 :class:`~kleros.layers.IndependentWeibull`                                  closed form        ``scale * (-log(1 - q))**(1 / concentration)``
+:class:`~kleros.layers.IndependentLogLogistic`                              closed form        ``scale * (q / (1 - q))**(1 / concentration)``, the log-odds from Python
+:class:`~kleros.layers.IndependentDagum`                                    closed form        ``scale * exp(t / concentration)``, ``t = log(s / (1 - s))``, ``s = q**(1 / shape)``
 :class:`~kleros.layers.IndependentLevy`                                     closed form        ``scale / a**2``, ``a = -Phi^-1(q / 2)`` from :class:`statistics.NormalDist`
 :class:`~kleros.layers.IndependentGamma`                                    Newton             in ``log y``; bracket from ``P(k, x) <= x**k / Gamma(k + 1)`` and Cantelli; special tier
 :class:`~kleros.layers.IndependentBeta`                                     Halley             in ``logit y`` down to the smallest subnormal; special tier
+:class:`~kleros.layers.IndependentKumaraswamy`                              closed form        ``(1 - (1 - q)**(1 / concentration0))**(1 / concentration1)``, ``log(1 - q)`` from Python
 :class:`~kleros.layers.IndependentPoisson`                                  signed root        Newton on ``G(x) = ndtri(q)``, then two integer bisection steps
 :class:`~kleros.layers.IndependentNegativeBinomial`                         signed root        from the gamma quantile, Newton on ``G(m) = G_gamma(x_q)``, then two integer bisection steps
 :class:`~kleros.layers.IndependentCategorical`                              none               labels have no order: ``NotImplementedError``
@@ -86,6 +91,7 @@ Head                                                                        Stra
 :class:`~kleros.layers.IndependentMixtureStudentT`                          bisection          on ``betainc``; special tier
 :class:`~kleros.layers.IndependentHurdleLogNormal`                          closed form        0 below ``P(y = 0)``, else the log-normal ``ndtri`` form
 :class:`~kleros.layers.IndependentHurdleGamma`                              Newton             0 below ``P(y = 0)``, else the gamma quantile; special tier
+:class:`~kleros.layers.IndependentTweedie`                                  none               a series of incomplete gamma functions to invert: ``NotImplementedError``
 :class:`~kleros.layers.IndependentZeroInflatedPoisson`                      signed root        0 below ``pi``, else the Poisson quantile at ``(q - pi) / (1 - pi)``
 :class:`~kleros.layers.IndependentZeroInflatedNegativeBinomial`             signed root        0 below ``pi``, else the negative binomial quantile at ``(q - pi) / (1 - pi)``
 :class:`~kleros.layers.MultivariateNormalTriL`                              closed form        marginal, ``loc + norm(L_i) * ndtri(q)``

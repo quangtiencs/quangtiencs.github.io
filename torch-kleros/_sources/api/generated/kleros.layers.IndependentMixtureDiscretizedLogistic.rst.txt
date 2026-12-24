@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentMixtureDiscretizedLogistic
+===================================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentMixtureDiscretizedLogistic
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

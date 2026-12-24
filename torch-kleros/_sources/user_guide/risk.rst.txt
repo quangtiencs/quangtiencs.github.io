@@ -62,7 +62,12 @@ the distribution has no mean, the expected excess and the upper tail mean are in
 so is the lower one unless the support is bounded below: the Cauchy head has no
 ``has_cvar``, the Student's t head raises ``ValueError`` for all three when ``df <= 1``, and
 the Lévy head (:ref:`heads-levy`) raises it for ``expected_excess`` and ``upper_cvar``
-only, since its targets are positive and its ``lower_cvar`` is finite.
+only, since its targets are positive and its ``lower_cvar`` is finite. Where the network
+sets the tail, the head cannot raise without reading tensor values: the log-logistic and
+Dagum heads (:ref:`heads-loglogistic`, :ref:`heads-dagum`) return ``inf`` for the
+excess and the upper tail mean of the rows whose ``concentration`` is at most 1. Their
+lower tail mean stays finite there and is served down to a ``concentration`` of one half
+(for the Dagum head, up to a ``shape`` of 20), NaN below (design 0033).
 
 The expected excess is the integral of the survival function,
 :math:`\mathbb{E}[(Y - k)^+] = \int_k^\infty P(Y > x) \, dx`, so it decreases in ``k``
@@ -80,7 +85,28 @@ How they are computed
 Every value is in closed form; ``SPEC.md`` §9.15 and §9.16 list the formulas, and each
 head's Notes its own. A location-scale head serves ``loc + scale * c``, with the
 constant ``c`` of the standard distribution computed once in Python, so the conditional
-value at risk costs a multiply and an add per level, like a quantile. The log-normal head
+value at risk costs a multiply and an add per level, like a quantile. The multivariate
+normal and Student's t heads serve the tails of each element's marginal the same way, and
+the regression last layers those of their predictive distribution. The truncated and
+censored normal heads split the interval at the median of the parent normal and write
+each piece with the Mills ratio, so that an interval far in a tail keeps its relative
+accuracy; the skew Student's t head adds positive terms of the Student's t on each side
+of ``loc``. The beta, Dirichlet and zero-one-inflated beta heads take their lower
+tail mean from the incomplete beta function at ``a + 1`` where the quantile lies below
+one half, so that a tail far below its quantile keeps its digits. The Poisson head takes
+its excess from the gamma function of the dual, the gamma deficit, and the discrete
+Laplace head sums its geometric tails in a form whose large terms cancel by hand. The
+beta-binomial head sums its excess and its entropy over the table of masses of its cdf,
+positive terms only. The histogram and spline quantile heads add one uniform piece at a
+time. A mixture sums
+the excesses of its components and finds its quantile by bisection, whose error enters
+the conditional value at risk only to second order; the hurdle heads add the atom of the
+gate at 0, the right-censored heads serve the tails of their latent time, the
+copulas those of their marginal head, and the average of an ensemble those of the
+mixture of its members that also gives its quantiles. Without a mean, the lower tail
+of the log-logistic and Dagum heads is an incomplete beta function whose second
+parameter is at most 0, written as a positive series up to a split point and a binomial
+series beyond it. The log-normal head
 forms its tail means in log space, so that a small tail never underflows before the
 division by its mass. Each tail is computed directly, never as the mean minus the other
 tail, which would leave no correct digit in a small tail in float32.
@@ -90,14 +116,31 @@ log-normal heads through the Mills ratio, so that it keeps its relative accuracy
 the tail, where both terms are almost equal. The Student's t head subtracts two terms
 that agree to a factor of ``df`` at most. The gamma entropy cancels the terms of size
 :math:`k \log k` by hand, with Stirling's series, and stays accurate in float32 at any
-concentration.
+concentration; so do the beta and Dirichlet entropies, where the direct form of
+``torch.distributions`` is off by a nat in float32 once the concentration reaches a few
+million. The low-rank multivariate normal takes its log-determinant from Gram-Schmidt
+on the stacked factor rather than from the capacitance matrix, whose Cholesky factor
+fails in float32 when ``scale_diag`` is small next to ``cov_factor``.
+
+The Weibull head needs no subtraction at all: its excess is
+:math:`\lambda \Gamma(1 + 1/k) \, Q(1/k, (t/\lambda)^k)` with :math:`Q` the
+regularised upper incomplete gamma function, and each tail mean is one such term at a
+level fixed in Python. The gamma head writes its excess at or below the mean as two
+positive terms, :math:`\theta (x f(x) + (k - x) Q(k, x))` with :math:`x = t / \theta`;
+far above the mean, where :math:`x f(x)` and :math:`(x - k) Q(k, x)` would cancel, as
+:math:`Q(k, x)` times a factor near 1 from the tail of Legendre's continued fraction.
+Its tail means take the formula of Rockafellar and Uryasev at the quantile that root
+finding returns, written so that the error of that quantile enters only to second order.
 
 The cost is that of the formulas. The entropy and the served tail means cost about as
 much as the mean (a few graph nodes for a location-scale head; about 120 per tail for the
 log-normal and asymmetric Laplace heads). ``expected_excess`` of the Student's t head
 evaluates the incomplete beta function from its Chebyshev form, about 4 times the
 likelihood; that of the log-normal head evaluates every centred form, about 30 times:
-fine for evaluation, costly as a training loss on large batches.
+fine for evaluation, costly as a training loss on large batches. The Weibull and gamma
+tails evaluate the incomplete gamma function several times, tens of times the likelihood,
+and a served gamma tail adds a few thousand nodes to the ONNX graph, since it refines the
+quantile first (design 0027 records the measurements).
 
 Heads with ``has_entropy`` list ``"entropy"`` among their summaries, and
 :func:`kleros.serving.export_onnx` serves the tail means at levels you choose:
@@ -114,10 +157,14 @@ Limits
 ------
 
 The other heads raise ``NotImplementedError``, whose message gives the estimate from
-samples. ``SPEC.md`` §9.17 lists them: some have a closed form that is not written yet (the
-beta, Dirichlet and multivariate normal entropies; the tail risk of the gamma, Weibull,
-count and mixture heads), others have none (the entropy of a mixture, or of a distribution
-with an atom and a density).
+samples. ``SPEC.md`` §9.17 lists them: some have a closed form that is not written yet
+(the entropy of the binomial head, whose number of terms varies by row; the tail risk
+of the binomial and negative binomial heads, which needs positive forms of the
+incomplete beta function; the lower tail of the log-logistic and Dagum heads below a
+``concentration`` of one half), others have none (the entropy of a
+mixture, or of a distribution with an atom and a density). The Tweedie head has no tail
+risk: its CVaR needs the quantiles that it does not have (:ref:`heads-tweedie`). Labels,
+ordered classes, directions and matrices have no tails.
 
 References
 ----------

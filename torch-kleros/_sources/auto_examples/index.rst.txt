@@ -88,6 +88,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The yeast data of Elisseeff and Weston [1]_ hold 2,417 genes of Saccharomyces cerevisiae. Each gene is described by 103 features, from micro-array expression data and phylogenetic profiles, and belongs to some of 14 functional classes, the top level of a hierarchy of gene functions. A gene has four classes on average, and the classes go together: a gene that works in one stage of a process often works in the next. This is the classic test of classifier chains (Read et al. [2]_), which predict the labels one after another, each given the ones before.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_gene_functions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_gene_functions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gene functions of yeast: a joint label head on real multi-label data</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A classifier that says &quot;I am not sure&quot; can mean two things. The input may lie between two classes, where the labels themselves overlap: the uncertainty is aleatoric, and more data would not remove it. Or the input may be unlike anything in the training data: the uncertainty is epistemic, and the prediction should not be trusted at all. SparseGPClassificationCategorical serves the two separately, from one deterministic forward pass: the predictive entropy, high for both, and the feature_log_density of the features, low only for unfamiliar inputs.">
 
 .. only:: html
@@ -258,6 +275,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="An exam is marked out of 100. Two kinds of students sit it: those who have mastered the material score in the high eighties and often hit the ceiling of 100, the others spread around the fifties. Which kind a student is depends on two features, and only through a probability, so for many students the predicted score has two modes. The score is a whole number between 0 and 100, and the distance between scores means something: 99 is close to 100, far from 40.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_bounded_integers_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_bounded_integers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scores out of 100: a discretized logistic mixture against label and count heads</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A sensor saturates: it reports clip(y, 0, 10). Readings at 0 or 10 mean &quot;at or beyond the bound&quot;. A normal head treats them as exact values and bends its estimate of the signal towards the bounds. A truncated head is no fix: it assumes values never reach the bounds, so it can only explain piles of readings at a bound by moving the parent loc far outside. The censored (Tobit) head models the clipping itself and recovers the latent signal.">
 
 .. only:: html
@@ -360,6 +394,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The noise is Student&#x27;s t with 2 degrees of freedom: its variance is infinite, and a few targets lie hundreds of noise scales from the signal. A histogram head with equal bins cannot serve such targets well. With bounds=&quot;auto&quot; the bins span the most extreme training targets, so almost all of them fall in a few bins. With robust=True the bins are narrow, but the rare test targets beyond the bounds get zero density. Building the head with spacing=&quot;quantile&quot;, tails=&quot;gpd&quot; puts the inner edges at quantiles of the training targets, where the data are, and replaces the outer two bins with generalised Pareto tails fitted to the training targets beyond them, so every target has a density. The spline quantile head, which assumes no family either and is trained with the CRPS, is the reference: on this task the two score about the same, and its tails are the more accurate.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_histogram_tails_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_histogram_tails`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Heavy tails: quantile edges and Pareto tails for a histogram head</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A variational autoencoder (VAE) learns an embedding: the encoder maps each image to a distribution over a code z. The usual code lives in \mathbb{R}^d with a normal prior. Data with a periodic structure, such as the angle of a rotated object, has no natural place in it: a code on a line must cut the circle of angles open somewhere, and images on either side of the cut get distant codes. A hyperspherical VAE puts the code on the sphere instead: the encoder ends in kleros.layers.PowerSpherical, whose rsample gives reparameterised codes, and kl_divergence_uniform is the KL term against the uniform prior on the sphere, in closed form. Here the images are the ankle boots of Fashion-MNIST, each rotated by a random angle, and a code on the circle S^1 is compared with a normal code on the line: both have one degree of freedom.">
 
 .. only:: html
@@ -389,6 +440,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Keep only what predicts the label: a variational information bottleneck</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every item carries six yes-or-no tags. An item has one of three hidden styles, and each style switches on its own set of tags; a tag disagrees with its style now and then. The style depends on two features, but only through a probability, so for many items the model cannot tell the style from the features alone, and the tags are correlated given the features: if one tag of a style is on, the others of that style probably are too.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_joint_labels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_joint_labels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tags that go together: an any-order joint head against independent labels</div>
     </div>
 
 
@@ -525,6 +593,23 @@ script runs as is: ``python examples/plot_<topic>.py``.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Random Fourier features: a Gaussian process from a linear last layer</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A network that fits a few training rows too closely also learns too small a scale: its predicted intervals are too narrow on new rows, and fewer targets fall inside them than their level says. head.fit_calibration_ fits one factor per target on held-out rows, σ-scaling (Laves et al., 2020), and multiplies every scale of the head by it, without touching the network. This example trains a normal head until it overfits, then compares it before and after σ-scaling, and with the same network stopped early on the held-out rows.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_plot_regression_calibration_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/plot_regression_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Overconfident regression: recalibrate the scale with σ-scaling</div>
     </div>
 
 
@@ -695,6 +780,7 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_doctor_visits
    /auto_examples/plot_identifiable_vae
    /auto_examples/plot_survival_times
+   /auto_examples/plot_gene_functions
    /auto_examples/plot_sparse_gp_classification
    /auto_examples/plot_ordered_classes
    /auto_examples/plot_classifier_comparison
@@ -705,14 +791,17 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_bayesian_regression
    /auto_examples/plot_beta_regression
    /auto_examples/plot_binary_calibration
+   /auto_examples/plot_bounded_integers
    /auto_examples/plot_censored_targets
    /auto_examples/plot_compositions
    /auto_examples/plot_directions
    /auto_examples/plot_exposure
    /auto_examples/plot_heavy_tails
    /auto_examples/plot_histogram
+   /auto_examples/plot_histogram_tails
    /auto_examples/plot_hyperspherical_vae
    /auto_examples/plot_information_bottleneck
+   /auto_examples/plot_joint_labels
    /auto_examples/plot_matryoshka_vae
    /auto_examples/plot_mixture_density_network
    /auto_examples/plot_multivariate
@@ -721,6 +810,7 @@ script runs as is: ``python examples/plot_<topic>.py``.
    /auto_examples/plot_onnx_export
    /auto_examples/plot_positive_targets
    /auto_examples/plot_random_fourier_features
+   /auto_examples/plot_regression_calibration
    /auto_examples/plot_serving_formats
    /auto_examples/plot_skewed_noise
    /auto_examples/plot_sparse_gp_regression

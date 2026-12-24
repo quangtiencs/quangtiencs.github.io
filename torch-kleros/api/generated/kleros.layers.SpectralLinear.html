@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -360,6 +360,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentAsymmetricLaplace.html">kleros.layers.IndependentAsymmetricLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentJohnsonSU.html">kleros.layers.IndependentJohnsonSU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html">kleros.layers.IndependentSplineQuantile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRationalQuadraticSpline.html">kleros.layers.IndependentRationalQuadraticSpline</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHistogram.html">kleros.layers.IndependentHistogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBernoulli.html">kleros.layers.IndependentBernoulli</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCategorical.html">kleros.layers.IndependentCategorical</a></li>
@@ -370,6 +371,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCensoredNormal.html">kleros.layers.IndependentCensoredNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleLogNormal.html">kleros.layers.IndependentHurdleLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleGamma.html">kleros.layers.IndependentHurdleGamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentTweedie.html">kleros.layers.IndependentTweedie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedPoisson.html">kleros.layers.IndependentZeroInflatedPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedNegativeBinomial.html">kleros.layers.IndependentZeroInflatedNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateNormalTriL.html">kleros.layers.MultivariateNormalTriL</a></li>
@@ -384,11 +386,14 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogLogistic.html">kleros.layers.IndependentLogLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDagum.html">kleros.layers.IndependentDagum</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentGamma.html">kleros.layers.IndependentGamma</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBeta.html">kleros.layers.IndependentBeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentKumaraswamy.html">kleros.layers.IndependentKumaraswamy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentPoisson.html">kleros.layers.IndependentPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
@@ -543,9 +548,9 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.SpectralLinear">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">SpectralLinear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coeff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_power_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SpectralLinear" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
 <p>Linear layer with a soft bound <code class="docutils literal notranslate"><span class="pre">coeff</span></code> on its Lipschitz constant.</p>
-<p>A drop-in replacement for <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> that divides its weight by
+<p>A drop-in replacement for <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> that divides its weight by
 <span class="math notranslate nohighlight">\(\max(1, \sigma / c)\)</span>, where <span class="math notranslate nohighlight">\(\sigma\)</span> is the spectral norm (largest
 singular value) of the weight and <span class="math notranslate nohighlight">\(c\)</span> is <code class="docutils literal notranslate"><span class="pre">coeff</span></code>. The layer then never
 stretches distances between inputs by more than <span class="math notranslate nohighlight">\(c\)</span>. With <span class="math notranslate nohighlight">\(c &lt; 1\)</span>, a
@@ -558,7 +563,7 @@ Gaussian-process last layer, relies on that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>in_features, out_features</strong><span class="classifier">int</span></dt><dd><p>Sizes of each input and output sample, as in <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a>.</p>
+<dt><strong>in_features, out_features</strong><span class="classifier">int</span></dt><dd><p>Sizes of each input and output sample, as in <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a>.</p>
 </dd>
 <dt><strong>coeff</strong><span class="classifier">float</span></dt><dd><p>Bound <span class="math notranslate nohighlight">\(c &gt; 0\)</span> on the spectral norm of the weight in use. Below 1 inside
 residual blocks (for example 0.95); larger values (for example 3) trade the
@@ -611,7 +616,7 @@ u \leftarrow \frac{W v}{\lVert W v \rVert}, \qquad
 <p>The iteration runs in training mode only, without gradient, and in at least
 float32; the gradient flows through <span class="math notranslate nohighlight">\(\hat\sigma\)</span>. In <code class="docutils literal notranslate"><span class="pre">eval</span></code> mode the stored
 <span class="math notranslate nohighlight">\(u, v\)</span> are used as they are, so the layer is deterministic and exports with
-<code class="docutils literal notranslate"><span class="pre">matmul</span></code>, <code class="docutils literal notranslate"><span class="pre">clamp</span></code> and a division. Unlike <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.spectral_norm.html#torch.nn.utils.spectral_norm" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.nn.utils.spectral_norm()</span></code></a>,
+<code class="docutils literal notranslate"><span class="pre">matmul</span></code>, <code class="docutils literal notranslate"><span class="pre">clamp</span></code> and a division. Unlike <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.spectral_norm.html#torch.nn.utils.spectral_norm" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.nn.utils.spectral_norm()</span></code></a>,
 which always divides by <span class="math notranslate nohighlight">\(\hat\sigma\)</span>, the division is soft <a class="reference internal" href="#r81e57748a39d-2" id="id2">[2]</a>: weights whose
 norm is already below <span class="math notranslate nohighlight">\(c\)</span> are left unchanged, as in DUE <a class="reference internal" href="#r81e57748a39d-3" id="id3">[3]</a>. Power iteration
 approaches <span class="math notranslate nohighlight">\(\sigma\)</span> from below, <span class="math notranslate nohighlight">\(\hat\sigma \le \sigma\)</span>, so the bound is
@@ -684,7 +689,7 @@ collapse and deep kernel learning for single forward pass uncertainty”, 2021.
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear.forward" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.nn.Linear.forward</span></code></a></dt><dd><p>The same map with the unnormalised weight.</p>
+<dt><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear.forward" title="(in PyTorch v2.16)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.nn.Linear.forward</span></code></a></dt><dd><p>The same map with the unnormalised weight.</p>
 </dd>
 </dl>
 </div>
@@ -703,7 +708,7 @@ collapse and deep kernel learning for single forward pass uncertainty”, 2021.
 <dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.SpectralLinear.reset_parameters">
 <span class="sig-name descname"><span class="pre">reset_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.SpectralLinear.reset_parameters" title="Link to this definition">#</a></dt>
-<dd><p>Initialise the weights as <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> does; re-estimate the norm.</p>
+<dd><p>Initialise the weights as <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> does; re-estimate the norm.</p>
 <p>The weight is Kaiming-uniform and the bias uniform in
 <code class="docutils literal notranslate"><span class="pre">(-1/sqrt(in_features),</span> <span class="pre">1/sqrt(in_features))</span></code>. The singular vectors restart
 from random unit vectors and take 15 power-iteration steps. The constructor
@@ -711,7 +716,7 @@ calls it.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear.reset_parameters" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.nn.Linear.reset_parameters</span></code></a></dt><dd><p>The initialisation of the weights.</p>
+<dt><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear.reset_parameters" title="(in PyTorch v2.16)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.nn.Linear.reset_parameters</span></code></a></dt><dd><p>The initialisation of the weights.</p>
 </dd>
 </dl>
 </div>

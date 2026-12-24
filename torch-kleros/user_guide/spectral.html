@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -470,7 +470,7 @@ informative for a head that does.</p>
 <p>In <a class="reference internal" href="../auto_examples/plot_spectral_features.html#sphx-glr-auto-examples-plot-spectral-features-py"><span class="std std-ref">Distance-aware features with spectral layers</span></a>, two residual networks
 classify the same data. The distance of their features to the nearest training feature
 follows the distance to the training inputs more closely with
-<a class="reference internal" href="../api/generated/kleros.layers.SpectralLinear.html#kleros.layers.SpectralLinear" title="kleros.layers.SpectralLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralLinear</span></code></a> layers than with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> layers,
+<a class="reference internal" href="../api/generated/kleros.layers.SpectralLinear.html#kleros.layers.SpectralLinear" title="kleros.layers.SpectralLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralLinear</span></code></a> layers than with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> layers,
 which leave a band of low scores that runs away from the data. Along input directions
 the label ignores, the spectral network flags small shifts more reliably.</p>
 </section>
@@ -484,28 +484,28 @@ the label ignores, the spectral network flags small shifts more reliably.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SpectralLinear.html#kleros.layers.SpectralLinear" title="kleros.layers.SpectralLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralLinear</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SpectralConv1d.html#kleros.layers.SpectralConv1d" title="kleros.layers.SpectralConv1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralConv1d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html#torch.nn.Conv1d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv1d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html#torch.nn.Conv1d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv1d</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SpectralConv2d.html#kleros.layers.SpectralConv2d" title="kleros.layers.SpectralConv2d"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralConv2d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv2d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv2d</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SpectralBatchNorm1d.html#kleros.layers.SpectralBatchNorm1d" title="kleros.layers.SpectralBatchNorm1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralBatchNorm1d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#torch.nn.BatchNorm1d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.BatchNorm1d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#torch.nn.BatchNorm1d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.BatchNorm1d</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.SpectralBatchNorm2d.html#kleros.layers.SpectralBatchNorm2d" title="kleros.layers.SpectralBatchNorm2d"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpectralBatchNorm2d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html#torch.nn.BatchNorm2d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.BatchNorm2d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html#torch.nn.BatchNorm2d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.BatchNorm2d</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.AOLLinear.html#kleros.layers.AOLLinear" title="kleros.layers.AOLLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">AOLLinear</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.AOLConv1d.html#kleros.layers.AOLConv1d" title="kleros.layers.AOLConv1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">AOLConv1d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html#torch.nn.Conv1d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv1d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html#torch.nn.Conv1d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv1d</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.AOLConv2d.html#kleros.layers.AOLConv2d" title="kleros.layers.AOLConv2d"><code class="xref py py-class docutils literal notranslate"><span class="pre">AOLConv2d</span></code></a></p></td>
-<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv2d</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Conv2d</span></code></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -525,7 +525,7 @@ singular value. Each spectral layer uses the weight</p>
 <span class="math notranslate nohighlight">\(\hat\sigma\)</span>, which never exceeds <span class="math notranslate nohighlight">\(\sigma\)</span> (see the limits below). The
 division is <strong>soft</strong>:
 weights whose norm is already below <span class="math notranslate nohighlight">\(c\)</span> are left unchanged <a class="footnote-reference brackets" href="#id11" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, as in DUE <a class="footnote-reference brackets" href="#id12" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.spectral_norm.html#torch.nn.utils.spectral_norm" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.nn.utils.spectral_norm()</span></code></a> instead always divides by <span class="math notranslate nohighlight">\(\hat\sigma\)</span> and has no
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.spectral_norm.html#torch.nn.utils.spectral_norm" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.nn.utils.spectral_norm()</span></code></a> instead always divides by <span class="math notranslate nohighlight">\(\hat\sigma\)</span> and has no
 <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p>
 <p><span class="math notranslate nohighlight">\(\hat\sigma\)</span> comes from power iteration <a class="footnote-reference brackets" href="#id13" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> on two stored vectors. In training mode
 each forward pass refines them by one step (<code class="docutils literal notranslate"><span class="pre">n_power_iterations</span></code>), without gradient, and
@@ -537,7 +537,7 @@ like the plain layer.</p>
 input size through the padding and the stride. The power iteration applies the
 convolution and its adjoint to tensors of that size, so the layer takes <code class="docutils literal notranslate"><span class="pre">input_size</span></code>
 and rejects inputs of another size. Normalising the reshaped kernel, as
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.spectral_norm.html#torch.nn.utils.spectral_norm" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.nn.utils.spectral_norm()</span></code></a> does, does not bound the operator norm.</p></li>
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.spectral_norm.html#torch.nn.utils.spectral_norm" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.nn.utils.spectral_norm()</span></code></a> does, does not bound the operator norm.</p></li>
 <li><p><strong>Batch normalisation</strong> in <code class="docutils literal notranslate"><span class="pre">eval</span></code> mode is the per-channel affine map
 <span class="math notranslate nohighlight">\(\gamma_j (x_j - \mu_j) / \sqrt{v_j + \epsilon} + \beta_j\)</span>. Its slope can be large
 when a channel has a small running variance; the layer divides <span class="math notranslate nohighlight">\(\gamma\)</span> so that the
@@ -579,7 +579,7 @@ close to that: hence <em>almost-orthogonal</em>.</p>
 product of its <code class="docutils literal notranslate"><span class="pre">coeff</span></code>, so the margin of its logits certifies that no change of the input below a
 radius flips the prediction. In <a class="reference internal" href="../auto_examples/plot_certified_robustness.html#sphx-glr-auto-examples-plot-certified-robustness-py"><span class="std std-ref">Certified robustness with almost-orthogonal layers</span></a>,
 such a network on the two moons is certified on almost every test point that a gradient
-attack fails to flip. A network of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> layers, nearly as robust in
+attack fails to flip. A network of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html#torch.nn.Linear" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Linear</span></code></a> layers, nearly as robust in
 practice, certifies none at the same radius: the product of the spectral norms of its
 weights, over a hundred, is too loose a bound.
 The example also certifies an <a class="reference internal" href="../api/generated/kleros.layers.AOLConv1d.html#kleros.layers.AOLConv1d" title="kleros.layers.AOLConv1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">AOLConv1d</span></code></a> network on sequences
@@ -634,8 +634,8 @@ over <code class="docutils literal notranslate"><span class="pre">&quot;repeated
 <span class="p">)</span>
 </pre></div>
 </div>
-<p><strong>No normalisation layers.</strong> <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.LayerNorm</span></code></a> divides by a standard deviation
-that can come close to zero, and <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#torch.nn.BatchNorm1d" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.BatchNorm1d</span></code></a> multiplies by
+<p><strong>No normalisation layers.</strong> <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html#torch.nn.LayerNorm" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.LayerNorm</span></code></a> divides by a standard deviation
+that can come close to zero, and <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#torch.nn.BatchNorm1d" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.BatchNorm1d</span></code></a> multiplies by
 <span class="math notranslate nohighlight">\(\gamma / \sqrt{\mathrm{var} + \epsilon}\)</span>: neither has a useful bound, so either
 voids the certificate. The networks of <a class="footnote-reference brackets" href="#id14" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> and of the gallery have none; orthogonal
 weights and an activation that keeps the norm, such as MaxMin, keep the scale of the

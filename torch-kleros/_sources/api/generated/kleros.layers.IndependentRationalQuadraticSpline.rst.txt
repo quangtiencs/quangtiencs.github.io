@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentRationalQuadraticSpline
+================================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentRationalQuadraticSpline
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

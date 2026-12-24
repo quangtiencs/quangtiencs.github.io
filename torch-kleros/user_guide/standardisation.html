@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,7 +485,10 @@ the interquartile range divided by 1.349 (the standard deviation of normal data)
 instead of 8 to 26; for the normal, Student’s t and log-normal heads it changes little.
 Scale-only heads take no <code class="docutils literal notranslate"><span class="pre">robust=</span></code>: they only divide, and the mean keeps their
 standardised mean at 1. <a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a>, whose mean does not exist,
-uses the harmonic mean, its maximum-likelihood scale (<a class="reference internal" href="heads.html#heads-levy"><span class="std std-ref">Lévy</span></a>).
+uses the harmonic mean, its maximum-likelihood scale (<a class="reference internal" href="heads.html#heads-levy"><span class="std std-ref">Lévy</span></a>), and
+<a class="reference internal" href="../api/generated/kleros.layers.IndependentLogLogistic.html#kleros.layers.IndependentLogLogistic" title="kleros.layers.IndependentLogLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogLogistic</span></code></a> and <a class="reference internal" href="../api/generated/kleros.layers.IndependentDagum.html#kleros.layers.IndependentDagum" title="kleros.layers.IndependentDagum"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentDagum</span></code></a>,
+whose mean may not exist, the geometric mean, which always does
+(<a class="reference internal" href="heads.html#heads-loglogistic"><span class="std std-ref">Log-logistic</span></a>).
 <a class="reference internal" href="../api/generated/kleros.layers.IndependentStable.html#kleros.layers.IndependentStable" title="kleros.layers.IndependentStable"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentStable</span></code></a> always uses the median and half the interquartile
 range, with or without <code class="docutils literal notranslate"><span class="pre">robust=True</span></code>, because its mean and variance need not exist
 (<a class="reference internal" href="heads.html#heads-stable"><span class="std std-ref">Stable</span></a>). <a class="reference internal" href="../api/generated/kleros.layers.IndependentHistogram.html#kleros.layers.IndependentHistogram" title="kleros.layers.IndependentHistogram"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHistogram</span></code></a> has no
@@ -522,7 +525,7 @@ statistics estimated in other units than the training targets:</p>
 </div>
 <p>Reading tensor values on the host syncs the device, which training code otherwise never
 does (<a class="reference internal" href="training.html#training"><span class="std std-ref">Training</span></a> explains why). This check is a deliberate exception: it runs once
-per loss, costs one sync, is skipped inside <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.compile.html#torch.compile" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.compile()</span></code></a>, and never reaches an
+per loss, costs one sync, is skipped inside <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.compile.html#torch.compile" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.compile()</span></code></a>, and never reaches an
 exported graph. <code class="docutils literal notranslate"><span class="pre">validate=False</span></code> turns it off with the support check.</p>
 <p>Estimate the statistics <strong>before</strong> training. They are buffers that the network’s weights
 are learned against, saved in the <code class="docutils literal notranslate"><span class="pre">state_dict</span></code> and fixed in exported graphs: changing
@@ -549,6 +552,9 @@ them after training changes every prediction.</p>
 </tbody>
 </table>
 </div>
+<p>A head with both roles also has the buffer <code class="docutils literal notranslate"><span class="pre">calibration_scale</span></code> (1 after construction),
+which multiplies <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> for the <code class="docutils literal notranslate"><span class="pre">&quot;scale&quot;</span></code> role only; <code class="docutils literal notranslate"><span class="pre">fit_calibration_</span></code> sets
+it on held-out rows (<a class="reference internal" href="metrics.html#calibration-after-training"><span class="std std-ref">Recalibrating after training</span></a>).</p>
 <p>The NLL in original units equals the standardised NLL plus <code class="docutils literal notranslate"><span class="pre">sum(log</span> <span class="pre">target_scale)</span></code> over
 observed elements, plus the log-Jacobian of the head’s own transform (<code class="docutils literal notranslate"><span class="pre">sum(log</span> <span class="pre">y)</span></code> for the
 log-normal head). Gradients are the same up to rounding.</p>
@@ -559,7 +565,7 @@ log-normal head). Gradients are the same up to rounding.</p>
 <code class="docutils literal notranslate"><span class="pre">|target_loc|</span> <span class="pre">/</span> <span class="pre">target_scale</span> <span class="pre">&gt;</span> <span class="pre">1e4</span></code>, use float64 inputs, or export with
 <code class="docutils literal notranslate"><span class="pre">include_params=True</span></code> and post-process the distribution parameters in float64.</p>
 <p>Do not call <code class="docutils literal notranslate"><span class="pre">model.half()</span></code>: fp16 overflows above 65504 and bf16 keeps about three
-significant digits, so heads refuse half-precision buffers. Use <a class="reference external" href="https://docs.pytorch.org/docs/stable/amp.html#torch.autocast" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.autocast</span></code></a>;
+significant digits, so heads refuse half-precision buffers. Use <a class="reference external" href="https://docs.pytorch.org/docs/stable/amp.html#torch.autocast" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.autocast</span></code></a>;
 heads switch it off for their own computations and return float32.</p>
 </section>
 </section>

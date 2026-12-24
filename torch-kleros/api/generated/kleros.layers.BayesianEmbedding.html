@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -360,6 +360,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentAsymmetricLaplace.html">kleros.layers.IndependentAsymmetricLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentJohnsonSU.html">kleros.layers.IndependentJohnsonSU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html">kleros.layers.IndependentSplineQuantile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRationalQuadraticSpline.html">kleros.layers.IndependentRationalQuadraticSpline</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHistogram.html">kleros.layers.IndependentHistogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBernoulli.html">kleros.layers.IndependentBernoulli</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCategorical.html">kleros.layers.IndependentCategorical</a></li>
@@ -370,6 +371,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCensoredNormal.html">kleros.layers.IndependentCensoredNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleLogNormal.html">kleros.layers.IndependentHurdleLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleGamma.html">kleros.layers.IndependentHurdleGamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentTweedie.html">kleros.layers.IndependentTweedie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedPoisson.html">kleros.layers.IndependentZeroInflatedPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedNegativeBinomial.html">kleros.layers.IndependentZeroInflatedNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateNormalTriL.html">kleros.layers.MultivariateNormalTriL</a></li>
@@ -384,11 +386,14 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogLogistic.html">kleros.layers.IndependentLogLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDagum.html">kleros.layers.IndependentDagum</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentGamma.html">kleros.layers.IndependentGamma</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBeta.html">kleros.layers.IndependentBeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentKumaraswamy.html">kleros.layers.IndependentKumaraswamy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentPoisson.html">kleros.layers.IndependentPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
@@ -545,7 +550,7 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">BayesianEmbedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_embeddings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embedding_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.BayesianEmbedding" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.BayesianModule.html#kleros.layers.BayesianModule" title="kleros.layers.bayesian._base.BayesianModule"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianModule</span></code></a></p>
 <p>Embedding table with a mean-field Gaussian posterior over its rows.</p>
-<p>The Bayesian counterpart of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a>: every entry of every row has a
+<p>The Bayesian counterpart of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a>: every entry of every row has a
 learned mean and standard deviation. In training, each lookup draws its row from the
 posterior, independently for every index in the batch; only the rows looked up are
 sampled, so the cost is that of two lookups. Rare categories keep a wide posterior,
@@ -560,7 +565,7 @@ posterior mean.</p>
 <dt><strong>embedding_dim</strong><span class="classifier">int</span></dt><dd><p>Size of each row.</p>
 </dd>
 <dt><strong>prior_scale</strong><span class="classifier">float, default=1.0</span></dt><dd><p>Standard deviation of the zero-mean Gaussian prior of every entry, which matches
-the standard normal initialisation of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a>.</p>
+the standard normal initialisation of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a>.</p>
 </dd>
 <dt><strong>init_scale</strong><span class="classifier">float, default=0.1</span></dt><dd><p>Initial posterior standard deviation, as a fraction of <code class="docutils literal notranslate"><span class="pre">prior_scale</span></code>.</p>
 </dd>
@@ -618,7 +623,7 @@ not. The means start from <span class="math notranslate nohighlight">\(\mathcal{
 <dd><p>Look up rows: posterior draws, or the posterior mean.</p>
 <p>When <a class="reference internal" href="#kleros.layers.BayesianEmbedding.sampling" title="kleros.layers.BayesianEmbedding.sampling"><code class="xref py py-attr docutils literal notranslate"><span class="pre">sampling</span></code></a>, every looked-up row is drawn from its posterior, a new
 draw for every index; otherwise the posterior mean is returned, as
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a> would.</p>
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a> would.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -685,7 +690,7 @@ whole table, recomputed on every call, never cached.</p>
 <span class="sig-name descname"><span class="pre">reset_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.BayesianEmbedding.reset_parameters" title="Link to this definition">#</a></dt>
 <dd><p>Draw the means from the prior; set the scales to <code class="docutils literal notranslate"><span class="pre">init_scale</span> <span class="pre">*</span> <span class="pre">prior_scale</span></code>.</p>
 <p>The means come from <span class="math notranslate nohighlight">\(\mathcal{N}(0, \sigma_p^2)\)</span>, as the rows of
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a> do from <span class="math notranslate nohighlight">\(\mathcal{N}(0, 1)\)</span>. The constructor
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html#torch.nn.Embedding" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Embedding</span></code></a> do from <span class="math notranslate nohighlight">\(\mathcal{N}(0, 1)\)</span>. The constructor
 calls it.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>

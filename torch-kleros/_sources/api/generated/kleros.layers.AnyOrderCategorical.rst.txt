@@ -1,0 +1,9 @@
+﻿kleros.layers.AnyOrderCategorical
+=================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: AnyOrderCategorical
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -451,7 +451,7 @@ in-support value and removes their terms with <code class="docutils literal notr
 gradients see a NaN. <code class="docutils literal notranslate"><span class="pre">weight</span></code> takes the same two shapes.</p>
 <p><code class="docutils literal notranslate"><span class="pre">reduction=&quot;mean&quot;</span></code> divides the weighted sum by the number of samples, even with weights,
 so the loss scale does not depend on how many targets are observed. This differs from the
-weighted mean of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html#torch.nn.CrossEntropyLoss" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.CrossEntropyLoss</span></code></a>.</p>
+weighted mean of <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html#torch.nn.CrossEntropyLoss" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.CrossEntropyLoss</span></code></a>.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">validate=True</span></code> (the default) the loss checks eagerly that observed targets lie
 in the head’s support and names the bad positions. On its first call it also warns when
 the targets are far from order one in standardised units, usually because
@@ -462,7 +462,7 @@ read waits for the device to finish (a sync), and it breaks
 <code class="docutils literal notranslate"><span class="pre">torch.compile(fullgraph=True)</span></code>, so head methods never do it. The checks are a
 deliberate exception, because a wrong target is cheaper to report where it enters than
 to debug as a <code class="docutils literal notranslate"><span class="pre">NaN</span></code> later: the support check costs one sync per call and the scale
-check one sync per loss. Pass <code class="docutils literal notranslate"><span class="pre">validate=False</span></code> under <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.compile.html#torch.compile" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.compile()</span></code></a> or when
+check one sync per loss. Pass <code class="docutils literal notranslate"><span class="pre">validate=False</span></code> under <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.compile.html#torch.compile" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.compile()</span></code></a> or when
 every millisecond counts; the head methods then contain no Python branch on tensor
 values.</p>
 </section>
@@ -660,7 +660,7 @@ converge for a distribution without a mean.</p>
 </section>
 <section id="optimizer-and-weight-decay">
 <span id="training-weight-decay"></span><h2>Optimizer and weight decay<a class="headerlink" href="#optimizer-and-weight-decay" title="Link to this heading">#</a></h2>
-<p>The examples train with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.optim.Adam.html#torch.optim.Adam" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.Adam</span></code></a>. kleros needs no particular optimizer:
+<p>The examples train with <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.optim.Adam.html#torch.optim.Adam" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.Adam</span></code></a>. kleros needs no particular optimizer:
 whatever trains the network trains its layers. Weight decay is the part to watch.</p>
 <p>Weight decay pulls every parameter it reaches towards 0, by <code class="docutils literal notranslate"><span class="pre">lr</span> <span class="pre">*</span> <span class="pre">weight_decay</span></code> of its
 value per step. For the weights of a plain layer, 0 is a neutral value. For parameters
@@ -677,12 +677,12 @@ term that the ELBO already contains;</p></li>
 </ul>
 <p>These parameters often receive weak gradients, so the decay can win against the data.
 How far it moves them grows with <code class="docutils literal notranslate"><span class="pre">lr</span> <span class="pre">*</span> <span class="pre">weight_decay</span> <span class="pre">*</span> <span class="pre">steps</span></code>. On a short run with many
-rows (<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html#torch.optim.AdamW" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.AdamW</span></code></a> with its default <code class="docutils literal notranslate"><span class="pre">weight_decay=0.01</span></code>, 5000 steps at
+rows (<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html#torch.optim.AdamW" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.AdamW</span></code></a> with its default <code class="docutils literal notranslate"><span class="pre">weight_decay=0.01</span></code>, 5000 steps at
 <code class="docutils literal notranslate"><span class="pre">lr=3e-3</span></code>, 4000 rows) nothing measurable changed. With <code class="docutils literal notranslate"><span class="pre">weight_decay=0.1</span></code> on every
 parameter, a network of <a class="reference internal" href="../api/generated/kleros.layers.BayesianLinear.html#kleros.layers.BayesianLinear" title="kleros.layers.BayesianLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianLinear</span></code></a> layers reached a test NLL
 of −0.006 instead of −0.149. Longer runs and smaller datasets lie further along this
 scale.</p>
-<p><strong>Do not decay the parameters of these layers.</strong> With <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html#torch.optim.AdamW" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.AdamW</span></code></a>, or any
+<p><strong>Do not decay the parameters of these layers.</strong> With <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html#torch.optim.AdamW" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.AdamW</span></code></a>, or any
 optimizer with a decay term, decay the weight matrices of the plain layers only:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plain</span> <span class="o">=</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Conv1d</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">)</span>
 <span class="n">decay</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">weight</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">modules</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">plain</span><span class="p">)]</span>

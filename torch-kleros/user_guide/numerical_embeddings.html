@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -550,7 +550,7 @@ linear layer of its own per feature. With <code class="docutils literal notransl
 <a class="reference internal" href="../api/generated/kleros.layers.LinearEmbeddings.html#kleros.layers.LinearEmbeddings" title="kleros.layers.LinearEmbeddings"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearEmbeddings</span></code></a> and starts the piecewise part at zero: the
 layer starts linear and learns the bins it needs.</p>
 <p><strong>Bins.</strong> <code class="docutils literal notranslate"><span class="pre">estimate_bins_(x_train)</span></code> sorts each feature in float64 and takes its
-quantiles by linear interpolation, as <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.quantile.html#torch.quantile" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.quantile()</span></code></a>, then merges equal ones: a
+quantiles by linear interpolation, as <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.quantile.html#torch.quantile" title="(in PyTorch v2.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.quantile()</span></code></a>, then merges equal ones: a
 feature with few distinct values gets fewer bins, and a binary one a single bin, which
 is a min-max scaling (it warns). The <a class="reference internal" href="../glossary.html#term-bin-edges"><span class="xref std std-term">bin edges</span></a> live in buffers, so
 <code class="docutils literal notranslate"><span class="pre">state_dict</span></code> saves them and a new layer of the same <code class="docutils literal notranslate"><span class="pre">num_bins</span></code> loads them. A feature

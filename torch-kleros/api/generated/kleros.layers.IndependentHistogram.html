@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,11 +52,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="kleros.layers.IndependentBernoulli" href="kleros.layers.IndependentBernoulli.html" />
-    <link rel="prev" title="kleros.layers.IndependentSplineQuantile" href="kleros.layers.IndependentSplineQuantile.html" />
+    <link rel="prev" title="kleros.layers.IndependentRationalQuadraticSpline" href="kleros.layers.IndependentRationalQuadraticSpline.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -360,6 +360,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentAsymmetricLaplace.html">kleros.layers.IndependentAsymmetricLaplace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentJohnsonSU.html">kleros.layers.IndependentJohnsonSU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentSplineQuantile.html">kleros.layers.IndependentSplineQuantile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentRationalQuadraticSpline.html">kleros.layers.IndependentRationalQuadraticSpline</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">kleros.layers.IndependentHistogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBernoulli.html">kleros.layers.IndependentBernoulli</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCategorical.html">kleros.layers.IndependentCategorical</a></li>
@@ -370,6 +371,7 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentCensoredNormal.html">kleros.layers.IndependentCensoredNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleLogNormal.html">kleros.layers.IndependentHurdleLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentHurdleGamma.html">kleros.layers.IndependentHurdleGamma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentTweedie.html">kleros.layers.IndependentTweedie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedPoisson.html">kleros.layers.IndependentZeroInflatedPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentZeroInflatedNegativeBinomial.html">kleros.layers.IndependentZeroInflatedNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.MultivariateNormalTriL.html">kleros.layers.MultivariateNormalTriL</a></li>
@@ -384,11 +386,14 @@
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogNormal.html">kleros.layers.IndependentLogNormal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentWeibull.html">kleros.layers.IndependentWeibull</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLevy.html">kleros.layers.IndependentLevy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentLogLogistic.html">kleros.layers.IndependentLogLogistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentDagum.html">kleros.layers.IndependentDagum</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentVonMises.html">kleros.layers.IndependentVonMises</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.VonMisesFisher.html">kleros.layers.VonMisesFisher</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.PowerSpherical.html">kleros.layers.PowerSpherical</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentGamma.html">kleros.layers.IndependentGamma</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentBeta.html">kleros.layers.IndependentBeta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentKumaraswamy.html">kleros.layers.IndependentKumaraswamy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentPoisson.html">kleros.layers.IndependentPoisson</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentNegativeBinomial.html">kleros.layers.IndependentNegativeBinomial</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kleros.layers.IndependentStudentT.html">kleros.layers.IndependentStudentT</a></li>
@@ -542,26 +547,37 @@
 <h1>kleros.layers.IndependentHistogram<a class="headerlink" href="#kleros-layers-independenthistogram" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="kleros.layers.IndependentHistogram">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentHistogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_smoothing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gaussian'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothing_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">kleros.layers.</span></span><span class="sig-name descname"><span class="pre">IndependentHistogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tails</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_smoothing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gaussian'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothing_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead" title="kleros.layers.heads._base.DistributionHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">DistributionHead</span></code></a></p>
 <p>Histogram distribution head: a density that is constant within fixed bins.</p>
-<p>Maps the network output to the probabilities of <code class="docutils literal notranslate"><span class="pre">num_bins</span></code> equal bins that span a
-fixed range, for every element of the target. The prediction is a histogram:
-regression trained as classification. The softmax represents several modes and any
-skew without a choice of family, and the cross-entropy has bounded gradients, which
-keeps training stable when the targets are noisy or move during training, for
-example targets computed from the model’s own predictions.</p>
+<p>Maps the network output to the probabilities of <code class="docutils literal notranslate"><span class="pre">num_bins</span></code> bins for every element
+of the target. The prediction is a histogram: regression trained as classification.
+The softmax represents several modes and any skew without a choice of family, and
+the cross-entropy has bounded gradients, which keeps training stable when the targets
+are noisy or move during training, for example targets computed from the model’s own
+predictions. The bins are equal, or narrow where the training targets are dense
+(<code class="docutils literal notranslate"><span class="pre">spacing=&quot;quantile&quot;</span></code>); the outer two can open into tails, so that the support is
+the whole real line (<code class="docutils literal notranslate"><span class="pre">tails=&quot;gpd&quot;</span></code>).</p>
 <p>Read more in the <a class="reference internal" href="../../user_guide/heads.html#heads-histogram"><span class="std std-ref">User Guide</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>bounds</strong><span class="classifier">“auto” or tuple of (float or Tensor of shape event_shape), default=None</span></dt><dd><p>Range <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of the bins, in original units. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> sets it from
-the training targets in <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">None</span></code> raises: the range
-must be chosen.</p>
+<dt><strong>bounds</strong><span class="classifier">“auto” or tuple of (float or Tensor of shape event_shape), default=None</span></dt><dd><p>Range <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of the bins, in original units. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> sets the bins
+from the training targets in <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">None</span></code> raises: the
+range must be chosen.</p>
 </dd>
-<dt><strong>num_bins</strong><span class="classifier">int, default=64</span></dt><dd><p>Number of equal bins <span class="math notranslate nohighlight">\(K \ge 2\)</span>.</p>
+<dt><strong>num_bins</strong><span class="classifier">int, default=64</span></dt><dd><p>Number of bins <span class="math notranslate nohighlight">\(K \ge 2\)</span>.</p>
 </dd>
 <dt><strong>event_shape</strong><span class="classifier">int or tuple of int, default=()</span></dt><dd><p>Shape of one target. <code class="docutils literal notranslate"><span class="pre">()</span></code> means one scalar target per sample.</p>
+</dd>
+<dt><strong>spacing</strong><span class="classifier">{“uniform”, “quantile”}, default=”uniform”</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code>: <span class="math notranslate nohighlight">\(K\)</span> equal bins between the bounds. <code class="docutils literal notranslate"><span class="pre">&quot;quantile&quot;</span></code>: the inner
+edges are the <span class="math notranslate nohighlight">\(j / K\)</span> quantiles of the training targets, so that every bin
+holds the same share of them; needs <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code>.</p>
+</dd>
+<dt><strong>tails</strong><span class="classifier">{None, “gpd”}, default=None</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">None</span></code>: the support is <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;gpd&quot;</span></code>: the first and the last bin
+become tails beyond the inner edges, each a generalised Pareto distribution whose
+shape and scale <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a> fits to the training targets; the
+support is the real line. See Notes.</p>
 </dd>
 <dt><strong>target_smoothing</strong><span class="classifier">{“gaussian”, “two_hot”, “none”}, default=”gaussian”</span></dt><dd><p>Target of the cross-entropy in <a class="reference internal" href="#kleros.layers.IndependentHistogram.train_nll" title="kleros.layers.IndependentHistogram.train_nll"><code class="xref py py-meth docutils literal notranslate"><span class="pre">train_nll()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> spreads <code class="docutils literal notranslate"><span class="pre">y</span></code> as
 a normal distribution over the bins, <code class="docutils literal notranslate"><span class="pre">&quot;two_hot&quot;</span></code> over the two bins whose centres
@@ -577,21 +593,31 @@ surround it, <code class="docutils literal notranslate"><span class="pre">&quot;
 </dd>
 <dt><strong>num_bins</strong><span class="classifier">int</span></dt><dd><p>Number of bins <span class="math notranslate nohighlight">\(K\)</span>.</p>
 </dd>
+<dt><strong>spacing</strong><span class="classifier">str</span></dt><dd><p>How the edges are placed.</p>
+</dd>
+<dt><strong>tails</strong><span class="classifier">str or None</span></dt><dd><p>The tails, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
 <dt><strong>target_smoothing</strong><span class="classifier">str</span></dt><dd><p>Target of the cross-entropy.</p>
 </dd>
 <dt><strong>smoothing_width</strong><span class="classifier">float</span></dt><dd><p>Standard deviation of the <code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> target, in bin widths.</p>
 </dd>
-<dt><strong>low, high</strong><span class="classifier">Tensor of shape event_shape</span></dt><dd><p>Bounds of the bins, float32 buffers. NaN until <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a>
+<dt><strong>edges</strong><span class="classifier">Tensor of shape (*event_shape, K + 1)</span></dt><dd><p>Edges of the bins, a float32 buffer. NaN until <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a>
 sets them when <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code>.</p>
+</dd>
+<dt><strong>low, high</strong><span class="classifier">Tensor of shape event_shape</span></dt><dd><p>The outer edges, <code class="docutils literal notranslate"><span class="pre">edges[...,</span> <span class="pre">0]</span></code> and <code class="docutils literal notranslate"><span class="pre">edges[...,</span> <span class="pre">-1]</span></code>.</p>
+</dd>
+<dt><strong>tail_scale, tail_shape</strong><span class="classifier">Tensor of shape (*event_shape, 2)</span></dt><dd><p>Scale <span class="math notranslate nohighlight">\(\sigma\)</span> and shape <span class="math notranslate nohighlight">\(\xi\)</span> of the left and the right tail,
+float32 buffers; only with <code class="docutils literal notranslate"><span class="pre">tails=&quot;gpd&quot;</span></code>.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">bounds</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, a string other than <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, not a pair, of the
-wrong shape, not finite or with <code class="docutils literal notranslate"><span class="pre">high</span> <span class="pre">&lt;=</span> <span class="pre">low</span></code>; if <code class="docutils literal notranslate"><span class="pre">num_bins</span> <span class="pre">&lt;</span> <span class="pre">2</span></code>,
-<code class="docutils literal notranslate"><span class="pre">target_smoothing</span></code> is unknown, <code class="docutils literal notranslate"><span class="pre">smoothing_width</span></code> is not finite and positive,
-or <code class="docutils literal notranslate"><span class="pre">event_shape</span></code> is invalid.</p>
+wrong shape, not finite or with <code class="docutils literal notranslate"><span class="pre">high</span> <span class="pre">&lt;=</span> <span class="pre">low</span></code>; if <code class="docutils literal notranslate"><span class="pre">num_bins</span> <span class="pre">&lt;</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">spacing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tails</span></code> or <code class="docutils literal notranslate"><span class="pre">target_smoothing</span></code> is unknown, <code class="docutils literal notranslate"><span class="pre">spacing=&quot;quantile&quot;</span></code> comes with
+fixed bounds, <code class="docutils literal notranslate"><span class="pre">smoothing_width</span></code> is not finite and positive, or <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>
+is invalid.</p>
 </dd>
 </dl>
 </dd>
@@ -608,46 +634,99 @@ or <code class="docutils literal notranslate"><span class="pre">event_shape</spa
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>With bounds <span class="math notranslate nohighlight">\([l, h]\)</span>, bin width <span class="math notranslate nohighlight">\(w = (h - l) / K\)</span> and probabilities
-<span class="math notranslate nohighlight">\(\pi = \operatorname{softmax}(\ell)\)</span>, the density of one element is</p>
+<p>With edges <span class="math notranslate nohighlight">\(b_0 &lt; \dots &lt; b_K\)</span>, widths <span class="math notranslate nohighlight">\(w_k = b_{k+1} - b_k\)</span> and
+probabilities <span class="math notranslate nohighlight">\(\pi = \operatorname{softmax}(\ell)\)</span>, the density of one element
+is</p>
 <div class="math notranslate nohighlight">
-\[p(y) = \frac{\pi_k}{w} \quad \text{for } l + k w \le y &lt; l + (k + 1) w,\]</div>
-<p>and 0 outside <span class="math notranslate nohighlight">\([l, h]\)</span>, where <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is <code class="docutils literal notranslate"><span class="pre">-inf</span></code>. The distribution
-parameter is <code class="docutils literal notranslate"><span class="pre">logits</span></code> <span class="math notranslate nohighlight">\(= \ell\)</span>, of shape <code class="docutils literal notranslate"><span class="pre">(*event_shape,</span> <span class="pre">K)</span></code>
-(<code class="docutils literal notranslate"><span class="pre">&quot;logits_softmax&quot;</span></code>, no role); the head has no standardisation, because the bounds
-fix the units. The cdf is linear within each bin; the quantiles are its inverse, in
-closed form (“exact” tier), and cannot cross. The mean and the standard deviation
-always exist, the latter computed around the mean. <a class="reference internal" href="#kleros.layers.IndependentHistogram.crps" title="kleros.layers.IndependentHistogram.crps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crps()</span></code></a> is closed form, a
-sum of non-negative terms bin by bin; <a class="reference internal" href="#kleros.layers.IndependentHistogram.kl_divergence" title="kleros.layers.IndependentHistogram.kl_divergence"><code class="xref py py-meth docutils literal notranslate"><span class="pre">kl_divergence()</span></code></a> is closed form between
-two parameter sets of this head. Samples draw a bin, then a uniform point in it;
-<code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist, because the bin is a discrete choice.</p>
+\[p(y) = \frac{\pi_k}{w_k} \quad \text{for } b_k \le y &lt; b_{k+1},\]</div>
+<p>and 0 outside <span class="math notranslate nohighlight">\([b_0, b_K]\)</span>, where <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is <code class="docutils literal notranslate"><span class="pre">-inf</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">tails=&quot;gpd&quot;</span></code> the first and the last bin are replaced by tails, as in the output
+distribution of TabPFN <a class="reference internal" href="#r70ae9b1a60d0-3" id="id1">[3]</a>, whose tails are half-normal: below <span class="math notranslate nohighlight">\(b_1\)</span> and above
+<span class="math notranslate nohighlight">\(b_{K-1}\)</span></p>
+<div class="math notranslate nohighlight">
+\[p(y) = \pi_0 \, g_0(b_1 - y), \qquad p(y) = \pi_{K-1} \, g_1(y - b_{K-1}),
+\qquad g(d) = \frac{1}{\sigma}
+\left(1 + \frac{\xi d}{\sigma}\right)^{-1 - 1/\xi},\]</div>
+<p>a generalised Pareto density of the distance beyond the inner edge <a class="reference internal" href="#r70ae9b1a60d0-4" id="id2">[4]</a> (the
+exponential at <span class="math notranslate nohighlight">\(\xi = 0\)</span>), so the support is the real line and <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is
+finite everywhere. Only the tail mass <span class="math notranslate nohighlight">\(\pi\)</span> depends on the input; the shape
+<span class="math notranslate nohighlight">\(\xi \in [0, 0.75]\)</span> and the scale <span class="math notranslate nohighlight">\(\sigma\)</span> of each tail are fitted once
+to the training targets beyond its edge (<code class="docutils literal notranslate"><span class="pre">tail_shape</span></code>, <code class="docutils literal notranslate"><span class="pre">tail_scale</span></code>), by the
+estimator of Zhang and Stephens <a class="reference internal" href="#r70ae9b1a60d0-5" id="id3">[5]</a>. With fixed bounds, or fewer than 10 targets
+beyond an edge, a tail is exponential with half its mass within one width of its
+outer bin, <span class="math notranslate nohighlight">\(\sigma = w / \log 2\)</span>.</p>
+<p>The distribution parameter is <code class="docutils literal notranslate"><span class="pre">logits</span></code> <span class="math notranslate nohighlight">\(= \ell\)</span>, of shape
+<code class="docutils literal notranslate"><span class="pre">(*event_shape,</span> <span class="pre">K)</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;logits_softmax&quot;</span></code>, no role); the head has no
+standardisation, because the edges fix the units. The cdf is linear within each bin
+and <span class="math notranslate nohighlight">\(\pi_0 S(b_1 - y)\)</span> in a tail, <span class="math notranslate nohighlight">\(S\)</span> the survival function of the tail;
+the quantiles are its inverse, in closed form (“exact” tier), and cannot cross. The
+mean always exists. The standard deviation exists without tails and for
+<span class="math notranslate nohighlight">\(\xi &lt; 1/2\)</span>; it is <code class="docutils literal notranslate"><span class="pre">inf</span></code> otherwise. <a class="reference internal" href="#kleros.layers.IndependentHistogram.crps" title="kleros.layers.IndependentHistogram.crps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crps()</span></code></a> is closed form: a sum of
+non-negative terms bin by bin, and for each tail
+<span class="math notranslate nohighlight">\(\pi^2 \sigma / (2 - \xi) + d - 2 \pi \, \mathbb{E}\min(D, d)\)</span>, with <span class="math notranslate nohighlight">\(d\)</span>
+the distance of <span class="math notranslate nohighlight">\(y\)</span> beyond the inner edge (0 on its other side).
+<a class="reference internal" href="#kleros.layers.IndependentHistogram.kl_divergence" title="kleros.layers.IndependentHistogram.kl_divergence"><code class="xref py py-meth docutils literal notranslate"><span class="pre">kl_divergence()</span></code></a> is closed form between two parameter sets of this head. Samples
+take the quantile of a uniform; <code class="docutils literal notranslate"><span class="pre">rsample</span></code> does not exist, because the bin is a
+discrete choice.</p>
 <p><a class="reference internal" href="#kleros.layers.IndependentHistogram.train_nll" title="kleros.layers.IndependentHistogram.train_nll"><code class="xref py py-meth docutils literal notranslate"><span class="pre">train_nll()</span></code></a>, which <a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> minimises, is the
-cross-entropy <span class="math notranslate nohighlight">\(-\sum_k t_k \log \pi_k + \log w\)</span> with a target <span class="math notranslate nohighlight">\(t\)</span> over
-the bins: <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> gives <span class="math notranslate nohighlight">\(-\log p(y)\)</span>, the likelihood, which is proper.
-<code class="docutils literal notranslate"><span class="pre">&quot;two_hot&quot;</span></code> <a class="reference internal" href="#r70ae9b1a60d0-1" id="id1">[1]</a> and <code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> <a class="reference internal" href="#r70ae9b1a60d0-1" id="id2">[1]</a> <a class="reference internal" href="#r70ae9b1a60d0-2" id="id3">[2]</a> smooth <span class="math notranslate nohighlight">\(y\)</span> over neighbouring
-bins. Smoothing acts as a regulariser: on supervised tasks the Gaussian target at
-0.75 bin widths lowered the test NLL on four of six (design 0017). Its cost is a
-predictive distribution wider by about the smoothing: with sharp data or corrupted
-targets the 90 % intervals covered 99.7 to 100 % of the test rows. Use <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>
-when calibrated intervals matter more than stable training. <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is always
-the exact density of the histogram.</p>
-<p>Targets outside <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code> are clamped to the nearest bound by
-<a class="reference internal" href="#kleros.layers.IndependentHistogram.train_nll" title="kleros.layers.IndependentHistogram.train_nll"><code class="xref py py-meth docutils literal notranslate"><span class="pre">train_nll()</span></code></a>, so they count in the outer bins; the loss warns once, on its
-first batch, with their number. Limits: the support is <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code>; the density
-cannot be narrower than one bin, so with noise far below the bin width the head is
-less accurate than a family; <code class="docutils literal notranslate"><span class="pre">proj</span></code> has <code class="docutils literal notranslate"><span class="pre">K</span></code> outputs per element.</p>
+cross-entropy <span class="math notranslate nohighlight">\(-\sum_k t_k \log \pi_k\)</span> with a target <span class="math notranslate nohighlight">\(t\)</span> over the bins,
+plus <span class="math notranslate nohighlight">\(\log w_k\)</span> of the bin of <span class="math notranslate nohighlight">\(y\)</span> (minus the log density of the tail in a
+tail), so that <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> gives <span class="math notranslate nohighlight">\(-\log p(y)\)</span>, the likelihood, which is proper.
+<code class="docutils literal notranslate"><span class="pre">&quot;two_hot&quot;</span></code> <a class="reference internal" href="#r70ae9b1a60d0-1" id="id4">[1]</a> and <code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> <a class="reference internal" href="#r70ae9b1a60d0-1" id="id5">[1]</a> <a class="reference internal" href="#r70ae9b1a60d0-2" id="id6">[2]</a> smooth <span class="math notranslate nohighlight">\(y\)</span> over neighbouring
+bins, in bin units: the position of <span class="math notranslate nohighlight">\(y\)</span> is linear within each bin, so the
+smoothing follows the local width. With tails, the mass beyond the inner edges goes
+to the tails. Smoothing acts as a regulariser: on supervised tasks the Gaussian target
+at 0.75 bin widths lowered the test NLL on four of six (design 0017), and on eight of
+nine with quantile edges and tails (design 0032). Its cost is a predictive
+distribution wider by about the smoothing: with sharp data or corrupted targets the
+90 % intervals covered 99.7 to 100 % of the test rows. Use <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> when calibrated
+intervals matter more than stable training. <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is always the exact density
+of the histogram.</p>
+<p>Without tails, targets outside <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code> are clamped to the nearest bound by
+<a class="reference internal" href="#kleros.layers.IndependentHistogram.train_nll" title="kleros.layers.IndependentHistogram.train_nll"><code class="xref py py-meth docutils literal notranslate"><span class="pre">train_nll()</span></code></a>, so they count in the outer bins; the loss warns once, on its first
+batch, with their number. Limits: without tails the support is <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code>; the
+density cannot be narrower than one bin, so with noise far below the bin width the
+head is less accurate than a family; <code class="docutils literal notranslate"><span class="pre">proj</span></code> has <code class="docutils literal notranslate"><span class="pre">K</span></code> outputs per element; the
+shape of a tail describes all training targets, not the targets given the input.</p>
+<p><a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.entropy" title="kleros.layers.DistributionHead.entropy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">entropy()</span></code></a> is
+<span class="math notranslate nohighlight">\(-\sum_k \pi_k \log \pi_k + \sum_k \pi_k h_k\)</span> from <code class="docutils literal notranslate"><span class="pre">log_softmax</span></code>, with
+<span class="math notranslate nohighlight">\(h_k = \log w_k\)</span> for a bin and <span class="math notranslate nohighlight">\(\log \sigma + \xi + 1\)</span> for a tail.
+<a class="reference internal" href="kleros.layers.DistributionHead.html#kleros.layers.DistributionHead.expected_excess" title="kleros.layers.DistributionHead.expected_excess"><code class="xref py py-meth docutils literal notranslate"><span class="pre">expected_excess()</span></code></a> sums the bins, each a uniform
+piece: bin <span class="math notranslate nohighlight">\(i\)</span> adds <span class="math notranslate nohighlight">\(\pi_i ((b_i - k)_+ + w_i (1 - t_i)^2 / 2)\)</span>,
+<span class="math notranslate nohighlight">\(t_i\)</span> the share of the bin below the threshold; the right tail adds
+<span class="math notranslate nohighlight">\(\pi_{K-1} ((b_{K-1} - k)_+ + \mathbb{E}(D - (k - b_{K-1})_+)_+)\)</span> and the left
+tail <span class="math notranslate nohighlight">\(\pi_0 (x - \mathbb{E}\min(D, x))\)</span>, <span class="math notranslate nohighlight">\(x = (b_1 - k)_+\)</span>: non-negative
+terms; the deficit is the mirror. <code class="docutils literal notranslate"><span class="pre">upper_cvar</span></code> and <code class="docutils literal notranslate"><span class="pre">lower_cvar</span></code> are the quantile
+plus the excess over the tail mass (Rockafellar and Uryasev).</p>
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r70ae9b1a60d0-1" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id4">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
 <p>J. Farebrother et al., “Stop regressing: training value functions via
 classification for scalable deep RL”, ICML 2024. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/2403.03950">arXiv:2403.03950</a></p>
 </div>
 <div class="citation" id="r70ae9b1a60d0-2" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">2</a><span class="fn-bracket">]</span></span>
 <p>E. Imani and M. White, “Improving regression performance with distributional
 losses”, ICML 2018. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1806.04613">arXiv:1806.04613</a></p>
+</div>
+<div class="citation" id="r70ae9b1a60d0-3" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">3</a><span class="fn-bracket">]</span></span>
+<p>N. Hollmann et al., “Accurate predictions on small data with a tabular
+foundation model”, Nature 637, 319-326, 2025.
+<a class="extlink-doi reference external" href="https://doi.org/10.1038/s41586-024-08328-6">doi:10.1038/s41586-024-08328-6</a></p>
+</div>
+<div class="citation" id="r70ae9b1a60d0-4" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">4</a><span class="fn-bracket">]</span></span>
+<p>J. Pickands, “Statistical inference using extreme order statistics”, The
+Annals of Statistics 3(1), 119-131, 1975. <a class="extlink-doi reference external" href="https://doi.org/10.1214/aos/1176343003">doi:10.1214/aos/1176343003</a></p>
+</div>
+<div class="citation" id="r70ae9b1a60d0-5" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">5</a><span class="fn-bracket">]</span></span>
+<p>J. Zhang and M. A. Stephens, “A new and efficient estimation method for the
+generalized Pareto distribution”, Technometrics 51(3), 316-325, 2009.
+<a class="extlink-doi reference external" href="https://doi.org/10.1198/tech.2009.08017">doi:10.1198/tech.2009.08017</a></p>
 </div>
 </div>
 <p class="rubric">Examples</p>
@@ -672,6 +751,19 @@ losses”, ICML 2018. <a class="extlink-arxiv reference external" href="https://
 <span class="go">(tensor(-0.5000), tensor(10.5000))</span>
 </pre></div>
 </div>
+<p>Quantile edges and tails, for heavy-tailed targets; the density is finite far beyond
+the training targets:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y_train</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">distributions</span><span class="o">.</span><span class="n">StudentT</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">((</span><span class="mi">4000</span><span class="p">,))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentHistogram</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">bounds</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="s2">"quantile"</span><span class="p">,</span> <span class="n">tails</span><span class="o">=</span><span class="s2">"gpd"</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">params</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1e6</span><span class="p">]))))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
 <dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.base_noise">
 <span class="sig-name descname"><span class="pre">base_noise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.base_noise" title="Link to this definition">#</a></dt>
@@ -694,6 +786,13 @@ noise as an input instead (<code class="docutils literal notranslate"><span clas
 <dd class="field-even"><dl class="simple">
 <dt>Tensor or dict of str to Tensor</dt><dd><p>Noise of shape <code class="docutils literal notranslate"><span class="pre">(*sample_shape,</span> <span class="pre">*batch_shape,</span> <span class="pre">*event_shape)</span></code>, or a dict of
 such tensors for multi-part noise.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>For <a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has no quantiles to
+turn noise into draws; its <a class="reference internal" href="#kleros.layers.IndependentHistogram.sample" title="kleros.layers.IndependentHistogram.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> draws directly.</p>
 </dd>
 </dl>
 </dd>
@@ -751,6 +850,38 @@ Inside compiled or exported code, call the head methods directly.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(torch.Size([4, 1]), torch.Size([4, 1]))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.calibration_methods">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">calibration_methods</span></span><a class="headerlink" href="#kleros.layers.IndependentHistogram.calibration_methods" title="Link to this definition">#</a></dt>
+<dd><p>Return the maps that <a class="reference internal" href="#kleros.layers.IndependentHistogram.fit_calibration_" title="kleros.layers.IndependentHistogram.fit_calibration_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_calibration_()</span></code></a> fits, the default first.</p>
+<p><code class="docutils literal notranslate"><span class="pre">(&quot;sigma&quot;,)</span></code> for a head with a location and a scale role, <code class="docutils literal notranslate"><span class="pre">(&quot;temperature&quot;,</span>
+<span class="pre">&quot;platt&quot;)</span></code> for <a class="reference internal" href="kleros.layers.IndependentBernoulli.html#kleros.layers.IndependentBernoulli" title="kleros.layers.IndependentBernoulli"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentBernoulli</span></code></a>, <code class="docutils literal notranslate"><span class="pre">(&quot;temperature&quot;,</span> <span class="pre">&quot;vector&quot;)</span></code> for
+<a class="reference internal" href="kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">()</span></code> for every other head.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>tuple of str</dt><dd><p>The names accepted by <code class="docutils literal notranslate"><span class="pre">fit_calibration_(method=...)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentHistogram.fit_calibration_" title="kleros.layers.IndependentHistogram.fit_calibration_"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_calibration_</span></code></a></dt><dd><p>Fit one of these maps on held-out data.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span><span class="o">.</span><span class="n">calibration_methods</span>
+<span class="go">('sigma',)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentGamma</span><span class="p">()</span><span class="o">.</span><span class="n">calibration_methods</span>
+<span class="go">()</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -919,7 +1050,7 @@ has no closed form for the head’s fixed <code class="docutils literal notransl
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>With <span class="math notranslate nohighlight">\(F\)</span> the predicted cdf, the score is <a class="reference internal" href="#ra5b0b2b7a7fa-1" id="id6">[1]</a></p>
+<p>With <span class="math notranslate nohighlight">\(F\)</span> the predicted cdf, the score is <a class="reference internal" href="#ra5b0b2b7a7fa-1" id="id12">[1]</a></p>
 <div class="math notranslate nohighlight">
 \[\mathrm{CRPS}(F, y) = \int_{-\infty}^{\infty}
     \bigl(F(x) - \mathbf{1}\{x \ge y\}\bigr)^2 \, dx\]</div>
@@ -947,7 +1078,7 @@ the arc distance, and its derivative in <span class="math notranslate nohighligh
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="ra5b0b2b7a7fa-1" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">1</a><span class="fn-bracket">]</span></span>
 <p>T. Gneiting and A. E. Raftery, “Strictly proper scoring rules, prediction,
 and estimation”, Journal of the American Statistical Association 102(477),
 359-378, 2007. <a class="extlink-doi reference external" href="https://doi.org/10.1198/016214506000001437">doi:10.1198/016214506000001437</a></p>
@@ -1089,12 +1220,16 @@ is of the size of the result (Stirling’s series rather than differences of
 <dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.estimate_target_stats_">
 <span class="sig-name descname"><span class="pre">estimate_target_stats_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">robust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="Link to this definition">#</a></dt>
-<dd><p>Set the bounds of <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code> from training targets.</p>
+<dd><p>Set the edges and tails of <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code> from training targets.</p>
 <p>Every element gets the range of its observed targets, widened by 5 % on each
 side, so that targets slightly beyond the training range keep a finite density.
 With <code class="docutils literal notranslate"><span class="pre">robust=True</span></code> it gets instead the 0.5 % and 99.5 % quantiles of its
 observed targets, so that a few extreme targets cannot spread the bins over
-values that are almost never seen. Masked entries and NaNs are ignored.</p>
+values that are almost never seen. <code class="docutils literal notranslate"><span class="pre">spacing=&quot;uniform&quot;</span></code> cuts that range into
+equal bins; <code class="docutils literal notranslate"><span class="pre">spacing=&quot;quantile&quot;</span></code> puts the inner edges at the <span class="math notranslate nohighlight">\(j / K\)</span>
+quantiles of the observed targets. With <code class="docutils literal notranslate"><span class="pre">tails=&quot;gpd&quot;</span></code>, each tail is then fitted
+to the observed targets beyond its inner edge (see Notes of the class). Masked
+entries and NaNs are ignored.</p>
 <p>Read more in the <a class="reference internal" href="../../user_guide/heads.html#heads-histogram"><span class="std std-ref">User Guide</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1106,8 +1241,8 @@ values that are almost never seen. Masked entries and NaNs are ignored.</p>
 <dt><strong>robust</strong><span class="classifier">bool, default=False</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">False</span></code> spans every observed target. <code class="docutils literal notranslate"><span class="pre">True</span></code> takes the 0.5 % and 99.5 %
 quantiles, linear between order statistics as <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.quantile.html#numpy.quantile" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.quantile()</span></code></a>; the
 rarest 1 % of the training targets then lies outside the bounds, where
-training clamps it and <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is <code class="docutils literal notranslate"><span class="pre">-inf</span></code>. Prefer it for heavy-tailed
-targets.</p>
+training without tails clamps it and <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> is <code class="docutils literal notranslate"><span class="pre">-inf</span></code>. Prefer it for
+heavy-tailed targets without tails.</p>
 </dd>
 </dl>
 </dd>
@@ -1121,8 +1256,9 @@ targets.</p>
 <dd class="field-odd"><dl class="simple">
 <dt>TypeError</dt><dd><p>If the head was built with fixed bounds, or <code class="docutils literal notranslate"><span class="pre">mask</span></code> is not bool.</p>
 </dd>
-<dt>ValueError</dt><dd><p>If the shapes do not match, an observed value is infinite, or an element has no
-observed value or zero spread.</p>
+<dt>ValueError</dt><dd><p>If the shapes do not match, an observed value is infinite, an element has no
+observed value or zero spread, or two quantile edges of an element coincide
+(repeated target values).</p>
 </dd>
 </dl>
 </dd>
@@ -1147,6 +1283,11 @@ observed value or zero spread.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">robust</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">low</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">high</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span>
 <span class="go">(-0.99, 0.992)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentHistogram</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">bounds</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">num_bins</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="s2">"quantile"</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">estimate_target_stats_</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">9.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span>
+<span class="go">tensor([-3.2000,  4.0000, 16.0000, 36.0000, 67.2000])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1216,6 +1357,147 @@ distribution.</p>
 <dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.extra_repr">
 <span class="sig-name descname"><span class="pre">extra_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.extra_repr" title="Link to this definition">#</a></dt>
 <dd><p>Return the hyper-parameters shown by <code class="docutils literal notranslate"><span class="pre">repr</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.fit_calibration_">
+<span class="sig-name descname"><span class="pre">fit_calibration_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_loc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">known</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.fit_calibration_" title="Link to this definition">#</a></dt>
+<dd><p>Recalibrate the head on held-out data, keeping the network fixed.</p>
+<p>A network that fits its training rows closely is overconfident on new rows: its
+probabilities are too close to 0 and 1, its scales too small. This method fits a
+small map from the predictions to recalibrated predictions, minimising the NLL of
+held-out targets, and stores it in buffers of the head, so that <code class="docutils literal notranslate"><span class="pre">forward</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">state_dict</span></code> and the exported graphs all apply it. The fit takes the raw output
+of the network, so it does not depend on the current calibration, and fitting
+twice gives the same values.</p>
+<p>Read more in the <a class="reference internal" href="../../user_guide/metrics.html#calibration-after-training"><span class="std std-ref">User Guide</span></a>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>raw</strong><span class="classifier">Tensor of shape (*N, input_size)</span></dt><dd><p>Output of the projection that feeds the head, on held-out rows, never on the
+training rows, where the network is overconfident by construction.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">Tensor of shape (*N, *event_shape)</span></dt><dd><p>Targets of the same rows. NaN marks an unobserved entry.</p>
+</dd>
+<dt><strong>mask</strong><span class="classifier">Tensor of shape (*N,) or (*N, *event_shape), dtype=bool, default=None</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> marks observed entries. <code class="docutils literal notranslate"><span class="pre">None</span></code> means all observed.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str, default=None</span></dt><dd><p>The map, one of <a class="reference internal" href="#kleros.layers.IndependentHistogram.calibration_methods" title="kleros.layers.IndependentHistogram.calibration_methods"><code class="xref py py-attr docutils literal notranslate"><span class="pre">calibration_methods</span></code></a>; <code class="docutils literal notranslate"><span class="pre">None</span></code> means the first:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;sigma&quot;</span></code> (heads with a location and a scale role): every distribution
+parameter of role scale times a factor <span class="math notranslate nohighlight">\(s &gt; 0\)</span> per element (per
+vector for a joint head), in the buffer <code class="docutils literal notranslate"><span class="pre">calibration_scale</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;temperature&quot;</span></code> (Bernoulli and categorical heads): the logits divided by
+one <span class="math notranslate nohighlight">\(T &gt; 0\)</span>, in the buffer <code class="docutils literal notranslate"><span class="pre">temperature</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;platt&quot;</span></code> (Bernoulli head): <span class="math notranslate nohighlight">\(a \ell + b\)</span> per element, in the buffers
+<code class="docutils literal notranslate"><span class="pre">logit_scale</span></code> and <code class="docutils literal notranslate"><span class="pre">logit_bias</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;vector&quot;</span></code> (categorical head): <span class="math notranslate nohighlight">\(a_k \ell_k + b_k\)</span> per element and
+class, in the same buffers.</p></li>
+</ul>
+<p>A fit resets the buffers of the other maps to the identity.</p>
+</dd>
+<dt><strong>target_loc, target_scale</strong><span class="classifier">Tensor of shape (*N, *event_shape), default=None</span></dt><dd><p><a class="reference internal" href="../../glossary.html#term-per-row-statistics"><span class="xref std std-term">Per-row statistics</span></a> of the rows, as in
+<a class="reference internal" href="#kleros.layers.IndependentHistogram.forward" title="kleros.layers.IndependentHistogram.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd>
+<dt><strong>**known</strong><span class="classifier">Tensor of shape (*N, *spec.shape)</span></dt><dd><p>Known distribution parameters of the rows, as in <a class="reference internal" href="#kleros.layers.IndependentHistogram.forward" title="kleros.layers.IndependentHistogram.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Self</dt><dd><p>The head, with its calibration buffers set.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>NotImplementedError</dt><dd><p>If the head has no calibration map (<a class="reference internal" href="#kleros.layers.IndependentHistogram.calibration_methods" title="kleros.layers.IndependentHistogram.calibration_methods"><code class="xref py py-attr docutils literal notranslate"><span class="pre">calibration_methods</span></code></a> is empty).</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">mask</span></code> is not bool, or <code class="docutils literal notranslate"><span class="pre">target_loc</span></code>, <code class="docutils literal notranslate"><span class="pre">target_scale</span></code> or <code class="docutils literal notranslate"><span class="pre">known</span></code> is
+not accepted by <a class="reference internal" href="#kleros.layers.IndependentHistogram.forward" title="kleros.layers.IndependentHistogram.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">method</span></code> is not one of <a class="reference internal" href="#kleros.layers.IndependentHistogram.calibration_methods" title="kleros.layers.IndependentHistogram.calibration_methods"><code class="xref py py-attr docutils literal notranslate"><span class="pre">calibration_methods</span></code></a>; <code class="docutils literal notranslate"><span class="pre">raw</span></code> or <code class="docutils literal notranslate"><span class="pre">y</span></code> has
+the wrong shape; <code class="docutils literal notranslate"><span class="pre">raw</span></code> is not finite on an observed row; an observed target is
+outside the support; no entry is observed. For <code class="docutils literal notranslate"><span class="pre">&quot;sigma&quot;</span></code>: an element without
+an observed target, or a best factor at an end of <span class="math notranslate nohighlight">\([10^{-3}, 10^3]\)</span>. For
+the classifiers: the logits predict no better than equal probabilities, or the
+opposite of the targets; they separate the targets; a Platt element whose
+observed targets are all equal; a class that no observed target of an element
+takes (vector scaling).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="kleros.metrics.reliability.html#kleros.metrics.reliability" title="kleros.metrics.reliability"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.metrics.reliability</span></code></a></dt><dd><p>Check the calibration of a classifier.</p>
+</dd>
+<dt><a class="reference internal" href="kleros.metrics.pit.html#kleros.metrics.pit" title="kleros.metrics.pit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kleros.metrics.pit</span></code></a></dt><dd><p>Check the calibration of a regression head.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Every fit minimises the mean NLL of the observed entries in float64 on the CPU,
+whatever the device of the head, since MPS has no float64. A head with a tensor
+on another device fits a copy of itself on the CPU and writes the fitted buffers
+back, in their device and dtype; <code class="docutils literal notranslate"><span class="pre">raw</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> may be on any device.</p>
+<p><strong>Temperature</strong> <a class="reference internal" href="#r3a5d152dd8a1-1" id="id14">[1]</a>: <span class="math notranslate nohighlight">\(\ell / T\)</span>, with <span class="math notranslate nohighlight">\(\ell\)</span> the logits at temperature
+1 (after the link of the Bernoulli head). The NLL is convex in <span class="math notranslate nohighlight">\(1 / T\)</span>;
+Newton’s method, safeguarded by bisection, finds its minimum. It never changes the
+most probable class.</p>
+<p><strong>Platt</strong> <a class="reference internal" href="#r3a5d152dd8a1-2" id="id15">[2]</a> <strong>and vector scaling</strong> <a class="reference internal" href="#r3a5d152dd8a1-1" id="id16">[1]</a>: <span class="math notranslate nohighlight">\(a \ell + b\)</span>, with one
+<span class="math notranslate nohighlight">\((a, b)\)</span> per element of the Bernoulli head and per element and class of the
+categorical head. The NLL is convex in <span class="math notranslate nohighlight">\((a, b)\)</span> (a logistic regression on
+the fixed feature <span class="math notranslate nohighlight">\(\ell\)</span>); Newton’s method with a backtracking line search
+finds its minimum, for every element at once. The intercept moves the base rate,
+which a temperature cannot. Vector scaling may change the most probable class.</p>
+<p><strong>Sigma</strong> <a class="reference internal" href="#r3a5d152dd8a1-3" id="id17">[3]</a>: every distribution parameter of role scale times <span class="math notranslate nohighlight">\(s\)</span>, the
+location unchanged. For a location-scale family this scales the predictive
+distribution around its location; a mixture widens each component around its own
+location; the log-normal heads scale log <code class="docutils literal notranslate"><span class="pre">y</span></code>. The NLL is not convex in
+<span class="math notranslate nohighlight">\(\log s\)</span> in general, so a grid of 112 points over <span class="math notranslate nohighlight">\([10^{-3}, 10^3]\)</span>,
+111 equal steps of about 1/8 in <span class="math notranslate nohighlight">\(\log s\)</span>, finds the best point, which
+golden-section search refines until the interval is below <span class="math notranslate nohighlight">\(10^{-10}\)</span>; on a
+flat minimum the rounding of the NLL limits the factor to about <span class="math notranslate nohighlight">\(10^{-8}\)</span>
+relative. Each evaluation is one pass of <code class="docutils literal notranslate"><span class="pre">log_prob</span></code> over the held-out rows,
+about 160 in all.</p>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r3a5d152dd8a1-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id14">1</a>,<a role="doc-backlink" href="#id16">2</a>)</span>
+<p>Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On calibration
+of modern neural networks. In Proceedings of the 34th International Conference
+on Machine Learning, 1321-1330. <a class="extlink-arxiv reference external" href="https://arxiv.org/abs/1706.04599">arXiv:1706.04599</a></p>
+</div>
+<div class="citation" id="r3a5d152dd8a1-2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id15">2</a><span class="fn-bracket">]</span></span>
+<p>Platt, J. C. (1999). Probabilistic outputs for support vector machines and
+comparisons to regularized likelihood methods. In Advances in Large Margin
+Classifiers, 61-74. MIT Press.</p>
+</div>
+<div class="citation" id="r3a5d152dd8a1-3" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id17">3</a><span class="fn-bracket">]</span></span>
+<p>Laves, M.-H., Ihler, S., Fast, J. F., Kahrs, L. A. and Ortmaier, T. (2020).
+Well-calibrated regression uncertainty in medical imaging with deep learning.
+In Proceedings of the Third Conference on Medical Imaging with Deep Learning,
+PMLR 121, 393-412.</p>
+</div>
+</div>
+<p class="rubric">Examples</p>
+<p>A regression head that predicts too small a scale:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span> <span class="o">=</span> <span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentNormal</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">input_size</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="p">(</span><span class="n">raw</span><span class="p">[:</span><span class="mi">1</span><span class="p">])[</span><span class="s2">"scale"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">tensor([0.6900])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">g</span><span class="p">)</span>  <span class="c1"># the true scale is 2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">fit_calibration_</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">y</span><span class="p">)(</span><span class="n">raw</span><span class="p">[:</span><span class="mi">1</span><span class="p">])[</span><span class="s2">"scale"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">tensor([2.])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1293,12 +1575,38 @@ value has the wrong shape.</p>
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.high">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">high</span></span><a class="headerlink" href="#kleros.layers.IndependentHistogram.high" title="Link to this definition">#</a></dt>
+<dd><p>Upper outer edge of the bins, <code class="docutils literal notranslate"><span class="pre">edges[...,</span> <span class="pre">-1]</span></code>, of shape <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>.</p>
+<p>The upper bound of the support without tails. With <code class="docutils literal notranslate"><span class="pre">tails=&quot;gpd&quot;</span></code> the support
+is the real line, the last bin is a tail above <code class="docutils literal notranslate"><span class="pre">edges[...,</span> <span class="pre">-2]</span></code>, and <code class="docutils literal notranslate"><span class="pre">high</span></code> only sets
+the scale of the exponential tail used without enough training targets. NaN
+until <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a> sets it when <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentHistogram.low" title="kleros.layers.IndependentHistogram.low"><code class="xref py py-obj docutils literal notranslate"><span class="pre">low</span></code></a></dt><dd><p>The lower outer edge.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentHistogram</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span><span class="o">.</span><span class="n">high</span>
+<span class="go">tensor(3.)</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.init_bias_">
 <span class="sig-name descname"><span class="pre">init_bias_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.init_bias_" title="Link to this definition">#</a></dt>
 <dd><p>Set the bias of <code class="docutils literal notranslate"><span class="pre">proj</span></code> so that the head starts at given values.</p>
 <p>Each value goes through the inverse of its role (to standardised units), then the
-inverse of its constraint. Distribution parameters not passed keep their bias.</p>
+inverse of its constraint. Distribution parameters not passed keep their bias. The
+inverse includes the current calibration (<code class="docutils literal notranslate"><span class="pre">calibration_scale</span></code>, or the
+temperature and the Platt or vector scaling of a label head), so that the head
+starts at the values passed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -1468,6 +1776,29 @@ For a joint head, one value per vector, of shape
 <span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">head</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">head</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">torch.Size([2, 1])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.low">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">low</span></span><a class="headerlink" href="#kleros.layers.IndependentHistogram.low" title="Link to this definition">#</a></dt>
+<dd><p>Lower outer edge of the bins, <code class="docutils literal notranslate"><span class="pre">edges[...,</span> <span class="pre">0]</span></code>, of shape <code class="docutils literal notranslate"><span class="pre">event_shape</span></code>.</p>
+<p>The lower bound of the support without tails. With <code class="docutils literal notranslate"><span class="pre">tails=&quot;gpd&quot;</span></code> the support
+is the real line, the first bin is a tail below <code class="docutils literal notranslate"><span class="pre">edges[...,</span> <span class="pre">1]</span></code>, and <code class="docutils literal notranslate"><span class="pre">low</span></code> only sets
+the scale of the exponential tail used without enough training targets. NaN
+until <a class="reference internal" href="#kleros.layers.IndependentHistogram.estimate_target_stats_" title="kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_target_stats_()</span></code></a> sets it when <code class="docutils literal notranslate"><span class="pre">bounds=&quot;auto&quot;</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#kleros.layers.IndependentHistogram.high" title="kleros.layers.IndependentHistogram.high"><code class="xref py py-obj docutils literal notranslate"><span class="pre">high</span></code></a></dt><dd><p>The upper outer edge.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">kleros</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kleros</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">IndependentHistogram</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span><span class="o">.</span><span class="n">low</span>
+<span class="go">tensor(-1.)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1755,6 +2086,9 @@ For a joint head, one value per vector, of shape
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">q</span></code> is not in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>.</p>
 </dd>
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order, and for
+<a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has a cdf but no quantiles.</p>
+</dd>
 </dl>
 </dd>
 </dl>
@@ -1801,7 +2135,8 @@ and how accurate they are.</p>
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If a level is outside <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code>, levels repeat, or <code class="docutils literal notranslate"><span class="pre">qs</span></code> is empty.</p>
 </dd>
-<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order.</p>
+<dt>NotImplementedError</dt><dd><p>For nominal heads (categorical), whose labels have no order, and for
+<a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has a cdf but no quantiles.</p>
 </dd>
 </dl>
 </dd>
@@ -1915,9 +2250,10 @@ NaNs never reach the loss. The default is the <code class="docutils literal notr
 <span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.sample" title="Link to this definition">#</a></dt>
 <dd><p>Draw samples without gradient.</p>
 <p>Equal to <code class="docutils literal notranslate"><span class="pre">transform_noise(p,</span> <span class="pre">base_noise(p,</span> <span class="pre">sample_shape,</span> <span class="pre">generator))</span></code> under
-<code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>. Every head has it. Heads with implicit reparameterisation (the
-head’s Notes say so) draw directly instead; their draws agree with
-<code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> in distribution, not draw by draw.</p>
+<code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>. Every head has it; <a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>,
+which has no <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>, draws directly. Heads with implicit
+reparameterisation (the head’s Notes say so) draw directly instead; their draws
+agree with <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code> in distribution, not draw by draw.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -2074,10 +2410,11 @@ event dims are reinterpreted with <code class="docutils literal notranslate"><sp
 <dt class="sig sig-object py" id="kleros.layers.IndependentHistogram.train_nll">
 <span class="sig-name descname"><span class="pre">train_nll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kleros.layers.IndependentHistogram.train_nll" title="Link to this definition">#</a></dt>
 <dd><p>Compute the per-element training loss: the cross-entropy of a smoothed target.</p>
-<p>The target over the bins follows <code class="docutils literal notranslate"><span class="pre">target_smoothing</span></code>; <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">w</span></code> is added, so that
-with <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> the loss equals <code class="docutils literal notranslate"><span class="pre">-log_prob</span></code>. Targets outside <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code> are
-clamped to the nearest bound first. <a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> sums it over
-event dims.</p>
+<p>The target over the bins follows <code class="docutils literal notranslate"><span class="pre">target_smoothing</span></code>; <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">w</span></code> of the bin of
+<code class="docutils literal notranslate"><span class="pre">y</span></code> is added (minus the log density of the tail, in a tail), so that with
+<code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> the loss equals <code class="docutils literal notranslate"><span class="pre">-log_prob</span></code>. Without tails, targets outside
+<code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code> are clamped to the nearest bound first.
+<a class="reference internal" href="kleros.losses.NLLLoss.html#kleros.losses.NLLLoss" title="kleros.losses.NLLLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">NLLLoss</span></code></a> sums it over event dims.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -2139,6 +2476,9 @@ event dims.</p>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt>ValueError</dt><dd><p>If the noise has the wrong parts or shapes.</p>
+</dd>
+<dt>NotImplementedError</dt><dd><p>For <a class="reference internal" href="kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a>, which has no quantiles to
+turn noise into draws; its <a class="reference internal" href="#kleros.layers.IndependentHistogram.sample" title="kleros.layers.IndependentHistogram.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> draws directly.</p>
 </dd>
 </dl>
 </dd>
@@ -2215,7 +2555,7 @@ exist (<a class="reference internal" href="kleros.layers.IndependentStudentT.htm
 </div>
 <p class="rubric">Notes</p>
 <p>With <span class="math notranslate nohighlight">\(Q\)</span> the quantile function, the definition of Rockafellar and
-Uryasev <a class="reference internal" href="#r832abdcad041-1" id="id8">[1]</a> is</p>
+Uryasev <a class="reference internal" href="#r832abdcad041-1" id="id21">[1]</a> is</p>
 <div class="math notranslate nohighlight">
 \[\mathrm{CVaR}^+_\alpha = \frac{1}{1 - \alpha} \int_\alpha^1 Q(u) \, du
     = Q(\alpha) + \frac{\mathbb{E}[(Y - Q(\alpha))^+]}{1 - \alpha}\]</div>
@@ -2226,7 +2566,7 @@ Python, so it is as accurate as <code class="docutils literal notranslate"><span
 <p class="rubric">References</p>
 <div role="list" class="citation-list">
 <div class="citation" id="r832abdcad041-1" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id21">1</a><span class="fn-bracket">]</span></span>
 <p>R. T. Rockafellar and S. Uryasev, “Conditional value-at-risk for general
 loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
 <a class="extlink-doi reference external" href="https://doi.org/10.1016/S0378-4266(02)00271-6">doi:10.1016/S0378-4266(02)00271-6</a></p>
@@ -2258,12 +2598,12 @@ loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="kleros.layers.IndependentSplineQuantile.html"
+       href="kleros.layers.IndependentRationalQuadraticSpline.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">kleros.layers.IndependentSplineQuantile</p>
+        <p class="prev-next-title">kleros.layers.IndependentRationalQuadraticSpline</p>
       </div>
     </a>
     <a class="right-next"
@@ -2297,6 +2637,7 @@ loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.base_noise"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.base_noise()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.bind"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.bind()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.calibration_methods"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.calibration_methods</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.cdf"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.cdf()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.cdf_below"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.cdf_below()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.crps"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.crps()</span></code></a></li>
@@ -2306,11 +2647,14 @@ loss distributions”, Journal of Banking &amp; Finance 26(7), 1443-1471, 2002.
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.estimate_target_stats_"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.estimate_target_stats_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.expected_excess"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.expected_excess()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.extra_repr"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.extra_repr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.fit_calibration_"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.fit_calibration_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.forward"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.forward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.high"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.high</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.init_bias_"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.init_bias_()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.input_size"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.input_size</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.kl_divergence"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.kl_divergence()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.log_prob"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.log_prob()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.low"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.low</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.lower_cvar"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.lower_cvar()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.mean"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.mean()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kleros.layers.IndependentHistogram.nll"><code class="docutils literal notranslate"><span class="pre">IndependentHistogram.nll()</span></code></a></li>

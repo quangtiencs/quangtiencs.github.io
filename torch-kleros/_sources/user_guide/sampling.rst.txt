@@ -26,7 +26,9 @@ tensors. Pass ``generator=`` for reproducible draws:
 ``rsample`` makes losses that need differentiable samples work, such as an estimate of
 the CRPS for a head without a closed form (:ref:`training-crps`).
 Heads whose samples are not differentiable in their distribution parameters raise
-``NotImplementedError``.
+``NotImplementedError``. The Tweedie head has no ``base_noise`` or ``transform_noise``
+either: it has no quantiles to turn noise into draws, so ``sample`` draws directly and an
+exported graph serves no samples (:ref:`heads-tweedie`).
 
 ===============================================================  ================================================================================  ==============
 Head                                                             Noise                                                                             ``rsample``
@@ -45,10 +47,13 @@ Head                                                             Noise          
 :class:`~kleros.layers.IndependentHistogram`                     ``U(0, 1)``, then the quantile function                                           no
 :class:`~kleros.layers.IndependentBernoulli`                     ``U(0, 1)``                                                                       no
 :class:`~kleros.layers.IndependentWeibull`                       standard exponential ``E``, then ``scale * E**(1 / k)``                           yes
+:class:`~kleros.layers.IndependentLogLogistic`                   standard logistic ``L``, then ``scale * exp(L / concentration)``                  yes
+:class:`~kleros.layers.IndependentDagum`                         ``log U``, ``U ~ U(0, 1)``, then the quantile at that level                       yes
 :class:`~kleros.layers.IndependentLevy`                          standard normal ``Z``, then ``scale / Z**2``                                      yes
 :class:`~kleros.layers.IndependentStable`                        standard S0 stable of the head's ``alpha``, ``beta`` (Chambers–Mallows–Stuck)     yes
 :class:`~kleros.layers.IndependentGamma`                         ``U(0, 1)`` for ``transform_noise``; ``sample`` and ``rsample`` draw directly     yes (implicit)
 :class:`~kleros.layers.IndependentBeta`                          ``U(0, 1)`` for ``transform_noise``; ``sample`` and ``rsample`` draw directly     yes (implicit)
+:class:`~kleros.layers.IndependentKumaraswamy`                   ``log U``, ``U ~ U(0, 1)``, as ``log(1 - q)`` of the quantile                     yes
 :class:`~kleros.layers.IndependentPoisson`                       ``U(0, 1)`` for ``transform_noise``; ``sample`` uses ``torch.poisson``            no
 :class:`~kleros.layers.IndependentNegativeBinomial`              ``U(0, 1)`` for ``transform_noise``; ``sample`` draws gamma, then Poisson         no
 :class:`~kleros.layers.IndependentCategorical`                   ``U(0, 1)``, through the cumulative probabilities                                 no
@@ -60,6 +65,7 @@ Head                                                             Noise          
 :class:`~kleros.layers.IndependentMixtureStudentT`               ``{"eps": Student's t, "u": uniform}``                                            no
 :class:`~kleros.layers.IndependentHurdleLogNormal`               ``U(0, 1)`` for ``transform_noise``; ``sample`` draws gate and base               no
 :class:`~kleros.layers.IndependentHurdleGamma`                   ``U(0, 1)`` for ``transform_noise``; ``sample`` draws gate and base               no
+:class:`~kleros.layers.IndependentTweedie`                       none: ``sample`` draws the Poisson count and the gamma total                      no
 :class:`~kleros.layers.IndependentZeroInflatedPoisson`           ``U(0, 1)`` for ``transform_noise``; ``sample`` draws gate and base               no
 :class:`~kleros.layers.IndependentZeroInflatedNegativeBinomial`  ``U(0, 1)`` for ``transform_noise``; ``sample`` draws gate and base               no
 :class:`~kleros.layers.MultivariateNormalTriL`                   standard normal ``(E,)``; ``loc + L @ eps``                                       yes

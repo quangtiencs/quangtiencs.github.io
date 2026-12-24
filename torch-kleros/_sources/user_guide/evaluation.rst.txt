@@ -74,7 +74,9 @@ testing (draws that float32 rounds out of the support, such as a Dirichlet share
 :math:`10^{-45}`, are dropped and counted). A student MLP (two hidden layers of 64,
 SiLU) ending in the same head, with ``estimate_target_stats_`` where the head has
 statistics, trains with Adam (learning rate :math:`3 \cdot 10^{-3}`, batch 256) for 2000
-steps. Every 25 steps the **excess test NLL**, the student's test NLL minus the
+steps. A head with weights of its own takes the student's, trained with the rest; the
+teacher of :class:`~kleros.layers.AnyOrderCategorical` gets :math:`N(0, 1)` weights in its
+conditioner, whose starting weights would give nearly uniform, independent labels. Every 25 steps the **excess test NLL**, the student's test NLL minus the
 teacher's per target element, is recorded, for three seeds. A head that trains with
 :class:`~kleros.losses.CRPSLoss` (:class:`~kleros.layers.IndependentSplineQuantile`) is
 trained and measured with it instead: the table then gives the excess test CRPS, in
@@ -106,10 +108,15 @@ Results
 Reading the results
 -------------------
 
-* **stable to raw x10** (asymmetric Laplace, beta, gamma, hurdle gamma, negative binomial,
-  zero-inflated negative binomial): at ``x30`` a ``positive_exp`` distribution parameter
-  reaches its cap :math:`e^{80}` next to a scale at ``min_positive``, and the true gradient,
-  about their ratio, exceeds the float32 range. The loss stays finite. A trained network does
+* **stable to raw x10** (asymmetric Laplace, beta, gamma, hurdle gamma, log-logistic,
+  Dagum, Kumaraswamy, Tweedie, negative binomial, zero-inflated negative binomial): at
+  ``x30`` a ``positive_exp`` distribution parameter reaches its cap :math:`e^{80}` next to
+  a scale or another shape at ``min_positive``, and the true gradient, about their ratio,
+  exceeds the float32 range. The loss stays finite, except for the Dagum head, whose
+  negative log likelihood itself exceeds float32 for a hundredth of the rows, where
+  ``shape`` and ``concentration`` both reach :math:`10^{26}` or more, and the Tweedie
+  head, for three rows in a thousand, where ``event_rate`` times ``y / rate`` leaves the
+  float32 range. A trained network does
   not produce such outputs, and gradient clipping removes the overflow.
   :class:`~kleros.layers.GaussianCopulaLowRank` (with a gamma marginal) is stable to ``x10``
   for another reason: at ``x30`` the marginal's concentration reaches ``1e26`` or
@@ -132,11 +139,11 @@ Reading the results
   :ref:`standardisation`). The Weibull head is scale-only and takes no robust statistics;
   dividing by the median instead of the mean made its training worse in this benchmark, so
   its slow convergence remains.
-  The histogram head is not slow to learn: two of three seeds remove 90 % of the excess
-  within 125 steps. Its 32 bin probabilities per input are estimated from the samples,
-  which leaves about 0.05 nats, and the excess grows again after 500 steps as the network
-  fits the noise of the training set; the third seed stays just above the threshold
-  (design 0017).
+  The histogram head is not slow to learn: one seed of three removes 90 % of the excess
+  within 250 steps, and the other two stay 0.001 and 0.012 nats above the threshold at
+  their best. Its 32 bin probabilities per input are estimated from the samples, which
+  leaves about 0.05 nats, and the excess grows again after 500 steps as the network fits
+  the noise of the training set (design 0017).
 * **Serving cost** follows the quantile method. Closed-form heads serve 1024 rows in under
   half a millisecond in every format, and onnxruntime is often the fastest; the truncated
   normal, whose quantiles work in log space so that a vanishing interval mass cannot
@@ -161,6 +168,16 @@ Reading the results
   only pull the knots in. Its ``wide`` quantile error, 3e-4, comes from gaps about
   a millionth of the spread wide: the cdf is nearly a jump there, so rounding a quantile
   next to it to float32 changes its level, while the quantile itself is right to rounding.
+* The rational-quadratic spline head is slow because its teacher has 38 distribution
+  parameters per input, whose random values give densities with many sharp modes. The
+  network needs more than 500 steps to learn them even when it is fitted to the teacher's
+  raw outputs directly, and from one target per input it learns them more slowly still:
+  no learning rate, weight decay, CRPS warm start or smaller number of knots reached the
+  threshold within 2000 steps. With four times the samples and four times the steps, all
+  three seeds reach it (design 0035). Its ``wide`` errors come from its steepest pieces: raw values
+  of scale 3 give derivative ratios in the thousands, where the log density changes by its
+  slope times the rounding of ``y`` and the cdf is nearly a jump, so float32 keeps few
+  digits of ``log_prob`` there, as of any density so steep.
 
 Reproducing the numbers
 -----------------------

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -486,7 +486,12 @@ the distribution has no mean, the expected excess and the upper tail mean are in
 so is the lower one unless the support is bounded below: the Cauchy head has no
 <code class="docutils literal notranslate"><span class="pre">has_cvar</span></code>, the Student’s t head raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for all three when <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>, and
 the Lévy head (<a class="reference internal" href="heads.html#heads-levy"><span class="std std-ref">Lévy</span></a>) raises it for <code class="docutils literal notranslate"><span class="pre">expected_excess</span></code> and <code class="docutils literal notranslate"><span class="pre">upper_cvar</span></code>
-only, since its targets are positive and its <code class="docutils literal notranslate"><span class="pre">lower_cvar</span></code> is finite.</p>
+only, since its targets are positive and its <code class="docutils literal notranslate"><span class="pre">lower_cvar</span></code> is finite. Where the network
+sets the tail, the head cannot raise without reading tensor values: the log-logistic and
+Dagum heads (<a class="reference internal" href="heads.html#heads-loglogistic"><span class="std std-ref">Log-logistic</span></a>, <a class="reference internal" href="heads.html#heads-dagum"><span class="std std-ref">Dagum</span></a>) return <code class="docutils literal notranslate"><span class="pre">inf</span></code> for the
+excess and the upper tail mean of the rows whose <code class="docutils literal notranslate"><span class="pre">concentration</span></code> is at most 1. Their
+lower tail mean stays finite there and is served down to a <code class="docutils literal notranslate"><span class="pre">concentration</span></code> of one half
+(for the Dagum head, up to a <code class="docutils literal notranslate"><span class="pre">shape</span></code> of 20), NaN below (design 0033).</p>
 <p>The expected excess is the integral of the survival function,
 <span class="math notranslate nohighlight">\(\mathbb{E}[(Y - k)^+] = \int_k^\infty P(Y &gt; x) \, dx\)</span>, so it decreases in <code class="docutils literal notranslate"><span class="pre">k</span></code>
 with slope <span class="math notranslate nohighlight">\(-P(Y &gt; k)\)</span>.</p>
@@ -501,7 +506,28 @@ log of the number of outcomes.</p>
 <p>Every value is in closed form; <code class="docutils literal notranslate"><span class="pre">SPEC.md</span></code> §9.15 and §9.16 list the formulas, and each
 head’s Notes its own. A location-scale head serves <code class="docutils literal notranslate"><span class="pre">loc</span> <span class="pre">+</span> <span class="pre">scale</span> <span class="pre">*</span> <span class="pre">c</span></code>, with the
 constant <code class="docutils literal notranslate"><span class="pre">c</span></code> of the standard distribution computed once in Python, so the conditional
-value at risk costs a multiply and an add per level, like a quantile. The log-normal head
+value at risk costs a multiply and an add per level, like a quantile. The multivariate
+normal and Student’s t heads serve the tails of each element’s marginal the same way, and
+the regression last layers those of their predictive distribution. The truncated and
+censored normal heads split the interval at the median of the parent normal and write
+each piece with the Mills ratio, so that an interval far in a tail keeps its relative
+accuracy; the skew Student’s t head adds positive terms of the Student’s t on each side
+of <code class="docutils literal notranslate"><span class="pre">loc</span></code>. The beta, Dirichlet and zero-one-inflated beta heads take their lower
+tail mean from the incomplete beta function at <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">1</span></code> where the quantile lies below
+one half, so that a tail far below its quantile keeps its digits. The Poisson head takes
+its excess from the gamma function of the dual, the gamma deficit, and the discrete
+Laplace head sums its geometric tails in a form whose large terms cancel by hand. The
+beta-binomial head sums its excess and its entropy over the table of masses of its cdf,
+positive terms only. The histogram and spline quantile heads add one uniform piece at a
+time. A mixture sums
+the excesses of its components and finds its quantile by bisection, whose error enters
+the conditional value at risk only to second order; the hurdle heads add the atom of the
+gate at 0, the right-censored heads serve the tails of their latent time, the
+copulas those of their marginal head, and the average of an ensemble those of the
+mixture of its members that also gives its quantiles. Without a mean, the lower tail
+of the log-logistic and Dagum heads is an incomplete beta function whose second
+parameter is at most 0, written as a positive series up to a split point and a binomial
+series beyond it. The log-normal head
 forms its tail means in log space, so that a small tail never underflows before the
 division by its mass. Each tail is computed directly, never as the mean minus the other
 tail, which would leave no correct digit in a small tail in float32.</p>
@@ -510,13 +536,29 @@ log-normal heads through the Mills ratio, so that it keeps its relative accuracy
 the tail, where both terms are almost equal. The Student’s t head subtracts two terms
 that agree to a factor of <code class="docutils literal notranslate"><span class="pre">df</span></code> at most. The gamma entropy cancels the terms of size
 <span class="math notranslate nohighlight">\(k \log k\)</span> by hand, with Stirling’s series, and stays accurate in float32 at any
-concentration.</p>
+concentration; so do the beta and Dirichlet entropies, where the direct form of
+<code class="docutils literal notranslate"><span class="pre">torch.distributions</span></code> is off by a nat in float32 once the concentration reaches a few
+million. The low-rank multivariate normal takes its log-determinant from Gram-Schmidt
+on the stacked factor rather than from the capacitance matrix, whose Cholesky factor
+fails in float32 when <code class="docutils literal notranslate"><span class="pre">scale_diag</span></code> is small next to <code class="docutils literal notranslate"><span class="pre">cov_factor</span></code>.</p>
+<p>The Weibull head needs no subtraction at all: its excess is
+<span class="math notranslate nohighlight">\(\lambda \Gamma(1 + 1/k) \, Q(1/k, (t/\lambda)^k)\)</span> with <span class="math notranslate nohighlight">\(Q\)</span> the
+regularised upper incomplete gamma function, and each tail mean is one such term at a
+level fixed in Python. The gamma head writes its excess at or below the mean as two
+positive terms, <span class="math notranslate nohighlight">\(\theta (x f(x) + (k - x) Q(k, x))\)</span> with <span class="math notranslate nohighlight">\(x = t / \theta\)</span>;
+far above the mean, where <span class="math notranslate nohighlight">\(x f(x)\)</span> and <span class="math notranslate nohighlight">\((x - k) Q(k, x)\)</span> would cancel, as
+<span class="math notranslate nohighlight">\(Q(k, x)\)</span> times a factor near 1 from the tail of Legendre’s continued fraction.
+Its tail means take the formula of Rockafellar and Uryasev at the quantile that root
+finding returns, written so that the error of that quantile enters only to second order.</p>
 <p>The cost is that of the formulas. The entropy and the served tail means cost about as
 much as the mean (a few graph nodes for a location-scale head; about 120 per tail for the
 log-normal and asymmetric Laplace heads). <code class="docutils literal notranslate"><span class="pre">expected_excess</span></code> of the Student’s t head
 evaluates the incomplete beta function from its Chebyshev form, about 4 times the
 likelihood; that of the log-normal head evaluates every centred form, about 30 times:
-fine for evaluation, costly as a training loss on large batches.</p>
+fine for evaluation, costly as a training loss on large batches. The Weibull and gamma
+tails evaluate the incomplete gamma function several times, tens of times the likelihood,
+and a served gamma tail adds a few thousand nodes to the ONNX graph, since it refines the
+quantile first (design 0027 records the measurements).</p>
 <p>Heads with <code class="docutils literal notranslate"><span class="pre">has_entropy</span></code> list <code class="docutils literal notranslate"><span class="pre">&quot;entropy&quot;</span></code> among their summaries, and
 <a class="reference internal" href="../api/generated/kleros.serving.export_onnx.html#kleros.serving.export_onnx" title="kleros.serving.export_onnx"><code class="xref py py-func docutils literal notranslate"><span class="pre">kleros.serving.export_onnx()</span></code></a> serves the tail means at levels you choose:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kleros</span><span class="o">.</span><span class="n">serving</span><span class="o">.</span><span class="n">export_onnx</span><span class="p">(</span>
@@ -530,10 +572,14 @@ fine for evaluation, costly as a training loss on large batches.</p>
 <section id="limits">
 <h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
 <p>The other heads raise <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>, whose message gives the estimate from
-samples. <code class="docutils literal notranslate"><span class="pre">SPEC.md</span></code> §9.17 lists them: some have a closed form that is not written yet (the
-beta, Dirichlet and multivariate normal entropies; the tail risk of the gamma, Weibull,
-count and mixture heads), others have none (the entropy of a mixture, or of a distribution
-with an atom and a density).</p>
+samples. <code class="docutils literal notranslate"><span class="pre">SPEC.md</span></code> §9.17 lists them: some have a closed form that is not written yet
+(the entropy of the binomial head, whose number of terms varies by row; the tail risk
+of the binomial and negative binomial heads, which needs positive forms of the
+incomplete beta function; the lower tail of the log-logistic and Dagum heads below a
+<code class="docutils literal notranslate"><span class="pre">concentration</span></code> of one half), others have none (the entropy of a
+mixture, or of a distribution with an atom and a density). The Tweedie head has no tail
+risk: its CVaR needs the quantiles that it does not have (<a class="reference internal" href="heads.html#heads-tweedie"><span class="std std-ref">Tweedie</span></a>). Labels,
+ordered classes, directions and matrices have no tails.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>

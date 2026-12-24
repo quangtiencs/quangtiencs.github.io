@@ -56,7 +56,9 @@ the same digits: ``upper_cvar=(0.95,)`` gives ``upper_cvar95``. Heads with
 ``has_entropy`` also serve the summary ``"entropy"``. ``include_params=True`` adds
 ``"params.<name>"`` outputs.
 With ``noise_input=True`` the graph takes noise drawn by the caller, shape
-``[S, B..., *event_shape]`` with a dynamic ``S``, and returns ``"sample"``.
+``[S, B..., *event_shape]`` with a dynamic ``S``, and returns ``"sample"``. The Tweedie
+head has no quantiles and no noise to transform, so it serves neither
+(:ref:`heads-tweedie`).
 
 Metadata
 ~~~~~~~~

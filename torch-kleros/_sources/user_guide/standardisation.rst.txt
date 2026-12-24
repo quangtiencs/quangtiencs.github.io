@@ -47,7 +47,10 @@ On the Johnson SU teacher of :ref:`evaluation`, whose tail weight reaches 0.14, 
 instead of 8 to 26; for the normal, Student's t and log-normal heads it changes little.
 Scale-only heads take no ``robust=``: they only divide, and the mean keeps their
 standardised mean at 1. :class:`~kleros.layers.IndependentLevy`, whose mean does not exist,
-uses the harmonic mean, its maximum-likelihood scale (:ref:`heads-levy`).
+uses the harmonic mean, its maximum-likelihood scale (:ref:`heads-levy`), and
+:class:`~kleros.layers.IndependentLogLogistic` and :class:`~kleros.layers.IndependentDagum`,
+whose mean may not exist, the geometric mean, which always does
+(:ref:`heads-loglogistic`).
 :class:`~kleros.layers.IndependentStable` always uses the median and half the interquartile
 range, with or without ``robust=True``, because its mean and variance need not exist
 (:ref:`heads-stable`). :class:`~kleros.layers.IndependentHistogram` has no
@@ -106,6 +109,10 @@ Role                    Original units
 ``"scale"``             ``target_scale * v``
 none (unitless)         ``v``, unchanged
 ======================  ====================================
+
+A head with both roles also has the buffer ``calibration_scale`` (1 after construction),
+which multiplies ``target_scale`` for the ``"scale"`` role only; ``fit_calibration_`` sets
+it on held-out rows (:ref:`calibration-after-training`).
 
 The NLL in original units equals the standardised NLL plus ``sum(log target_scale)`` over
 observed elements, plus the log-Jacobian of the head's own transform (``sum(log y)`` for the

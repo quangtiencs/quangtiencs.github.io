@@ -21,9 +21,11 @@ Distribution heads
    IndependentAsymmetricLaplace
    IndependentJohnsonSU
    IndependentSplineQuantile
+   IndependentRationalQuadraticSpline
    IndependentHistogram
    IndependentBernoulli
    IndependentCategorical
+   AnyOrderCategorical
    IndependentOrdinalLogistic
    IndependentBinomial
    IndependentBetaBinomial
@@ -31,6 +33,7 @@ Distribution heads
    IndependentCensoredNormal
    IndependentHurdleLogNormal
    IndependentHurdleGamma
+   IndependentTweedie
    IndependentZeroInflatedPoisson
    IndependentZeroInflatedNegativeBinomial
    MultivariateNormalTriL
@@ -45,11 +48,14 @@ Distribution heads
    IndependentLogNormal
    IndependentWeibull
    IndependentLevy
+   IndependentLogLogistic
+   IndependentDagum
    IndependentVonMises
    VonMisesFisher
    PowerSpherical
    IndependentGamma
    IndependentBeta
+   IndependentKumaraswamy
    IndependentPoisson
    IndependentNegativeBinomial
    IndependentStudentT
@@ -65,6 +71,7 @@ Distribution heads
    IndependentMixtureNormal
    IndependentMixtureLaplace
    IndependentMixtureLogistic
+   IndependentMixtureDiscretizedLogistic
    IndependentMixtureLogNormal
    IndependentMixtureStudentT
 

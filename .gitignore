@@ -1,3 +1,6 @@
 .DS_Store
 Originals
 vietnam/to_khuc_bon_mua
+
+# local helper script (not published)
+sync-torch-kleros.sh

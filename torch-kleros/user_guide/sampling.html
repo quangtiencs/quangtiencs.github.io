@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c4f92b34"></script>
+    <script src="../_static/documentation_options.js?v=2753bf86"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.21.0" />
+  <meta name="docsearch:version" content="0.23.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -471,7 +471,9 @@ tensors. Pass <code class="docutils literal notranslate"><span class="pre">gener
 <p><code class="docutils literal notranslate"><span class="pre">rsample</span></code> makes losses that need differentiable samples work, such as an estimate of
 the CRPS for a head without a closed form (<a class="reference internal" href="training.html#training-crps"><span class="std std-ref">Training with the CRPS</span></a>).
 Heads whose samples are not differentiable in their distribution parameters raise
-<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>. The Tweedie head has no <code class="docutils literal notranslate"><span class="pre">base_noise</span></code> or <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>
+either: it has no quantiles to turn noise into draws, so <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws directly and an
+exported graph serves no samples (<a class="reference internal" href="heads.html#heads-tweedie"><span class="std std-ref">Tweedie</span></a>).</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Head</p></th>
@@ -536,6 +538,14 @@ Heads whose samples are not differentiable in their distribution parameters rais
 <td><p>standard exponential <code class="docutils literal notranslate"><span class="pre">E</span></code>, then <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">E**(1</span> <span class="pre">/</span> <span class="pre">k)</span></code></p></td>
 <td><p>yes</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLogLogistic.html#kleros.layers.IndependentLogLogistic" title="kleros.layers.IndependentLogLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLogLogistic</span></code></a></p></td>
+<td><p>standard logistic <code class="docutils literal notranslate"><span class="pre">L</span></code>, then <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">*</span> <span class="pre">exp(L</span> <span class="pre">/</span> <span class="pre">concentration)</span></code></p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentDagum.html#kleros.layers.IndependentDagum" title="kleros.layers.IndependentDagum"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentDagum</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">U</span></code>, <code class="docutils literal notranslate"><span class="pre">U</span> <span class="pre">~</span> <span class="pre">U(0,</span> <span class="pre">1)</span></code>, then the quantile at that level</p></td>
+<td><p>yes</p></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentLevy.html#kleros.layers.IndependentLevy" title="kleros.layers.IndependentLevy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentLevy</span></code></a></p></td>
 <td><p>standard normal <code class="docutils literal notranslate"><span class="pre">Z</span></code>, then <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">/</span> <span class="pre">Z**2</span></code></p></td>
 <td><p>yes</p></td>
@@ -552,48 +562,56 @@ Heads whose samples are not differentiable in their distribution parameters rais
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> for <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>; <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">rsample</span></code> draw directly</p></td>
 <td><p>yes (implicit)</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentKumaraswamy.html#kleros.layers.IndependentKumaraswamy" title="kleros.layers.IndependentKumaraswamy"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentKumaraswamy</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">U</span></code>, <code class="docutils literal notranslate"><span class="pre">U</span> <span class="pre">~</span> <span class="pre">U(0,</span> <span class="pre">1)</span></code>, as <code class="docutils literal notranslate"><span class="pre">log(1</span> <span class="pre">-</span> <span class="pre">q)</span></code> of the quantile</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentPoisson.html#kleros.layers.IndependentPoisson" title="kleros.layers.IndependentPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentPoisson</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> for <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>; <code class="docutils literal notranslate"><span class="pre">sample</span></code> uses <code class="docutils literal notranslate"><span class="pre">torch.poisson</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentNegativeBinomial.html#kleros.layers.IndependentNegativeBinomial" title="kleros.layers.IndependentNegativeBinomial"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentNegativeBinomial</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> for <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>; <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws gamma, then Poisson</p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCategorical.html#kleros.layers.IndependentCategorical" title="kleros.layers.IndependentCategorical"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCategorical</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code>, through the cumulative probabilities</p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentTruncatedNormal.html#kleros.layers.IndependentTruncatedNormal" title="kleros.layers.IndependentTruncatedNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTruncatedNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentTruncatedNormal.html#kleros.layers.IndependentTruncatedNormal" title="kleros.layers.IndependentTruncatedNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTruncatedNormal</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code>, inverse cdf; <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">rsample</span></code> use <code class="docutils literal notranslate"><span class="pre">torch.special.ndtri</span></code></p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentCensoredNormal.html#kleros.layers.IndependentCensoredNormal" title="kleros.layers.IndependentCensoredNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentCensoredNormal</span></code></a></p></td>
 <td><p>standard normal, then <code class="docutils literal notranslate"><span class="pre">clip</span></code></p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLaplace.html#kleros.layers.IndependentMixtureLaplace" title="kleros.layers.IndependentMixtureLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLaplace</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLaplace.html#kleros.layers.IndependentMixtureLaplace" title="kleros.layers.IndependentMixtureLaplace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLaplace</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">{&quot;eps&quot;:</span> <span class="pre">Laplace,</span> <span class="pre">&quot;u&quot;:</span> <span class="pre">uniform}</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogistic.html#kleros.layers.IndependentMixtureLogistic" title="kleros.layers.IndependentMixtureLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogistic</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogistic.html#kleros.layers.IndependentMixtureLogistic" title="kleros.layers.IndependentMixtureLogistic"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogistic</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">{&quot;eps&quot;:</span> <span class="pre">logistic,</span> <span class="pre">&quot;u&quot;:</span> <span class="pre">uniform}</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureLogNormal.html#kleros.layers.IndependentMixtureLogNormal" title="kleros.layers.IndependentMixtureLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureLogNormal</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">{&quot;eps&quot;:</span> <span class="pre">normal,</span> <span class="pre">&quot;u&quot;:</span> <span class="pre">uniform}</span></code>, then <code class="docutils literal notranslate"><span class="pre">exp</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentMixtureStudentT.html#kleros.layers.IndependentMixtureStudentT" title="kleros.layers.IndependentMixtureStudentT"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentMixtureStudentT</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">{&quot;eps&quot;:</span> <span class="pre">Student's</span> <span class="pre">t,</span> <span class="pre">&quot;u&quot;:</span> <span class="pre">uniform}</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleLogNormal.html#kleros.layers.IndependentHurdleLogNormal" title="kleros.layers.IndependentHurdleLogNormal"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleLogNormal</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> for <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>; <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws gate and base</p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleGamma.html#kleros.layers.IndependentHurdleGamma" title="kleros.layers.IndependentHurdleGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleGamma</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentHurdleGamma.html#kleros.layers.IndependentHurdleGamma" title="kleros.layers.IndependentHurdleGamma"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentHurdleGamma</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,</span> <span class="pre">1)</span></code> for <code class="docutils literal notranslate"><span class="pre">transform_noise</span></code>; <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws gate and base</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentTweedie.html#kleros.layers.IndependentTweedie" title="kleros.layers.IndependentTweedie"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentTweedie</span></code></a></p></td>
+<td><p>none: <code class="docutils literal notranslate"><span class="pre">sample</span></code> draws the Poisson count and the gamma total</p></td>
 <td><p>no</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/kleros.layers.IndependentZeroInflatedPoisson.html#kleros.layers.IndependentZeroInflatedPoisson" title="kleros.layers.IndependentZeroInflatedPoisson"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndependentZeroInflatedPoisson</span></code></a></p></td>
@@ -651,7 +669,7 @@ or an importance weight needs. The rounding moves a value by at most one float a
 </pre></div>
 </div>
 <p>It is a plain Python object. Inside compiled or exported code, call the head methods
-directly. <code class="docutils literal notranslate"><span class="pre">head.to_torch(params)</span></code> builds the equivalent <a class="reference external" href="https://docs.pytorch.org/docs/stable/distributions.html#module-torch.distributions" title="(in PyTorch v2.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">torch.distributions</span></code></a> object
+directly. <code class="docutils literal notranslate"><span class="pre">head.to_torch(params)</span></code> builds the equivalent <a class="reference external" href="https://docs.pytorch.org/docs/stable/distributions.html#module-torch.distributions" title="(in PyTorch v2.16)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">torch.distributions</span></code></a> object
 for research.</p>
 </section>
 </section>

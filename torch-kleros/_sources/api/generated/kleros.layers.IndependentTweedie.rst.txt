@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentTweedie
+================================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentTweedie
+   :members:
+   :inherited-members: Module
+   :show-inheritance:

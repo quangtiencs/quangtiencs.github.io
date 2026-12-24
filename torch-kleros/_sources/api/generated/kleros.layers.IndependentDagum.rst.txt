@@ -1,0 +1,9 @@
+﻿kleros.layers.IndependentDagum
+==============================
+
+.. currentmodule:: kleros.layers
+
+.. autoclass:: IndependentDagum
+   :members:
+   :inherited-members: Module
+   :show-inheritance:
