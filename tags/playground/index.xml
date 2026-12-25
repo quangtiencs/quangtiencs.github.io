@@ -37,8 +37,7 @@
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   
@@ -4298,8 +4297,7 @@ Info Packages marked with ⌃ have new versions available and may be upgradable.
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   
@@ -6132,8 +6130,7 @@ Info Packages marked with ⌃ have new versions available and may be upgradable.
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   
@@ -8742,8 +8739,7 @@ Info Packages marked with ⌃ have new versions available and may be upgradable.
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   
@@ -10885,8 +10881,7 @@ font-style: inherit;">=</span>format)</span></code></pre></div></div>
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   
@@ -11535,8 +11530,7 @@ Quantiles
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   
@@ -13043,65 +13037,6 @@ font-style: inherit;">"Rate of Return"</span>)</span></code></pre></div></div>
   <guid>https://quangtiencs.com/posts/turing_julia_bcm_chapter_003/</guid>
   <pubDate>Fri, 17 Mar 2023 17:00:00 GMT</pubDate>
   <media:content url="https://quangtiencs.com/images/bcm_julia_turing_003/opengraph.png" medium="image" type="image/png"/>
-</item>
-<item>
-  <title>Probabilistic Programming 2023</title>
-  <link>https://quangtiencs.com/posts/probabilistic_programming_2023/</link>
-  <description><![CDATA[ 
-
-<!-- Site header: wordmark, icon row, SmartMenus bar. Edit links and menu
-     items here (except the generated "tools" block). Included via include-before-body, which Quarto places at the
-     top of the article column, so the header always lines up with the text
-     (with or without a table of contents). Quarto's own navbar is kept
-     but hidden (menu.scss): it hosts the search overlay and dark-mode switch,
-     which the last two icons trigger. Behaviour: nav-scripts.html -->
-<header class="qt-site-header">
-  <a class="qt-wordmark-link" href="../../"><img class="qt-wordmark qt-line-art" src="https://quangtiencs.com/quangtiencs.gif" alt="quangtiencs" width="800" height="148"></a>
-
-  <div class="qt-social">
-      <a href="https://goodreads.com/quangtiencs" aria-label="Goodreads" title="Goodreads"></a>
-      <a href="https://github.com/quangtiencs" aria-label="GitHub" title="GitHub"></a>
-      <a href="https://www.linkedin.com/in/quangtiencs/" aria-label="LinkedIn" title="LinkedIn"></a>
-      <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
-      <a href="../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
-      <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
-  </div>
-
-  
-</header>
-
-<!-- Compact title block (replaces Quarto's default): title, one meta line
-     (date · tags linking to /tags/<slug>/), short description. -->
-
-
-
-<p>Probabilistic Programming 2023, some libraries that I recently used:</p>
-<ul>
-<li>PyMC: well-designed API with concise documentation. It’s faster and more customizable than before because the predecessor (the Theno backend) was replaced by the Aesara backend (compiling to C and Jax).</li>
-<li>BlackJax: for hacking log-density lovers. There’re some new algorithms like Stochastic gradient Langevin dynamics. BlackJax is not a complete probabilistic programming language. It integrates well with the PPLs backend by Jax.</li>
-<li>Stan: a domain-specific language for statistical modeling and one of the fastest samplers. Its main focus is on modeling. (just me; sometimes integrating it with the production environment gives me a headache I/O)</li>
-<li>Tensorflow Probability: It’s the first choice if you work with normalizing flow models, bayesian neural networks. It’s very flexible to build a complex model with a modular approach. For me, it’s hard to debug.</li>
-<li>NumPyro: concentrate on Jax. The APIs are easy to learn. It’s still under development.</li>
-</ul>
-<p>There are some candidates that I’m not listing out here: Pyro &amp; Oryx.</p>
-<ul>
-<li>For working in production, friendly with Python: PyMC</li>
-<li>To concentrate on modeling: Stan</li>
-<li>For Stochastic gradient MCMC: BlackJax</li>
-<li>For best performance (and give a headache): TensorFlow Probability :’D</li>
-</ul>
-
-
-
- ]]></description>
-  <category>playground</category>
-  <category>tensorflow</category>
-  <category>typescript</category>
-  <category>tensorflowjs</category>
-  <guid>https://quangtiencs.com/posts/probabilistic_programming_2023/</guid>
-  <pubDate>Thu, 09 Feb 2023 17:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

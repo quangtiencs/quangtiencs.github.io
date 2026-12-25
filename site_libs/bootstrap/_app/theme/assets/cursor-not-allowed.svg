@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Refined minimalist not-allowed cursor (hotspot 16, 16) -->
+  <!-- Whisper-thin white halo -->
+  <circle cx="16" cy="16" r="8.2" fill="none" stroke="#ffffff" stroke-width="3.2"/>
+  <line x1="10.4" y1="10.4" x2="21.6" y2="21.6" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Refined dark-edged muted crimson ring & slash -->
+  <circle cx="16" cy="16" r="8.2" fill="none" stroke="#1e2228" stroke-width="2.1"/>
+  <line x1="10.4" y1="10.4" x2="21.6" y2="21.6" stroke="#1e2228" stroke-width="1.85" stroke-linecap="round"/>
+
+  <circle cx="16" cy="16" r="8.2" fill="none" stroke="#cf4545" stroke-width="1.15"/>
+  <line x1="10.4" y1="10.4" x2="21.6" y2="21.6" stroke="#cf4545" stroke-width="0.98" stroke-linecap="round"/>
+</svg>

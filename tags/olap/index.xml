@@ -37,8 +37,7 @@
       <a href="https://substack.com/@quangtiencs" aria-label="Substack" title="Substack"></a>
       <a href="../../../index.xml" aria-label="RSS feed" title="RSS feed"></a>
       <a href="https://thetalog.com" aria-label="thetalog.com" title="thetalog.com"></a>
-      <a tabindex="0" class="qt-scheme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="bi bi-circle-half"></i></a>
-      <a tabindex="0" class="qt-search" aria-label="Search" title="Search"><i class="bi bi-search"></i></a>
+      <a tabindex="0" class="qt-scheme-toggle" aria-label="Switch to dark mode" title="Light mode — switch to dark"></a>
   </div>
 
   

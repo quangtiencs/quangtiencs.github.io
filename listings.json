@@ -19,7 +19,31 @@
     ]
   },
   {
-    "listing": "/tags/turing/index.html",
+    "listing": "/tags/thought/index.html",
+    "items": [
+      "/english/a_kite_dancing_in_a_hurricane/index.html"
+    ]
+  },
+  {
+    "listing": "/tags/regression/index.html",
+    "items": [
+      "/posts/playground_python/keras_quantile_regressor/index.html"
+    ]
+  },
+  {
+    "listing": "/tags/portfolio/index.html",
+    "items": [
+      "/posts/playground_python/hierarchy_risk_parity/index.html"
+    ]
+  },
+  {
+    "listing": "/tags/olap/index.html",
+    "items": [
+      "/posts/md_notebook/duckdb/index.html"
+    ]
+  },
+  {
+    "listing": "/tags/julia/index.html",
     "items": [
       "/posts/turing_julia_bcm_chapter_009/index.html",
       "/posts/turing_julia_bcm_chapter_008/index.html",
@@ -30,56 +54,31 @@
     ]
   },
   {
-    "listing": "/tags/tensorflowjs/index.html",
+    "listing": "/tags/hrp/index.html",
     "items": [
-      "/posts/probabilistic_programming_2023/index.html"
+      "/posts/playground_python/hierarchy_risk_parity/index.html"
     ]
   },
   {
-    "listing": "/tags/sklearn/index.html",
+    "listing": "/tags/data-base/index.html",
     "items": [
-      "/posts/playground_python/keras_quantile_regressor/index.html"
+      "/posts/md_notebook/duckdb/index.html"
     ]
   },
   {
-    "listing": "/tags/quote/index.html",
+    "listing": "/posts/index.html",
     "items": [
-      "/english/a_kite_dancing_in_a_hurricane/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/playground/index.html",
-    "items": [
+      "/posts/playground_python/stochastic_volatility_model/index.html",
+      "/posts/playground_python/hierarchy_risk_parity/index.html",
+      "/posts/playground_python/keras_quantile_regressor/index.html",
+      "/posts/md_notebook/duckdb/index.html",
       "/posts/turing_julia_bcm_chapter_009/index.html",
       "/posts/turing_julia_bcm_chapter_008/index.html",
       "/posts/turing_julia_bcm_chapter_006/index.html",
       "/posts/turing_julia_bcm_chapter_005/index.html",
       "/posts/turing_julia_bcm_chapter_004/index.html",
       "/posts/turing_julia_bcm_chapter_003/index.html",
-      "/posts/probabilistic_programming_2023/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/keras/index.html",
-    "items": [
-      "/posts/playground_python/keras_quantile_regressor/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/duckdb/index.html",
-    "items": [
-      "/posts/md_notebook/duckdb/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/bayesian/index.html",
-    "items": [
-      "/posts/turing_julia_bcm_chapter_009/index.html",
-      "/posts/turing_julia_bcm_chapter_008/index.html",
-      "/posts/turing_julia_bcm_chapter_006/index.html",
-      "/posts/turing_julia_bcm_chapter_005/index.html",
-      "/posts/turing_julia_bcm_chapter_004/index.html",
-      "/posts/turing_julia_bcm_chapter_003/index.html"
+      "/posts/bayesian_logistics_tensorflow_probability/index.html"
     ]
   },
   {
@@ -101,9 +100,7 @@
       "/posts/turing_julia_bcm_chapter_005/index.html",
       "/posts/turing_julia_bcm_chapter_004/index.html",
       "/posts/turing_julia_bcm_chapter_003/index.html",
-      "/posts/probabilistic_programming_2023/index.html",
       "/english/a_kite_dancing_in_a_hurricane/index.html",
-      "/posts/julia_euler_project/index.html",
       "/posts/bayesian_logistics_tensorflow_probability/index.html",
       "/vietnam/tham_tu_khoa_hoc_thong_ke/index.html",
       "/vietnam/question_about_questions/index.html",
@@ -116,37 +113,7 @@
     ]
   },
   {
-    "listing": "/posts/index.html",
-    "items": [
-      "/posts/playground_python/stochastic_volatility_model/index.html",
-      "/posts/playground_python/hierarchy_risk_parity/index.html",
-      "/posts/playground_python/keras_quantile_regressor/index.html",
-      "/posts/md_notebook/duckdb/index.html",
-      "/posts/turing_julia_bcm_chapter_009/index.html",
-      "/posts/turing_julia_bcm_chapter_008/index.html",
-      "/posts/turing_julia_bcm_chapter_006/index.html",
-      "/posts/turing_julia_bcm_chapter_005/index.html",
-      "/posts/turing_julia_bcm_chapter_004/index.html",
-      "/posts/turing_julia_bcm_chapter_003/index.html",
-      "/posts/probabilistic_programming_2023/index.html",
-      "/posts/julia_euler_project/index.html",
-      "/posts/bayesian_logistics_tensorflow_probability/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/data-base/index.html",
-    "items": [
-      "/posts/md_notebook/duckdb/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/hrp/index.html",
-    "items": [
-      "/posts/playground_python/hierarchy_risk_parity/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/julia/index.html",
+    "listing": "/tags/bayesian/index.html",
     "items": [
       "/posts/turing_julia_bcm_chapter_009/index.html",
       "/posts/turing_julia_bcm_chapter_008/index.html",
@@ -157,39 +124,49 @@
     ]
   },
   {
-    "listing": "/tags/olap/index.html",
+    "listing": "/tags/duckdb/index.html",
     "items": [
       "/posts/md_notebook/duckdb/index.html"
     ]
   },
   {
-    "listing": "/tags/portfolio/index.html",
-    "items": [
-      "/posts/playground_python/hierarchy_risk_parity/index.html"
-    ]
-  },
-  {
-    "listing": "/tags/regression/index.html",
+    "listing": "/tags/keras/index.html",
     "items": [
       "/posts/playground_python/keras_quantile_regressor/index.html"
     ]
   },
   {
-    "listing": "/tags/tensorflow/index.html",
+    "listing": "/tags/playground/index.html",
     "items": [
-      "/posts/probabilistic_programming_2023/index.html"
+      "/posts/turing_julia_bcm_chapter_009/index.html",
+      "/posts/turing_julia_bcm_chapter_008/index.html",
+      "/posts/turing_julia_bcm_chapter_006/index.html",
+      "/posts/turing_julia_bcm_chapter_005/index.html",
+      "/posts/turing_julia_bcm_chapter_004/index.html",
+      "/posts/turing_julia_bcm_chapter_003/index.html"
     ]
   },
   {
-    "listing": "/tags/thought/index.html",
+    "listing": "/tags/quote/index.html",
     "items": [
       "/english/a_kite_dancing_in_a_hurricane/index.html"
     ]
   },
   {
-    "listing": "/tags/typescript/index.html",
+    "listing": "/tags/sklearn/index.html",
     "items": [
-      "/posts/probabilistic_programming_2023/index.html"
+      "/posts/playground_python/keras_quantile_regressor/index.html"
+    ]
+  },
+  {
+    "listing": "/tags/turing/index.html",
+    "items": [
+      "/posts/turing_julia_bcm_chapter_009/index.html",
+      "/posts/turing_julia_bcm_chapter_008/index.html",
+      "/posts/turing_julia_bcm_chapter_006/index.html",
+      "/posts/turing_julia_bcm_chapter_005/index.html",
+      "/posts/turing_julia_bcm_chapter_004/index.html",
+      "/posts/turing_julia_bcm_chapter_003/index.html"
     ]
   }
 ]

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Refined minimalist recurve bow + released arrow click state (hotspot 2, 2) -->
+  <!-- Whisper-thin white halo -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="24.6,5.2 15.6,15.6 5.2,24.6" stroke-width="1.5"/>
+    <path d="M 24.9 4.9
+             C 23.7 6.5, 22.2 7.3, 20.4 7.0
+             C 17.4 6.5, 13.7 7.6, 10.7 10.7
+             C 7.6 13.7, 6.5 17.4, 7.0 20.4
+             C 7.3 22.2, 6.5 23.7, 4.9 24.9
+             C 6.1 24.4, 7.7 23.1, 8.1 20.8
+             C 7.9 18.0, 8.9 14.8, 11.9 11.9
+             C 14.8 8.9, 18.0 7.9, 20.8 8.1
+             C 23.1 7.7, 24.4 6.1, 24.9 4.9 Z"
+          fill="#ffffff" stroke-width="1.5"/>
+    <line x1="8.0" y1="8.0" x2="24.6" y2="24.6" stroke-width="2.4"/>
+    <path d="M 18.2 18.2 C 19.8 17.4, 21.2 17.3, 22.2 17.6 L 25.0 20.4 C 24.4 21.2, 23.5 22.0, 22.6 22.6 Z" fill="#ffffff" stroke-width="1.4"/>
+    <path d="M 18.2 18.2 C 17.4 19.8, 17.3 21.2, 17.6 22.2 L 20.4 25.0 C 21.2 24.4, 22.0 23.5, 22.6 22.6 Z" fill="#ffffff" stroke-width="1.4"/>
+    <path d="M 2 2 C 5.5 2.4, 8.5 3.3, 11.0 4.2 L 8.4 8.4 L 4.2 11.0 C 3.3 8.5, 2.4 5.5, 2 2 Z" fill="#ffffff" stroke-width="1.55"/>
+    <line x1="25.6" y1="25.6" x2="28.6" y2="28.6" stroke-width="1.6"/>
+  </g>
+
+  <!-- Released bowstring snapping forward across the chord -->
+  <polyline points="24.6,5.2 15.6,15.6 5.2,24.6" fill="none" stroke="#3c4756" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Relaxed tapered recurve bow -->
+  <path d="M 24.9 4.9
+           C 23.7 6.5, 22.2 7.3, 20.4 7.0
+           C 17.4 6.5, 13.7 7.6, 10.7 10.7
+           C 7.6 13.7, 6.5 17.4, 7.0 20.4
+           C 7.3 22.2, 6.5 23.7, 4.9 24.9
+           C 6.1 24.4, 7.7 23.1, 8.1 20.8
+           C 7.9 18.0, 8.9 14.8, 11.9 11.9
+           C 14.8 8.9, 18.0 7.9, 20.8 8.1
+           C 23.1 7.7, 24.4 6.1, 24.9 4.9 Z"
+        fill="#7f5236" stroke="#1b1512" stroke-width="0.78" stroke-linejoin="round"/>
+  <path d="M 23.7 6.0 C 22.7 7.0, 21.6 7.4, 20.3 7.2 C 17.5 6.7, 14.0 7.8, 11.0 11.0 C 7.8 14.0, 6.7 17.5, 7.2 20.3 C 7.4 21.6, 7.0 22.7, 6.0 23.7"
+        fill="none" stroke="#e2ba7c" stroke-width="0.45" stroke-linecap="round"/>
+
+  <!-- Grip wrap -->
+  <path d="M 12.4 9.3 C 11.4 10.3, 10.3 11.4, 9.3 12.4" fill="none" stroke="#1b1512" stroke-width="2.35" stroke-linecap="round"/>
+  <path d="M 12.4 9.3 C 11.4 10.3, 10.3 11.4, 9.3 12.4" fill="none" stroke="#d8a95e" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Whisper-fine release motion line -->
+  <line x1="25.6" y1="25.6" x2="28.6" y2="28.6" stroke="#4b9cf5" stroke-width="0.85" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Released arrow surging forward -->
+  <path d="M 18.2 18.2 C 19.8 17.4, 21.2 17.3, 22.2 17.6 L 25.0 20.4 C 24.4 21.2, 23.5 22.0, 22.6 22.6 Z"
+        fill="#f4efe8" stroke="#1e2228" stroke-width="0.72" stroke-linejoin="round"/>
+  <path d="M 18.2 18.2 C 17.4 19.8, 17.3 21.2, 17.6 22.2 L 20.4 25.0 C 21.2 24.4, 22.0 23.5, 22.6 22.6 Z"
+        fill="#d6cdc0" stroke="#1e2228" stroke-width="0.72" stroke-linejoin="round"/>
+
+  <line x1="8.0" y1="8.0" x2="24.6" y2="24.6" stroke="#1c2026" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="8.2" y1="8.2" x2="24.4" y2="24.4" stroke="#664736" stroke-width="0.8" stroke-linecap="round"/>
+  <line x1="8.6" y1="8.0" x2="24.0" y2="23.4" stroke="#d6ad78" stroke-width="0.32" stroke-linecap="round"/>
+
+  <circle cx="24.6" cy="24.6" r="0.72" fill="#d8a95f" stroke="#1c2026" stroke-width="0.5"/>
+  <line x1="9.3" y1="7.9" x2="7.9" y2="9.3" stroke="#1c2026" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="9.2" y1="8.0" x2="8.0" y2="9.2" stroke="#e4ba72" stroke-width="0.7" stroke-linecap="round"/>
+
+  <!-- Gleaming sapphire arrowhead on loose -->
+  <path d="M 2 2 C 5.5 2.4, 8.5 3.3, 11.0 4.2 L 8.4 8.4 Z" fill="#ffffff"/>
+  <path d="M 2 2 C 2.4 5.5, 3.3 8.5, 4.2 11.0 L 8.4 8.4 Z" fill="#0265dc"/>
+  <line x1="2.4" y1="2.4" x2="8.2" y2="8.2" stroke="#99ccff" stroke-width="0.55" stroke-linecap="round"/>
+  <path d="M 2 2 C 5.5 2.4, 8.5 3.3, 11.0 4.2 L 8.4 8.4 L 4.2 11.0 C 3.3 8.5, 2.4 5.5, 2 2 Z"
+        fill="none" stroke="#16191e" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>
